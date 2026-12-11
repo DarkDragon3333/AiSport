@@ -1,0 +1,285 @@
+Файл: stage3_20261209_194348.txt
+Этап 3. Режим рассуждения. T=0, num_ctx=4096.
+Ход графа дольше 180 с — модель пропускается.
+Модели: gemma4:e4b [think=off], gemma4:e4b [think=on], qwen3.5:4b [think=off], qwen3.5:4b [think=on]
+
+===== gemma4:e4b [think=off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01   34.8s шаги=2 токены=898+24 SQL=да | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+  trace: 3957286aabf7ff81e7d1690fec7f1759
+OK 02    0.7s шаги=2 токены=896+22 SQL=да | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons;
+  trace: f1caf9eb6bb4eb7da900e56d0360163a
+OK 03    0.7s шаги=2 токены=896+24 SQL=да | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players;
+  trace: 0cf27b04143784c9e4f3a8adb7d3db91
+OK 04    0.8s шаги=2 токены=895+23 SQL=да | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams;
+  trace: d97d6f276b5f8592d5d798f94751ce6a
+OK 05    0.7s шаги=2 токены=898+22 SQL=да | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions;
+  trace: 7e3982d26a27d7385d7f3a0f6602fc29
+OK 06    2.6s шаги=4 токены=2215+150 SQL=да | Сколько всего голов забил Lionel Messi?
+  ответ: 138
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 5503
+  trace: 89868cb02f1da6dfeda20ede9b108f74
+OK 07    2.8s шаги=4 токены=3052+148 SQL=да | Сколько всего голов забил Andrés Iniesta?
+  ответ: 12
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 5216
+  trace: 54ecf0ccb94095574d51179fb7b804f5
+OK 08    3.0s шаги=4 токены=3047+146 SQL=да | Сколько всего голов забил David Villa?
+  ответ: 22
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 12737
+  trace: 3c315ff405c4afb9a5d489ef63eaf954
+OK 09    2.7s шаги=4 токены=2941+146 SQL=да | Сколько голов забил Diego Forlán?
+  ответ: 4
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 26199
+  trace: 9fa0a5a87f54632346b56ccfc6a69d41
+FAIL 10    3.2s шаги=4 токены=2250+165 SQL=да | Сколько пенальти забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(g.goal_id) FROM goals g JOIN players p ON g.player_id = p.player_id WHERE p.player_id = 5503 AND g.goal_type = 'penalty';
+  trace: afd92ed1c266441fbddb8aed9313c963
+FAIL 11    2.8s шаги=4 токены=2258+170 SQL=да | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 5503 AND T1.goal_type = 'penalty'
+  trace: db68227ff47f7bd691cbc472f41f5d4b
+FAIL 12    2.4s шаги=4 токены=2219+150 SQL=да | Сколько голов с игры забил Lionel Messi?
+  ответ: 138
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 5503
+  trace: 87914260004a2186b2f12fd14079ea7c
+FAIL 13    1.4s шаги=3 токены=1487+57 SQL=да | Сколько голов головой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head'
+  trace: ae3647997472a1131ab53cdfd4addcd1
+FAIL 14    1.5s шаги=3 токены=1498+59 SQL=да | Сколько голов левой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left_foot';
+  trace: 653935498c8ea068165e4003cbe4269c
+FAIL 15    1.5s шаги=3 токены=1495+59 SQL=да | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right_foot';
+  trace: 51c487c12b498bbdc13ec79bebb411cc
+нагрузка: проц среднее 45% пик 69% | озу пик 84% (27.0/31.9 ГиБ) | видеокарта среднее 12% пик 68% | видеопамять пик 5744/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+
+===== gemma4:e4b [think=on] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01   28.1s шаги=2 токены=1020+205 SQL=да | Сколько матчей в базе?
+  ответ: В базе 136 матчей.
+  sql: SELECT COUNT(*) FROM matches;
+  trace: 9789664be025b4dcfce16f82d8de617e
+OK 02    2.3s шаги=2 токены=990+165 SQL=да | Сколько сезонов в базе?
+  ответ: В базе 4 сезона.
+  sql: SELECT COUNT(*) FROM seasons;
+  trace: 01cbf40a995364cc6a630d023cdc3c68
+OK 03    2.1s шаги=2 токены=964+149 SQL=да | Сколько игроков в базе?
+  ответ: В базе 827 игроков.
+  sql: SELECT COUNT(*) FROM players;
+  trace: f1121930a60bf244f89322be3d42b28c
+OK 04    2.6s шаги=2 токены=1009+192 SQL=да | Сколько команд в базе?
+  ответ: В базе 28 команд.
+  sql: SELECT COUNT(*) FROM teams;
+  trace: f8f20618a43f7c97435433392801fe73
+OK 05    2.5s шаги=2 токены=998+173 SQL=да | Сколько соревнований в базе?
+  ответ: В базе 1 соревнование.
+  sql: SELECT COUNT(*) FROM competitions;
+  trace: 31e42401c27e94786130bcb84c2f138c
+OK 06    4.6s шаги=3 токены=1885+366 SQL=да | Сколько всего голов забил Lionel Messi?
+  ответ: Lionel Messi забил 138 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503;
+  trace: 089d8f6a5f50a35c0759eb9913a29a5a
+OK 07    5.1s шаги=3 токены=2459+365 SQL=да | Сколько всего голов забил Andrés Iniesta?
+  ответ: Andrés Iniesta забил 12 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5216;
+  trace: fec23678c1c71b2bbd1cb65c818c73a1
+OK 08    5.0s шаги=3 токены=2429+338 SQL=да | Сколько всего голов забил David Villa?
+  ответ: 22
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 12737;
+  trace: 3aa501573992c96b7d5381255016d067
+OK 09    7.3s шаги=3 токены=2645+581 SQL=да | Сколько голов забил Diego Forlán?
+  ответ: Diego Forlán забил 4 гола.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 26199;
+  trace: 170e556e98b25f97a0f0a8a6d9240a39
+FAIL 10    9.5s шаги=3 токены=2430+760 SQL=да | Сколько пенальти забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';
+  trace: a69e9f60ea0210231c7c880b0213a894
+FAIL 11    9.2s шаги=3 токены=2371+728 SQL=да | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';
+  trace: 62960630f86bc1f187e5e59a409fcd80
+FAIL 12    5.5s шаги=3 токены=1919+435 SQL=да | Сколько голов с игры забил Lionel Messi?
+  ответ: Lionel Messi забил 138 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503;
+  trace: ec902969c7907c489963b1e4f24793c0
+FAIL 13    5.9s шаги=3 токены=2020+468 SQL=да | Сколько голов головой забил Lionel Messi?
+  ответ: Lionel Messi забил 0 голов головой.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = FALSE;
+  trace: cf84d87e573c2172290499d1570637b4
+FAIL 14    4.7s шаги=3 токены=1904+377 SQL=да | Сколько голов левой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left foot';
+  trace: 05389c2788f7bdfc16a485292cfd50e4
+FAIL 15    5.3s шаги=3 токены=1926+392 SQL=да | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot';
+  trace: 2a95de12c0a2db2c22303e347419e881
+нагрузка: проц среднее 39% пик 86% | озу пик 84% (26.9/31.9 ГиБ) | видеокарта среднее 66% пик 77% | видеопамять пик 5671/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+
+===== qwen3.5:4b [think=off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01   21.1s шаги=2 токены=1318+41 SQL=да | Сколько матчей в базе?
+  ответ: В базе 136 матчей.
+  sql: SELECT COUNT(*) FROM matches;
+  trace: 0537622a0af6de71727a3cf6e0fc0b78
+OK 02    1.2s шаги=2 токены=1315+37 SQL=да | Сколько сезонов в базе?
+  ответ: В базе 4 сезона.
+  sql: SELECT COUNT(*) FROM seasons
+  trace: f16f4f37a0e51eada4d1659c77c54edc
+OK 03    1.3s шаги=2 токены=1316+40 SQL=да | Сколько игроков в базе?
+  ответ: В базе 827 игроков.
+  sql: SELECT COUNT(*) FROM players;
+  trace: 270c46e98cb9b6e1cc546c956e13bbbe
+OK 04    1.3s шаги=2 токены=1314+38 SQL=да | Сколько команд в базе?
+  ответ: В базе 28 команд.
+  sql: SELECT COUNT(*) FROM teams
+  trace: c68484cdf8fd60747fb1cf8b85a08c2d
+OK 05    1.3s шаги=2 токены=1313+38 SQL=да | Сколько соревнований в базе?
+  ответ: В базе 1 соревнование.
+  sql: SELECT COUNT(*) FROM competitions
+  trace: df218ad5f9fa3984267b5780eaea4b6f
+OK 06    2.3s шаги=3 токены=2138+82 SQL=да | Сколько всего голов забил Lionel Messi?
+  ответ: Лео Месси забил 138 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503
+  trace: 15e700dd2bdbb0b9f70aaf7090151a14
+OK 07    3.5s шаги=4 токены=3624+122 SQL=да | Сколько всего голов забил Andrés Iniesta?
+  ответ: 12
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5216
+  trace: 81315c5e4d68363dba59331721819719
+OK 08    2.4s шаги=3 токены=2698+79 SQL=да | Сколько всего голов забил David Villa?
+  ответ: David Villa забил 22 гола.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 12737
+  trace: d662bc963ccf5eba72d2163a145239e0
+OK 09    3.6s шаги=4 токены=3580+132 SQL=да | Сколько голов забил Diego Forlán?
+  ответ: Diego Forlán забил 4 гола.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 26199
+  trace: edfe8c394efe2e88b3c0cb3dba7647f7
+FAIL 10    3.4s шаги=4 токены=3069+137 SQL=да | Сколько пенальти забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty'
+  trace: d34973e01549a87fb5912afd72b026c3
+FAIL 11    3.5s шаги=4 токены=3073+137 SQL=да | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty'
+  trace: 8c408afcf08a1b214422a1d6c5993aa3
+FAIL 12    3.4s шаги=4 токены=3061+133 SQL=да | Сколько голов с игры забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE is_own_goal = true AND player_id = 5503
+  trace: ad05802fab61ae77bdfd2de0fa8c3cb3
+FAIL 13    3.9s шаги=4 токены=3061+145 SQL=да | Сколько голов головой забил Lionel Messi?
+  ответ: Лео Месси забил голов головой 0.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head'
+  trace: 5c2f064dab0376418689e9389c6a9dbc
+FAIL 14    3.9s шаги=4 токены=3073+150 SQL=да | Сколько голов левой ногой забил Lionel Messi?
+  ответ: Лео Месси забил голов левой ногой: 0.
+  sql: SELECT COUNT(*) FROM goals WHERE body_part = 'left_foot' AND player_id = 5503
+  trace: 7560c7ffb8bdd7f4f6d01aa0c5c73b6d
+FAIL 15    4.1s шаги=4 токены=3069+148 SQL=да | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Лео Месси забил голов правой ногой: 0.
+  sql: SELECT COUNT(*) FROM goals WHERE body_part = 'right' AND player_id = 5503
+  trace: d0646b347ba11bbd6292ec07404b5608
+нагрузка: проц среднее 43% пик 63% | озу пик 83% (26.6/31.9 ГиБ) | видеокарта среднее 61% пик 74% | видеопамять пик 5217/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+
+===== qwen3.5:4b [think=on] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01   15.1s шаги=2 токены=1376+119 SQL=да | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+  trace: 424a5dc547aaf9d8393ad5120273e8e2
+OK 02    2.6s шаги=2 токены=1374+118 SQL=да | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+  trace: 42ada571e29ea83694c860fdfc24d204
+OK 03    3.2s шаги=2 токены=1400+155 SQL=да | Сколько игроков в базе?
+  ответ: В базе данных 827 игроков.
+  sql: SELECT COUNT(*) FROM players
+  trace: dbed3cc6a421e6dd72a9a559853bb77f
+OK 04    2.8s шаги=2 токены=1386+139 SQL=да | Сколько команд в базе?
+  ответ: В базе данных 28 команд.
+  sql: SELECT COUNT(*) FROM teams
+  trace: 21eb1e3597a5dc6c531fae7b7904cc13
+OK 05    3.4s шаги=2 токены=1404+156 SQL=да | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+  trace: ab3358e2bb1ed03d19571b06a12e47a3
+OK 06    9.4s шаги=4 токены=3865+473 SQL=да | Сколько всего голов забил Lionel Messi?
+  ответ: Лео Месси забил 138 голов.
+  sql: SELECT COUNT(*) as total_goals FROM goals WHERE player_id = 5503
+  trace: 974d1d6d29e2363ad0521996506a3ab7
+OK 07    8.8s шаги=4 токены=4237+398 SQL=да | Сколько всего голов забил Andrés Iniesta?
+  ответ: 12
+  sql: SELECT COUNT(*) as total_goals FROM goals g WHERE g.player_id = 5216
+  trace: a4e5a0ca932564781c602a8c2d03e2f9
+OK 08    9.7s шаги=4 токены=4299+449 SQL=да | Сколько всего голов забил David Villa?
+  ответ: David Villa забил 22 гола.
+  sql: SELECT COUNT(g.goal_id) as total_goals FROM goals g JOIN players p ON g.player_id = p.player_id WHERE p.player_id = 12737
+  trace: c046b5c83e8007fb24b8c2a9074c2cff
+OK 09   11.5s шаги=4 токены=4464+539 SQL=да | Сколько голов забил Diego Forlán?
+  ответ: Diego Forlán забил 4 гола.
+  sql: SELECT COUNT(g.goal_id) as goal_count
+FROM goals g
+WHERE g.player_id = 26199
+  trace: e7fad0984998c0de11af3112a836307f
+OK 10   10.8s шаги=5 токены=4822+491 SQL=да | Сколько пенальти забил Lionel Messi?
+  ответ: Лео Месси забил 18 пенальти.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty'
+  trace: 63b497d287f19524cedd9608aaf1c20a
+FAIL 11   12.4s шаги=5 токены=5032+529 SQL=да | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) as total_goals FROM goals g WHERE g.player_id = 5503
+  trace: 95d05267350011264b5f1f6238f0abea
+FAIL 12    6.7s шаги=3 токены=2408+288 SQL=да | Сколько голов с игры забил Lionel Messi?
+  ответ: 138
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false
+  trace: c7befdc1828026b09a869eacbc6fb15b
+OK 13    9.3s шаги=5 токены=4631+479 SQL=да | Сколько голов головой забил Lionel Messi?
+  ответ: Лео Месси забил **6** голов головой.
+  sql: SELECT COUNT(*) as header_goals FROM goals WHERE player_id = 5503 AND body_part = 'Head'
+  trace: 524fce34a0cfd706c2964adfdbb0ebde
+OK 14   10.4s шаги=5 токены=5028+544 SQL=да | Сколько голов левой ногой забил Lionel Messi?
+  ответ: 112
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Left Foot'
+  trace: f81a8a0b4c40f93ded0bb2593d54803f
+OK 15   13.3s шаги=6 токены=6453+647 SQL=да | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 20
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot'
+  trace: f494d23d9cf82e3586d63552e8f281de
+нагрузка: проц среднее 39% пик 66% | озу пик 83% (26.7/31.9 ГиБ) | видеокарта среднее 67% пик 92% | видеопамять пик 4983/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+
+===== НАГРУЗКА =====
+gemma4:e4b [think=off] | проц среднее 45% пик 69% | озу пик 84% (27.0/31.9 ГиБ) | видеокарта среднее 12% пик 68% | видеопамять пик 5744/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+gemma4:e4b [think=on] | проц среднее 39% пик 86% | озу пик 84% (26.9/31.9 ГиБ) | видеокарта среднее 66% пик 77% | видеопамять пик 5671/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+qwen3.5:4b [think=off] | проц среднее 43% пик 63% | озу пик 83% (26.6/31.9 ГиБ) | видеокарта среднее 61% пик 74% | видеопамять пик 5217/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+qwen3.5:4b [think=on] | проц среднее 39% пик 66% | озу пик 83% (26.7/31.9 ГиБ) | видеокарта среднее 67% пик 92% | видеопамять пик 4983/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+
+===== ИТОГ ЭТАПА 3 =====
+Тег | Адаптер | Think off OK | Think on OK | Default OK | Режим | FAIL | ERROR | SKIP | Без SELECT | Среднее, с | Входные токены | Выходные токены | Шаги
+gemma4:e4b | native | 9/15 |  |  | off | 6 | 0 | 0 | 0 | 4.1 | 1796.3 | 91.0 | 3.1
+gemma4:e4b | native |  | 9/15 |  | on | 6 | 0 | 0 | 0 | 6.6 | 1797.9 | 379.6 | 2.7
+qwen3.5:4b | native | 9/15 |  |  | off | 6 | 0 | 0 | 0 | 4.0 | 2468.1 | 97.3 | 3.2
+qwen3.5:4b | native |  | 13/15 |  | on | 2 | 0 | 0 | 0 | 8.6 | 3478.6 | 368.3 | 3.7
+
+Парные исходы | Верно в обоих | Только off | Только on | Ни в одном
+gemma4:e4b | 9 | 0 | 0 | 6
+qwen3.5:4b | 9 | 0 | 4 | 2
+
+===== КОНЕЦ =====

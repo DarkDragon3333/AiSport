@@ -1,0 +1,10 @@
+﻿tag,mode,ok,time_floor_mean,vram_peak_mib
+granite4.2:8b-q3_K_L,off,11,5.11607,5234
+qwen3.5:4b,on,11,9.07487,4813
+granite4.2:8b-q3_K_M,off,10,3.2984,5037
+bonsai-2:9b,on,10,8.36307,4176
+qwen2.5-coder:7b-instruct-q3_K_M,default,9,1.78867,4552
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,9,2.2016,3406
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,9,10.4625,2415
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,2,15.3123,2263
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,1,7.15187,2159

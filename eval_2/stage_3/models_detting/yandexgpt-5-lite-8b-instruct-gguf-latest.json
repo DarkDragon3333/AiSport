@@ -1,0 +1,12 @@
+{
+  "tag": "yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest",
+  "adapter": "no_tools",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": null,
+  "graph_timeout_s": 300,
+  "unload_each_question": false,
+  "eof_retries": 1,
+  "smoke_reasoning": "default",
+  "basis": "Этап 2, точечный повтор 1.2 или 1.2-Y, граф 300 с без --unstable."
+}

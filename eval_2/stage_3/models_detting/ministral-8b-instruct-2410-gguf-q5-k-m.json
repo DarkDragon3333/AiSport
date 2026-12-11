@@ -1,0 +1,12 @@
+{
+  "tag": "hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M",
+  "adapter": "text_sql",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": null,
+  "graph_timeout_s": 180,
+  "unload_each_question": false,
+  "eof_retries": 1,
+  "smoke_reasoning": "default",
+  "basis": "Этап 2, повтор 1.1. Формат вызова из этапа 2, базовый таймаут."
+}

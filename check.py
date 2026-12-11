@@ -14,7 +14,7 @@ def check():
     ollama_url = os.environ["OLLAMA_URL"]
     body = {"model": model, "prompt": prompt, "stream": False}
 
-    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+    with psycopg.connect(os.environ["DATABASE_USER_URL"]) as conn:
         with conn.cursor() as cur:
             cur.execute(
                 "SELECT version()"

@@ -1,0 +1,10 @@
+# Ollama не принимает tools (400) или шаблон падает на tools (500 splitlines).
+# Адаптер: ChatOllama без bind_tools + text_tool_bridge.
+
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M

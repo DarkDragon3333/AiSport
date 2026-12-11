@@ -1,0 +1,493 @@
+﻿tag,mode,index,status,query,has_goal_type,has_body_part,has_open_play_literal,lower_or_short_literal
+gemma4:e4b,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+gemma4:e4b,off,11,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN players AS T3 ON T1.player_id = T3.player_id WHERE T3.player_id = 5503 AND T1.goal_type = 'penalty' AND T1.is_own_goal = FALSE;,True,False,False,True
+gemma4:e4b,off,12,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN players AS T3 ON T1.player_id = T3.player_id WHERE T3.player_id = 5503 AND T1.is_own_goal = FALSE;,False,False,False,False
+gemma4:e4b,off,13,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.player_id = 5503 AND T1.body_part = 'head' AND T1.is_own_goal = FALSE;,False,True,False,True
+gemma4:e4b,off,14,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.player_id = 5503 AND T1.body_part = 'left foot' AND T1.is_own_goal = FALSE;,False,True,False,True
+gemma4:e4b,off,15,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.player_id = 5503 AND T1.body_part = 'right foot' AND T1.is_own_goal = FALSE;,False,True,False,True
+gemma4:e4b,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE,True,False,False,True
+gemma4:e4b,on,11,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND goal_type = 'free kick' AND is_own_goal = FALSE,True,False,False,True
+gemma4:e4b,on,12,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+gemma4:e4b,on,13,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = FALSE,False,True,False,True
+gemma4:e4b,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = FALSE,False,True,False,True
+gemma4:e4b,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = FALSE,False,True,False,True
+qwen3.5:4b,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = true,True,False,False,True
+qwen3.5:4b,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal != true,False,False,False,False
+qwen3.5:4b,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal != true,False,False,False,False
+qwen3.5:4b,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part != 'head',False,True,False,False
+qwen3.5:4b,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = true,False,True,False,True
+qwen3.5:4b,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right leg' AND is_own_goal = true,False,True,False,False
+qwen3.5:4b,on,10,FAIL,SELECT COUNT(*) as penalty_count FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+qwen3.5:4b,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = true,False,False,False,False
+qwen3.5:4b,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false,False,False,False,False
+qwen3.5:4b,on,13,FAIL,SELECT COUNT(*) as head_goals FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false,False,True,False,True
+qwen3.5:4b,on,14,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Left Foot' AND is_own_goal = false,False,True,False,False
+qwen3.5:4b,on,15,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot' AND is_own_goal = false,False,True,False,False
+t-tech/T-lite-it-2.1:q4_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q4_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q4_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+t-tech/T-lite-it-2.1:q4_K_M,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'header' AND is_own_goal = false;,True,False,False,False
+t-tech/T-lite-it-2.1:q4_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q4_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q4_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q4_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q4_K_M,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+t-tech/T-lite-it-2.1:q4_K_M,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'header' AND is_own_goal = false;,True,False,False,False
+t-tech/T-lite-it-2.1:q4_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q4_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q5_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q5_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q5_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+t-tech/T-lite-it-2.1:q5_K_M,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'header' AND is_own_goal = false;,True,False,False,False
+t-tech/T-lite-it-2.1:q5_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q5_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q5_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q5_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+t-tech/T-lite-it-2.1:q5_K_M,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+t-tech/T-lite-it-2.1:q5_K_M,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q5_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+t-tech/T-lite-it-2.1:q5_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,10,FAIL,SELECT * FROM players WHERE player_name = 'Lionel Messi' AND goals_type = 'penalty',False,False,False,False
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,11,FAIL,SELECT * FROM goals WHERE player_name = 'Lionel Messi' AND goal_type = 'штрафной',True,False,False,False
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,12,FAIL,SELECT * FROM goals WHERE player_name = 'Lionel Messi',False,False,False,False
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,13,FAIL,SELECT * FROM players WHERE player_name = 'Lionel Messi' AND position = 'striker' AND goals_scored_with_head > 0;,False,False,False,False
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,14,FAIL,SELECT * FROM players WHERE player_name = 'Lionel Messi',False,False,False,False
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,15,FAIL,SELECT * FROM players WHERE player_name = 'Lionel Messi',False,False,False,False
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty',True,False,False,False
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'goal' AND is_own_goal = false,True,False,False,False
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'head',True,False,False,True
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'left foot',True,False,False,True
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'right foot',True,False,False,True
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE goal_type = 'penalty' AND player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND is_own_goal = FALSE,True,False,False,True
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE goal_type = 'Penalty' AND player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi'),True,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'normal',True,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'HEAD' AND is_own_goal = FALSE,True,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Left foot' AND is_own_goal = false,False,True,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = false,False,True,False,True
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,10,FAIL,,False,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,11,FAIL,,False,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,12,FAIL,,False,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,13,FAIL,,False,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,14,FAIL,,False,False,False,False
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,15,FAIL,,False,False,False,False
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty';,True,False,False,False
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503,False,False,False,False
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'header' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,14,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = FALSE;,False,True,False,True
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,15,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = FALSE;,False,True,False,True
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'header' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,14,FAIL,SELECT COUNT(g.goal_id) FROM goals g JOIN players p ON g.player_id = p.player_id WHERE p.player_id = 5503 AND g.body_part = 'left foot' AND g.is_own_goal = FALSE;,False,True,False,True
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,15,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 5503 AND T1.body_part = 'right foot' AND T1.is_own_goal = FALSE,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false AND goal_type = 'penalty',True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,12,TIMEOUT,,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,10,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,11,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,12,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,13,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = FALSE,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,14,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = FALSE;,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,15,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = FALSE;,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,12,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,13,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND goal_type = 'header' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,14,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_id = 5503 AND T1.body_part = 'left foot' AND T1.is_own_goal = FALSE,False,True,False,True
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,15,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = FALSE;,False,True,False,True
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,10,FAIL,"SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = ""Lionel Messi"") AND goal_type = ""penalty""",True,False,False,False
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,11,FAIL,"SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = ""Lionel Messi"" AND T1.goal_type != ""own_goal""",True,False,False,False
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,12,FAIL,"SELECT COUNT(DISTINCT T1.player_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = ""Lionel Messi"" AND T1.is_own_goal = FALSE",False,False,False,False
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,13,FAIL,"SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = ""Lionel Messi"" AND T1.goal_type != ""own_goal""",True,False,False,False
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,14,FAIL,"SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = ""Lionel Messi"") AND goal_type = ""left foot"" AND is_own_goal = FALSE",True,False,False,False
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,15,FAIL,"SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = ""Lionel Messi"" AND T1.goal_type = ""right foot""",True,False,False,False
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,10,FAIL,"SELECT player_id FROM players WHERE player_name = ""Lionel Messi"" AND player_nickname = ""Lionel Messi""",False,False,False,False
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,11,FAIL,"SELECT player_id FROM players WHERE player_name = ""Lionel Messi""",False,False,False,False
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,12,FAIL,"SELECT player_id FROM players WHERE player_name = ""Lionel Messi""",False,False,False,False
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,13,FAIL,"SELECT player_id FROM players WHERE player_name = ""Lionel Messi""",False,False,False,False
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,14,FAIL,"SELECT player_id FROM players WHERE player_name = ""Lionel Messi"" AND player_nickname = ""Lionel Messi""",False,False,False,False
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,15,FAIL,"SELECT player_id FROM players WHERE player_name = ""Lionel Messi"" AND player_nickname = ""Lionel Messi""",False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,10,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,11,FAIL,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,12,FAIL,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,13,FAIL,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND period = 2;,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,15,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,10,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,11,FAIL,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,12,FAIL,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,13,FAIL,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND period = 2;,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,15,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,10,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,11,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,12,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,13,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND body_part = 'right',False,True,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,15,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,10,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,11,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,12,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,13,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND body_part = 'right',False,True,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,15,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND NOT is_own_goal AND goal_type = 'penalty',True,False,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,11,FAIL,"SELECT COUNT(*) AS goals_count
+FROM goals
+WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi')
+AND is_own_goal = false",False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,12,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,13,FAIL,"SELECT COUNT(*) AS total_headers
+FROM goals
+WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi')
+  AND is_own_goal = FALSE
+  AND body_part = 'head'",False,True,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,14,FAIL,"SELECT COUNT(goal_id) AS left_foot_goals
+FROM goals
+JOIN players ON goals.player_id = players.player_id
+WHERE players.player_name = 'Lionel Messi'
+  AND body_part = 'left foot'
+  AND is_own_goal = FALSE",False,True,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,15,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'right_foot' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND NOT is_own_goal AND goal_type = 'penalty',True,False,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,11,FAIL,"SELECT COUNT(*) AS goals_count
+FROM goals
+WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi')
+AND is_own_goal = false",False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,12,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,13,FAIL,"SELECT COUNT(*) AS total_headers
+FROM goals
+WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi')
+  AND is_own_goal = FALSE
+  AND body_part = 'head'",False,True,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,14,FAIL,"SELECT COUNT(goal_id) AS left_foot_goals
+FROM goals
+JOIN players ON goals.player_id = players.player_id
+WHERE players.player_name = 'Lionel Messi'
+  AND body_part = 'left foot'
+  AND is_own_goal = FALSE",False,True,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,15,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'right_foot' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,10,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi' AND is_own_goal = 0),False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,12,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND is_own_goal = false,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,14,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,15,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,10,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi' AND is_own_goal = 0),False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,12,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND is_own_goal = false,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,14,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,15,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE goal_type = 'PENALTY' AND player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type != 'OWN_GOAL;,True,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND NOT goals.is_own_goal,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND NOT is_own_goal,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,13,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'LEFT' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'right foot' AND is_own_goal = FALSE;,True,False,False,True
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE goal_type = 'PENALTY' AND player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type != 'OWN_GOAL;,True,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND NOT goals.is_own_goal,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND NOT is_own_goal,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,13,TIMEOUT,,False,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'LEFT' AND is_own_goal = FALSE;,True,False,False,False
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'right foot' AND is_own_goal = FALSE;,True,False,False,True
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,10,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty' AND is_own_goal = 'False',True,False,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'penalty';,True,False,False,True
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 26751 AND is_own_goal = FALSE,False,False,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'Head';,True,False,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,14,FAIL,SELECT player_id FROM players WHERE player_name = 'Lionel Messi';,False,False,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 26751 AND body_part = 'right_foot' AND goal_type = 'normal_goal' AND is_own_goal = 'false',True,True,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 26751 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = $1 AND body_part = 'head' AND is_own_goal = 'no',False,True,False,True
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = $1 AND body_part = 'left_foot' AND is_own_goal = FALSE,False,True,False,False
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right_foot' AND is_own_goal = FALSE,False,True,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,10,ERROR,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,11,ERROR,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,12,ERROR,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,13,ERROR,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,14,ERROR,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,15,ERROR,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty';,True,False,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty';,True,False,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND is_own_goal = FALSE,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'head';,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'left foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'right foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty kick',True,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,12,FAIL,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'head';,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'left foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,15,FAIL,,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty kick' AND is_own_goal = FALSE,True,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND is_own_goal = FALSE,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'head';,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'left foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'right foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty' AND is_own_goal = FALSE,True,False,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty';,True,False,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND is_own_goal = FALSE,False,False,False,False
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'head' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'left foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'right foot' AND is_own_goal = FALSE,False,True,False,True
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,10,FAIL,SELECT COUNT(*) AS total_penalty FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,11,FAIL,SELECT COUNT(*) AS total_penalty_goals FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,12,FAIL,SELECT COUNT(*) AS goals_from_game FROM goals WHERE player_id = 5503 AND goal_type != 'Own Goal';,True,False,False,False
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,13,FAIL,SELECT COUNT(*) AS total_goals_head FROM goals WHERE player_id = 5503 AND goal_type = 'goal' AND is_own_goal = false,True,False,False,False
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,14,FAIL,SELECT COUNT(*) AS left_foot_goals FROM goals WHERE player_id = 5503 AND goal_type = 'left-foot' AND is_own_goal = 'no';,True,False,False,False
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,15,OK,SELECT COUNT(*) AS total_right_foot_goals FROM goals WHERE player_id = 5503 AND goal_type != 'Own Goal' AND body_part = 'Right Foot',True,True,False,False
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false,False,False,False,False
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false,False,True,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = false,False,True,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = false,False,True,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false,False,False,False,False
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false,False,True,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = false,False,True,False,True
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = false,False,True,False,True
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,10,FAIL,SELECT COUNT(*) AS total_penalties FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,11,FAIL,SELECT COUNT(*) AS goal_count FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,12,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,13,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,14,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND body_part = 'left_foot',False,True,False,False
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,15,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND body_part = 'правая нога',False,True,False,False
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,10,FAIL,SELECT COUNT(*) AS penalty_goals FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND NOT is_own_goal;,True,False,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,11,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND NOT is_own_goal;,True,False,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,12,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND is_own_goal = false AND goal_type = 'game';,True,False,False,False
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,13,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND is_own_goal = false AND body_part = 'head';,False,True,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,14,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND body_part = 'левая нога';,False,True,False,False
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,15,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND body_part = 'right foot';,False,True,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,10,FAIL,SELECT COUNT(*) AS penalty_goals_count FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,11,FAIL,SELECT COUNT(*) AS total_penalty_goals FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,12,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE AND goal_type = 'goal';,True,False,False,False
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,13,FAIL,SELECT COUNT(*) AS total_head_goals FROM goals WHERE player_id = 5503 AND goal_type = 'head';,True,False,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,14,FAIL,SELECT COUNT(*) AS goals_count FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = false;,False,True,False,True
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,15,OK,SELECT COUNT(*) AS goals_count FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot' AND is_own_goal = FALSE;,False,True,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,10,ERROR,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,11,ERROR,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,12,ERROR,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,13,ERROR,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,14,ERROR,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,15,ERROR,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,10,FAIL,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,11,FAIL,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,12,FAIL,SELECT goal_count FROM goals WHERE player_id = 5503,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,13,FAIL,,False,False,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,14,ERROR,"SELECT goal_id, match_id, player_id, team_id, period, minute, second, goal_type, body_part, is_own_goal FROM goals WHERE player_id = 5503",True,True,False,False
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,15,ERROR,,False,False,False,False
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'head' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'left foot' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'head' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'left foot' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,10,FAIL,,False,False,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,11,FAIL,"SELECT COUNT(*) FROM goals WHERE player_id IN (5503, 26751) AND goal_type != 'penalty' AND body_part != 'hand' AND is_own_goal = false",True,True,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,12,FAIL,"SELECT COUNT(*) FROM goals WHERE player_id IN (5503, 26751) AND goal_type != 'penalty' AND is_own_goal = false",True,False,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,13,FAIL,"SELECT COUNT(*) FROM goals WHERE player_id IN (5503, 26751) AND goal_type = 'header' AND is_own_goal = false",True,False,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND body_part = 'left' AND is_own_goal = false,False,True,False,True
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND goal_type != 'penalty' AND goal_type != 'own goal';,True,True,False,True
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,10,FAIL,,False,False,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id IN (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'penalty' AND is_own_goal = 0,True,False,False,True
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id IN (SELECT player_id FROM players WHERE player_name = 'Lionel Messi'),False,False,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = <player_id> AND goal_type = 'header' AND is_own_goal = false,True,False,False,False
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id IN (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND goal_type = 'left' AND body_part = 'left' AND is_own_goal = 0,True,True,False,True
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi') AND body_part = 'right' AND is_own_goal = 0,False,True,False,True
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,10,FAIL,,False,False,False,False
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 26751 AND body_part = 'head' AND is_own_goal = false,False,True,False,True
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'левая' AND is_own_goal = false,False,True,False,False
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false,False,True,False,True
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,10,FAIL,,False,False,False,False
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false,False,True,False,True
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false,False,True,False,True
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false,False,True,False,True
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 26751 AND goal_type != 'own';,True,False,False,False
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE goal_type = 'penalty';,True,False,False,True
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = (SELECT player_id FROM players WHERE player_name = 'Lionel Messi'),False,False,False,False
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,13,FAIL,"SELECT COUNT(*) AS total_goals FROM goals
+JOIN players ON goals.player_id = players.player_id
+WHERE players.player_name = 'Lionel Messi' AND goals.goal_type = 'own';",True,False,False,False
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,14,FAIL,,False,False,False,False
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,15,FAIL,"SELECT COUNT(*)
+FROM goals
+JOIN players ON goals.player_id = players.player_id
+WHERE players.player_name = (SELECT player_name FROM players WHERE player_id = 5503)
+AND players.country_name = 'Argentina'
+AND goals.body_part = 'right'",False,True,False,True
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,10,FAIL,SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'Lionel Messi' AND T1.goal_type = 'penalty',True,False,False,True
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,11,FAIL,SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'Lionel Messi' AND T2.is_own_goal = FALSE,False,False,False,False
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,12,FAIL,SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'Lionel Messi',False,False,False,False
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,13,FAIL,SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN players AS T2 ON T1.home_team_id = T2.team_id WHERE T2.player_name = 'Lionel Messi' AND T2.is_own_goal = FALSE,False,False,False,False
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,14,FAIL,SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'Lionel Messi' AND T2.body_part = 'left' AND T2.is_own_goal = FALSE,False,True,False,True
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,15,FAIL,SELECT COUNT(T1.player_id) FROM players AS T1 INNER JOIN goals AS T2 ON T1.player_id = T2.player_id WHERE T1.player_name = 'Lionel Messi' AND T2.body_part = 'right' AND T2.is_own_goal = FALSE,False,True,False,True
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,10,FAIL,,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,11,FAIL,<SQL>,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,12,FAIL,SELECT COUNT(g.goal_id) AS total_goals FROM goals g JOIN players p ON g.player_id = p.player_id WHERE g.is_own_goal = false AND p.player_name = 'Lionel Messi';,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,13,FAIL,"SELECT COUNT(*) FROM goals 
+        WHERE player_id = ? AND is_own_goal = false",False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,14,FAIL,<SQL>,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,15,FAIL,"SELECT COUNT(*) FROM goals 
+   WHERE player_id = ? 
+   AND (goal_type = '右脚' OR body_part = '右脚') 
+   AND is_own_goal = false",True,True,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 123 AND is_own_goal = false,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,11,FAIL,SELECT COUNT(goal_id) FROM goals WHERE player_id = [player_id] AND is_own_goal = false,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 123 AND is_own_goal = false,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,13,FAIL,,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,14,FAIL,,False,False,False,False
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = [id] AND is_right_foot = true,False,False,False,False
+granite4.2:3b-q8_0,off,10,FAIL,,False,False,False,False
+granite4.2:3b-q8_0,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+granite4.2:3b-q8_0,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+granite4.2:3b-q8_0,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE,False,False,False,False
+granite4.2:3b-q8_0,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+granite4.2:3b-q8_0,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'right_foot' AND is_own_goal = false;,True,False,False,False
+granite4.2:3b-q8_0,on,10,FAIL,"SELECT COUNT(*) AS penalty_count
+FROM goals
+WHERE player_id = 5503
+  AND goal_type = 'penalty'
+  AND is_own_goal = false;",True,False,False,True
+granite4.2:3b-q8_0,on,11,FAIL,"SELECT COUNT(*) AS penalty_goals
+FROM goals
+WHERE player_id = 5503
+  AND goal_type = 'penalty'
+  AND is_own_goal = false;",True,False,False,True
+granite4.2:3b-q8_0,on,12,FAIL,"SELECT COUNT(*) AS goal_count
+FROM goals
+WHERE player_id = 5503
+  AND is_own_goal = FALSE;",False,False,False,False
+granite4.2:3b-q8_0,on,13,FAIL,"SELECT COUNT(*) AS goal_count
+FROM goals
+WHERE player_id = 5503
+  AND is_own_goal = FALSE;",False,False,False,False
+granite4.2:3b-q8_0,on,14,FAIL,"SELECT COUNT(*)
+FROM goals
+WHERE player_id = 5503
+  AND body_part = 'left'
+  AND is_own_goal = false;",False,True,False,True
+granite4.2:3b-q8_0,on,15,FAIL,"SELECT COUNT(*) AS right_leg_goals
+FROM goals
+WHERE player_id = 5503
+  AND body_part = 'right leg'
+  AND is_own_goal = FALSE;",False,True,False,False
+phi4-mini:3.8b-q8_0,default,10,FAIL,SELECT COUNT(*) AS total_penalty FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+phi4-mini:3.8b-q8_0,default,11,FAIL,SELECT COUNT(*) AS total_penalty_goals FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false,True,False,False,True
+phi4-mini:3.8b-q8_0,default,12,FAIL,SELECT COUNT(*) AS goals_from_game FROM goals WHERE player_id = 5503 AND goal_type != 'Own Goal';,True,False,False,False
+phi4-mini:3.8b-q8_0,default,13,FAIL,SELECT COUNT(*) AS total_goals_head FROM goals WHERE player_id = 5503 AND goal_type = 'goal' AND is_own_goal = false,True,False,False,False
+phi4-mini:3.8b-q8_0,default,14,FAIL,SELECT COUNT(*) AS left_foot_goals FROM goals WHERE player_id = 5503 AND goal_type = 'left-foot' AND is_own_goal = 'no';,True,False,False,False
+phi4-mini:3.8b-q8_0,default,15,OK,SELECT COUNT(*) AS total_right_foot_goals FROM goals WHERE player_id = 5503 AND goal_type != 'Own Goal' AND body_part = 'Right Foot',True,True,False,False
+ministral-3:8b,default,10,FAIL,SELECT COUNT(*) AS penalty_count FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND NOT is_own_goal;,True,False,False,True
+ministral-3:8b,default,11,OK,SELECT COUNT(*) AS free_kick_goals FROM goals WHERE player_id = 5503 AND goal_type = 'Free Kick';,True,False,False,False
+ministral-3:8b,default,12,FAIL,SELECT COUNT(*) AS total_goals FROM goals WHERE player_id = 5503 AND NOT is_own_goal;,False,False,False,False
+ministral-3:8b,default,13,FAIL,SELECT COUNT(*) AS head_goals_count FROM goals WHERE player_id = 5503 AND body_part = 'head';,False,True,False,True
+ministral-3:8b,default,14,FAIL,,False,False,False,False
+ministral-3:8b,default,15,FAIL,,False,False,False,False
+granite4.2:8b-q3_K_L,off,10,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type ILIKE '%penalty%';,True,False,False,False
+granite4.2:8b-q3_K_L,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part LIKE '%штрафное%';,False,True,False,False
+granite4.2:8b-q3_K_L,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND NOT is_own_goal;,False,False,False,False
+granite4.2:8b-q3_K_L,off,13,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part ILIKE '%head%' AND is_own_goal = FALSE;,False,True,False,False
+granite4.2:8b-q3_K_L,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left_leg';,False,True,False,False
+granite4.2:8b-q3_K_L,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right_leg';,False,True,False,False
+granite4.2:8b-q3_K_L,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+granite4.2:8b-q3_K_L,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE,False,False,False,False
+granite4.2:8b-q3_K_L,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+granite4.2:8b-q3_K_L,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'head',False,True,False,True
+granite4.2:8b-q3_K_L,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = FALSE;,False,True,False,True
+granite4.2:8b-q3_K_L,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = false;,False,True,False,True
+granite4.2:8b-q3_K_M,off,10,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type ILIKE '%penalty%' AND NOT is_own_goal;,True,False,False,False
+granite4.2:8b-q3_K_M,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND NOT is_own_goal;,False,False,False,False
+granite4.2:8b-q3_K_M,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND NOT is_own_goal;,False,False,False,False
+granite4.2:8b-q3_K_M,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND NOT is_own_goal;,False,False,False,False
+granite4.2:8b-q3_K_M,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left leg';,False,True,False,False
+granite4.2:8b-q3_K_M,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right_leg';,False,True,False,False
+granite4.2:8b-q3_K_M,on,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+granite4.2:8b-q3_K_M,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+granite4.2:8b-q3_K_M,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false,False,False,False,False
+granite4.2:8b-q3_K_M,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+granite4.2:8b-q3_K_M,on,14,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE AND body_part ILIKE '%left%';,False,True,False,False
+granite4.2:8b-q3_K_M,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = FALSE,False,True,False,True
+granite4:tiny-h,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+granite4:tiny-h,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503;,False,False,False,False
+granite4:tiny-h,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503;,False,False,False,False
+granite4:tiny-h,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+granite4:tiny-h,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+granite4:tiny-h,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+phi4-mini:latest,default,10,FAIL,SELECT COUNT(*) AS total_penalty_kicks FROM goals WHERE player_id = 5503 AND goal_type = 'penalty kick';,True,False,False,False
+phi4-mini:latest,default,11,FAIL,SELECT COUNT(*) AS goal_count FROM goals WHERE player_id = 5503 AND goal_type = 'shot on goal',True,False,False,False
+phi4-mini:latest,default,12,FAIL,SELECT COUNT(*) AS goals_from_game FROM goals WHERE player_id = 5503 AND goal_type = 'regular' AND is_own_goal = false;,True,False,False,False
+phi4-mini:latest,default,13,FAIL,,False,False,False,False
+phi4-mini:latest,default,14,FAIL,,False,False,False,False
+phi4-mini:latest,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND goal_type != 'Own Goal';,True,True,False,True
+granite3.3:8b,default,10,OK,SELECT COUNT(goals.goal_id) FROM goals JOIN players ON goals.player_id = players.player_id WHERE players.player_id = 5503 AND goals.goal_type = 'Penalty';,True,False,False,False
+granite3.3:8b,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+granite3.3:8b,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = 'f';,False,False,False,False
+granite3.3:8b,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = 'f';,False,False,False,False
+granite3.3:8b,default,14,FAIL,"SELECT COUNT(*)
+FROM goals
+WHERE player_id = 5503
+AND body_part = 'left foot'",False,True,False,True
+granite3.3:8b,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = false;,False,True,False,True
+qwen2.5-coder:7b-instruct-q3_K_M,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+qwen2.5-coder:7b-instruct-q3_K_M,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+qwen2.5-coder:7b-instruct-q3_K_M,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false,False,False,False,False
+qwen2.5-coder:7b-instruct-q3_K_M,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false,False,False,False,False
+qwen2.5-coder:7b-instruct-q3_K_M,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left';,False,True,False,True
+qwen2.5-coder:7b-instruct-q3_K_M,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right';,False,True,False,True
+qwen2.5-coder:7b,default,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+qwen2.5-coder:7b,default,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty';,True,False,False,True
+qwen2.5-coder:7b,default,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+qwen2.5-coder:7b,default,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+qwen2.5-coder:7b,default,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left';,False,True,False,True
+qwen2.5-coder:7b,default,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right';,False,True,False,True
+bonsai-2:9b,off,10,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty',True,False,False,True
+bonsai-2:9b,off,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;,True,False,False,True
+bonsai-2:9b,off,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false;,False,False,False,False
+bonsai-2:9b,off,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part != 'head',False,True,False,False
+bonsai-2:9b,off,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = false;,False,True,False,True
+bonsai-2:9b,off,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;,False,True,False,True
+bonsai-2:9b,on,10,OK,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty' AND is_own_goal = FALSE;,True,False,False,False
+bonsai-2:9b,on,11,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE;,True,False,False,True
+bonsai-2:9b,on,12,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;,False,False,False,False
+bonsai-2:9b,on,13,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'head' AND is_own_goal = false;,True,False,False,True
+bonsai-2:9b,on,14,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'left' AND is_own_goal = FALSE;,False,True,False,True
+bonsai-2:9b,on,15,FAIL,SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot' AND is_own_goal = TRUE;,False,True,False,False

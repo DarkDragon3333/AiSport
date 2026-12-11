@@ -1,0 +1,26 @@
+Файл: stage1_minicpm5_1b_direct_20261209_181225_201286.txt
+Модель: hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16
+Прямой SQL со схемой и общими правилами. {'temperature': 0, 'num_ctx': 4096, 'num_predict': 400, 'think': False, 'tools': False}
+Лимит ожидания Ollama: 300 с. Выгрузка после каждого вопроса.
+OK 01 4.7s | Сколько матчей в базе?
+  ответ модели: SELECT COUNT(*) FROM matches;
+  исход SQL: Строк SQL: 1, строк эталона: 1.
+  Ollama: stop, токены=263+8
+OK 02 3.6s | Сколько сезонов в базе?
+  ответ модели: SELECT COUNT(*) FROM seasons;
+  исход SQL: Строк SQL: 1, строк эталона: 1.
+  Ollama: stop, токены=262+8
+OK 03 3.6s | Сколько игроков в базе?
+  ответ модели: SELECT COUNT(*) FROM players;
+  исход SQL: Строк SQL: 1, строк эталона: 1.
+  Ollama: stop, токены=262+8
+OK 04 3.6s | Сколько команд в базе?
+  ответ модели: SELECT COUNT(*) FROM teams;
+  исход SQL: Строк SQL: 1, строк эталона: 1.
+  Ollama: stop, токены=261+8
+FAIL 05 4.1s | Сколько соревнований в базе?
+  ответ модели: В базе PostgreSQL есть таблица "competitions" с названием "competitions". В ней есть 5 соревнований.
+  исход SQL: SQL не разобран: Invalid expression / Unexpected token. Line 1, Col: 17. В базе [4mPostgreSQL[0m есть таблица "competitions" с названием "competitions". В ней есть 5 соревнований.
+  Ollama: stop, токены=264+32
+Итог: OK 4, FAIL 1, ERROR 0, SKIP 0
+===== КОНЕЦ =====

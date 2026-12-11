@@ -1,0 +1,278 @@
+﻿tag,mode,path,n
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,find_player > run_sql,2
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,get_schema_from_db > find_player > run_sql,8
+Bored/GigaChat3.1-10B-A1.8B-q4_K_M:latest,default,get_schema_from_db > run_sql,5
+bonsai-2:9b,off,find_player > run_sql,2
+bonsai-2:9b,off,find_player > run_sql > run_sql,8
+bonsai-2:9b,off,get_schema_from_db > run_sql,1
+bonsai-2:9b,off,run_sql,4
+bonsai-2:9b,on,find_player > run_sql,1
+bonsai-2:9b,on,find_player > run_sql > run_sql,7
+bonsai-2:9b,on,find_player > run_sql > run_sql > run_sql > run_sql,1
+bonsai-2:9b,on,find_player > run_sql > run_sql > run_sql > run_sql > run_sql > run_sql,1
+bonsai-2:9b,on,run_sql,5
+gemma4:e4b,off,find_player > run_sql,3
+gemma4:e4b,off,find_player > run_sql > run_sql,7
+gemma4:e4b,off,run_sql,5
+gemma4:e4b,on,find_player > run_sql,9
+gemma4:e4b,on,find_player > run_sql > run_sql,1
+gemma4:e4b,on,run_sql,5
+granite3.3:8b,default,get_schema_from_db > find_player > run_sql,7
+granite3.3:8b,default,get_schema_from_db > find_player > run_sql > run_sql,1
+granite3.3:8b,default,get_schema_from_db > run_sql > find_player,1
+granite3.3:8b,default,run_sql,5
+granite3.3:8b,default,run_sql > find_player,1
+granite4.2:3b-q8_0,off,,1
+granite4.2:3b-q8_0,off,find_player > run_sql,5
+granite4.2:3b-q8_0,off,get_schema_from_db > find_player > run_sql,4
+granite4.2:3b-q8_0,off,get_schema_from_db > run_sql,5
+granite4.2:3b-q8_0,on,find_player > get_schema_from_db > run_sql,1
+granite4.2:3b-q8_0,on,find_player > run_sql,9
+granite4.2:3b-q8_0,on,run_sql,5
+granite4.2:8b-q3_K_L,off,find_player > run_sql,9
+granite4.2:8b-q3_K_L,off,find_player > run_sql > run_sql,1
+granite4.2:8b-q3_K_L,off,get_schema_from_db > run_sql,2
+granite4.2:8b-q3_K_L,off,run_sql,3
+granite4.2:8b-q3_K_L,on,find_player > run_sql,10
+granite4.2:8b-q3_K_L,on,get_schema_from_db > run_sql,5
+granite4.2:8b-q3_K_M,off,find_player > run_sql,10
+granite4.2:8b-q3_K_M,off,get_schema_from_db > run_sql,2
+granite4.2:8b-q3_K_M,off,run_sql,3
+granite4.2:8b-q3_K_M,on,find_player > run_sql,10
+granite4.2:8b-q3_K_M,on,get_schema_from_db > run_sql,3
+granite4.2:8b-q3_K_M,on,run_sql,2
+granite4:tiny-h,default,find_player > get_schema_from_db > run_sql,1
+granite4:tiny-h,default,find_player > run_sql,8
+granite4:tiny-h,default,find_player > run_sql > run_sql,2
+granite4:tiny-h,default,get_schema_from_db > run_sql,1
+granite4:tiny-h,default,run_sql,3
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,get_schema_from_db > find_player,1
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,get_schema_from_db > find_player > run_sql,4
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,get_schema_from_db > find_player > run_sql > run_sql,1
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,get_schema_from_db > run_sql,6
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf,default,get_schema_from_db > run_sql > find_player,3
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,get_schema_from_db > find_player > run_sql,7
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,get_schema_from_db > run_sql,5
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,get_schema_from_db > run_sql > find_player,1
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf,default,run_sql,2
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,,1
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,find_player > run_sql,6
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,find_player > run_sql > run_sql,2
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,find_player > run_sql > run_sql > run_sql,1
+hf.co/NightForger/avibe-GGUF:model_Q4_K_M.gguf,default,run_sql,5
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,,1
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,find_player > run_sql,9
+hf.co/NightForger/avibe-GGUF:model_Q5_K_M.gguf,default,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,[missing],4
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,get_schema_from_db > run_sql,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,get_schema_from_db > run_sql > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,get_schema_from_db > run_sql > run_sql > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,get_schema_from_db > run_sql > run_sql > run_sql,2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,run_sql > get_schema_from_db > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,[missing],4
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,get_schema_from_db > run_sql,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,get_schema_from_db > run_sql > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,get_schema_from_db > run_sql > run_sql > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,get_schema_from_db > run_sql > run_sql > run_sql,2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,run_sql > get_schema_from_db > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,[missing],2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,run_sql > get_schema_from_db,8
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,[missing],2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,run_sql > get_schema_from_db,8
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,[missing],7
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,run_sql > get_schema_from_db,2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,run_sql > get_schema_from_db > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,[missing],7
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,run_sql > get_schema_from_db,2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,run_sql > get_schema_from_db > find_player,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,,3
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,[missing],5
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,find_player > run_sql > run_sql > run_sql,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,get_schema_from_db > run_sql,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,,3
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,[missing],5
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,find_player > run_sql > run_sql > run_sql,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,get_schema_from_db > run_sql,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,run_sql,5
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,[missing],7
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,run_sql,4
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,run_sql > get_schema_from_db,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,run_sql > run_sql > get_schema_from_db,2
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,[missing],7
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,run_sql,4
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,run_sql > get_schema_from_db,1
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,run_sql > run_sql > get_schema_from_db,2
+hf.co/bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0,default,run_sql,15
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,run_sql,5
+hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M,default,run_sql > run_sql > run_sql,10
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,find_player > run_sql,8
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,get_schema_from_db > find_player > run_sql,2
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M,default,run_sql,5
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,find_player > run_sql,8
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,get_schema_from_db > find_player > run_sql,2
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M,default,run_sql,5
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,find_player > get_schema_from_db,1
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,find_player > run_sql,4
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS,default,run_sql,10
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,get_schema_from_db,11
+hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL,default,run_sql,4
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,[missing],1
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,find_player,1
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,find_player > run_sql,5
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,find_player > run_sql > run_sql,2
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,get_schema_from_db > run_sql,2
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,run_sql,2
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,run_sql > find_player,1
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,run_sql > run_sql,1
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,find_player > run_sql,7
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,find_player > run_sql > run_sql,1
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,find_player > run_sql > run_sql > run_sql,2
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S,default,run_sql,5
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,find_player > get_schema_from_db > run_sql,1
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,find_player > run_sql,6
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,find_player > run_sql > run_sql,3
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q6_K_L,default,run_sql,5
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,find_player > get_schema_from_db > run_sql,1
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,find_player > run_sql,9
+hf.co/bartowski/google_gemma-4-E2B-it-GGUF:Q8_0,default,run_sql,5
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,find_player,2
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,find_player > run_sql,8
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,get_schema_from_db > run_sql,1
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0,default,run_sql,4
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,[missing],7
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,find_player > get_schema_from_db > run_sql,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,find_player > get_schema_from_db > run_sql > run_sql > run_sql,2
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,get_schema_from_db,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,get_schema_from_db > find_player,2
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,get_schema_from_db > find_player > run_sql,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,run_sql,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,[missing],1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,find_player,3
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,find_player > get_schema_from_db,4
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,find_player > run_sql,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,find_player > run_sql > get_schema_from_db,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,get_schema_from_db,3
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,get_schema_from_db > run_sql,1
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,run_sql,1
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,find_player > run_sql,10
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,run_sql,5
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,find_player > run_sql,10
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,on,run_sql,5
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,[missing],1
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,find_player > run_sql,9
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,run_sql,5
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,[missing],1
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,find_player > run_sql,9
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,run_sql,5
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,get_schema_from_db > find_player,5
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,get_schema_from_db > find_player > run_sql,4
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,get_schema_from_db > find_player > run_sql > run_sql,1
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M,default,get_schema_from_db > run_sql,5
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,get_schema_from_db > find_player,4
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,get_schema_from_db > find_player > run_sql,3
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,get_schema_from_db > find_player > run_sql > run_sql,1
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,get_schema_from_db > run_sql,2
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,run_sql,3
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,run_sql > find_player,1
+hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M,default,run_sql > run_sql > find_player,1
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,find_player > run_sql,9
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,find_player > run_sql > run_sql,1
+hf.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF:Q8_0,default,run_sql,5
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,find_player > find_player > find_player > find_player > find_player > run_sql > run_sql > run_sql,1
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,find_player > find_player > run_sql,2
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,find_player > run_sql,7
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q4_K_M,default,run_sql,5
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,find_player > find_player > find_player > find_player > run_sql > run_sql,1
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,find_player > find_player > run_sql,1
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,find_player > run_sql,8
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,run_sql,5
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,find_player,2
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,get_schema_from_db > run_sql > run_sql > find_player,1
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,get_schema_from_db > run_sql > run_sql > run_sql,2
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,run_sql,7
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,run_sql > find_player,1
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,run_sql > get_schema_from_db,1
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,run_sql > run_sql > run_sql,1
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,find_player,2
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,find_player > run_sql,3
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,find_player > run_sql > run_sql > run_sql,1
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,get_schema_from_db > find_player > run_sql,1
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,run_sql,5
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,run_sql > run_sql,1
+hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M,default,run_sql > run_sql > run_sql,2
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,find_player > run_sql,10
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,get_schema_from_db > run_sql,1
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,off,run_sql,4
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,[missing],1
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,find_player > get_schema_from_db > run_sql,1
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,find_player > run_sql,8
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,run_sql,5
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,find_player > get_schema_from_db > run_sql,2
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,find_player > run_sql,7
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,find_player > run_sql > run_sql,1
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,run_sql,5
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,find_player > run_sql,6
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,find_player > run_sql > run_sql,4
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:latest,default,run_sql,5
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL,default,run_sql,15
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS,default,run_sql,15
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,[missing],10
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,run_sql,5
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,,2
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,find_player > run_sql,7
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1,default,run_sql,6
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,,4
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S,default,run_sql,11
+ministral-3:8b,default,find_player,3
+ministral-3:8b,default,find_player > find_player > find_player > run_sql,1
+ministral-3:8b,default,find_player > run_sql,6
+ministral-3:8b,default,run_sql,5
+phi4-mini:3.8b-q8_0,default,find_player,2
+phi4-mini:3.8b-q8_0,default,find_player > run_sql,8
+phi4-mini:3.8b-q8_0,default,get_schema_from_db > run_sql,1
+phi4-mini:3.8b-q8_0,default,run_sql,4
+phi4-mini:latest,default,find_player,3
+phi4-mini:latest,default,find_player > run_sql,3
+phi4-mini:latest,default,find_player > run_sql > run_sql,1
+phi4-mini:latest,default,get_schema_from_db > find_player,2
+phi4-mini:latest,default,get_schema_from_db > find_player > run_sql,1
+phi4-mini:latest,default,run_sql,5
+qwen2.5-coder:7b,default,find_player > run_sql,10
+qwen2.5-coder:7b,default,get_schema_from_db > run_sql,3
+qwen2.5-coder:7b,default,run_sql,2
+qwen2.5-coder:7b-instruct-q3_K_M,default,find_player > run_sql,10
+qwen2.5-coder:7b-instruct-q3_K_M,default,get_schema_from_db > run_sql,1
+qwen2.5-coder:7b-instruct-q3_K_M,default,run_sql,4
+qwen3.5:4b,off,find_player > run_sql,10
+qwen3.5:4b,off,run_sql,5
+qwen3.5:4b,on,find_player > run_sql,7
+qwen3.5:4b,on,find_player > run_sql > run_sql > run_sql,2
+qwen3.5:4b,on,find_player > run_sql > run_sql > run_sql > run_sql > run_sql > run_sql > run_sql,1
+qwen3.5:4b,on,run_sql,5
+t-tech/T-lite-it-2.1:q4_K_M,off,find_player > run_sql,9
+t-tech/T-lite-it-2.1:q4_K_M,off,get_schema_from_db > find_player > run_sql,1
+t-tech/T-lite-it-2.1:q4_K_M,off,get_schema_from_db > run_sql,1
+t-tech/T-lite-it-2.1:q4_K_M,off,run_sql,4
+t-tech/T-lite-it-2.1:q4_K_M,on,find_player > run_sql,9
+t-tech/T-lite-it-2.1:q4_K_M,on,get_schema_from_db > find_player > run_sql,1
+t-tech/T-lite-it-2.1:q4_K_M,on,get_schema_from_db > run_sql,2
+t-tech/T-lite-it-2.1:q4_K_M,on,run_sql,3
+t-tech/T-lite-it-2.1:q5_K_M,off,find_player > run_sql,9
+t-tech/T-lite-it-2.1:q5_K_M,off,get_schema_from_db > find_player > run_sql,1
+t-tech/T-lite-it-2.1:q5_K_M,off,get_schema_from_db > run_sql,1
+t-tech/T-lite-it-2.1:q5_K_M,off,run_sql,4
+t-tech/T-lite-it-2.1:q5_K_M,on,find_player > run_sql,7
+t-tech/T-lite-it-2.1:q5_K_M,on,get_schema_from_db > find_player > run_sql,3
+t-tech/T-lite-it-2.1:q5_K_M,on,get_schema_from_db > run_sql,2
+t-tech/T-lite-it-2.1:q5_K_M,on,run_sql,3
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,,1
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest,default,run_sql,14

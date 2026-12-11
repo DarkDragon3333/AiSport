@@ -1,0 +1,21 @@
+# Пишут SQL/JSON/теги в тексте; native tools API при этом доступен.
+# Адаптер: bind_tools + text_tool_bridge.
+
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS
+hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1
+hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M
+hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf
+phi4-mini:3.8b-q8_0
+phi4-mini:latest
+granite3.3:8b
+qwen2.5-coder:7b-instruct-q3_K_M
+qwen2.5-coder:7b

@@ -1,0 +1,149 @@
+Файл: stage1_adapted_20261206_215213.txt
+Повтор этапа 1 с адаптерами. T=0, num_ctx=4096.
+Адаптеры: text_sql, deepseek_r1 (reasoning=False), no_tools (без bind_tools).
+Ход графа дольше 180 с — модель пропускается.
+Модели: hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M, hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M, hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M, hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S, hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M, hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS, hf.co/bartowski/glm-4-9b-chat-GGUF:Q4_K_S, hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0, hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS, hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_K_S, hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL, hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1, hf.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF:Q8_0, hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q4_K_M, hf.co/bartowski/Ministral-8B-Instruct-2410-GGUF:Q5_K_M, hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16, hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf, hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf, phi4-mini:3.8b-q8_0, phi4-mini:latest, granite3.3:8b, qwen2.5-coder:7b-instruct-q3_K_M, qwen2.5-coder:7b, yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest, hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:IQ4_XS, hf.co/bartowski/ai-sage_GigaChat3-10B-A1.8B-GGUF:Q3_K_XL, hf.co/internlm/internlm2_5-7b-chat-gguf:Q4_K_M, hf.co/internlm/internlm2_5-7b-chat-gguf:Q5_K_M, hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M, hf.co/mradermacher/openPangu-Embedded-7B-V1.1-GGUF:Q4_K_M
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M =====
+адаптер: deepseek_r1
+  выключает reasoning и разбирает текст в вызов инструмента
+OK 01   52.1s шаги=2 токены=359+287 | Сколько матчей в базе?
+  ответ: 
+
+Результат запроса: \boxed{136}
+  sql: SELECT COUNT(*) FROM matches
+OK 02   10.6s шаги=2 токены=334+279 | Сколько сезонов в базе?
+  ответ: 
+
+Сезонов: \boxed{4}, Соревнований: \boxed{4}, Команд: \boxed{4}, Игроков: \boxed{4}, Матчей: \boxed{4}
+  sql: SELECT COUNT(season_id) FROM seasons
+OK 03   13.2s шаги=2 токены=359+317 | Сколько игроков в базе?
+  ответ: 
+
+Итак, результат запроса показывает, что в базе **827** игроков.
+  sql: SELECT COUNT(player_id) FROM players
+OK 04   10.6s шаги=2 токены=334+213 | Сколько команд в базе?
+  ответ: 
+
+В базе 28 команд. \boxed{28}
+  sql: SELECT COUNT(DISTINCT team_id) FROM teams
+OK 05   13.7s шаги=2 токены=366+375 | Сколько соревнований в базе?
+  ответ: 
+
+Соревнований в базе — \boxed{1}.
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 40% пик 50% | озу пик 89% (28.4/31.9 ГиБ) | видеокарта среднее 83% пик 91% | видеопамять пик 5248/6144 МиБ
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M =====
+адаптер: deepseek_r1
+  выключает reasoning и разбирает текст в вызов инструмента
+OK 01   71.5s шаги=2 токены=284+62 | Сколько матчей в базе?
+  ответ: </think>
+
+Число матчей в базе — это количество строк в таблице `matches`. Для получения точного значения выполните следующий SQL-запрос:
+
+```sql
+SELECT COUNT(*) FROM matches;
+```
+
+Результат запроса будет представлен в вашем приложении.
+  sql: SELECT COUNT(match_id) FROM matches
+OK 02   49.9s шаги=2 токены=334+320 | Сколько сезонов в базе?
+  ответ: 
+
+Сезонов в базе: \boxed{4}
+  sql: SELECT COUNT(season_id) FROM seasons
+OK 03   30.6s шаги=2 токены=284+18 | Сколько игроков в базе?
+  ответ: </think>
+
+Число игроков в базе: **827**
+  sql: SELECT COUNT(player_id) FROM players
+OK 04   34.3s шаги=2 токены=334+297 | Сколько команд в базе?
+  ответ: 
+
+Число команд в базе: \boxed{28}
+  sql: SELECT COUNT(DISTINCT team_id) FROM teams
+OK 05   14.9s шаги=2 токены=286+21 | Сколько соревнований в базе?
+  ответ: </think>
+
+Число соревнований в базе равно **1**.
+  sql: SELECT COUNT(competition_id) FROM competitions
+нагрузка: проц среднее 69% пик 90% | озу пик 89% (28.6/31.9 ГиБ) | видеокарта среднее 37% пик 50% | видеопамять пик 5267/6144 МиБ
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M =====
+адаптер: deepseek_r1
+  выключает reasoning и разбирает текст в вызов инструмента
+OK 01   42.5s шаги=2 токены=282+50 | Сколько матчей в базе?
+  ответ: **
+</think>
+
+Для получения количества матчей в базе, выполните запрос:
+
+```sql
+SELECT COUNT(match_id) FROM matches;
+```
+
+**Ответ:**
+
+Число матчей в базе равно **136**.
+  sql: SELECT COUNT(match_id) FROM matches
+OK 02   48.8s шаги=2 токены=425+398 | Сколько сезонов в базе?
+  ответ: 
+
+Сколько сезонов в базе?  
+Ответ: **4 сезона**.
+  sql: SELECT COUNT(season_id) FROM seasons
+OK 03   37.1s шаги=2 токены=431+242 | Сколько игроков в базе?
+  ответ: пусто
+  sql: SELECT COUNT(player_id) FROM players
+OK 04   14.0s шаги=2 токены=280+61 | Сколько команд в базе?
+  ответ: **
+</think>
+
+Для получения количества команд в базе, выполните запрос:
+
+```sql
+SELECT COUNT(team_id) FROM teams;
+```
+
+**Ответ:**
+
+```
+(28,)
+```
+
+Это означает, что в базе зарегистрировано **28 команд**.
+  sql: SELECT COUNT(team_id) FROM teams
+OK 05   20.9s шаги=2 токены=283+48 | Сколько соревнований в базе?
+  ответ: **
+</think>
+
+Для определения количества соревнований в базе, выполните запрос:
+
+```sql
+SELECT COUNT(*) FROM competitions;
+```
+
+**Ответ:**
+
+Число соревнований — **1**.
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 61% пик 81% | озу пик 71% (22.9/31.9 ГиБ) | видеокарта среднее 52% пик 57% | видеопамять пик 5465/6144 МиБ
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S =====
+адаптер: deepseek_r1
+  выключает reasoning и разбирает текст в вызов инструмента
+OK 01  108.2s шаги=2 токены=791+132 | Сколько матчей в базе?
+  ответ: Количество матчей в базе данных составляет **136**.
+  sql: SELECT COUNT(match_id) FROM matches
+OK 02   71.0s шаги=2 токены=691+250 | Сколько сезонов в базе?
+  ответ: Количество сезонов в базе данных равно **4**.
+  sql: SELECT COUNT(*) FROM seasons
+ERROR 03  120.8s шаги=None токены=None+None | Сколько игроков в базе?
+  ошибка: peer closed connection without sending complete message body (incomplete chunked read)
+ERROR 04    0.0s шаги=None токены=None+None | Сколько команд в базе?
+  ошибка: Server disconnected without sending a response.
+ERROR 05    0.0s шаги=None токены=None+None | Сколько соревнований в базе?
+  ошибка: Server disconnected without sending a response.
+нагрузка: проц среднее 60% пик 88% | озу пик 70% (22.6/31.9 ГиБ) | видеокарта среднее 36% пик 40% | видеопамять пик 5475/6144 МиБ | ollama: docker (Error response from daemon: container 4ae45428a778672ea7ff0d7c842f23dc8bb7c37fbabe74c02baab7c656832d8e is not running)
+

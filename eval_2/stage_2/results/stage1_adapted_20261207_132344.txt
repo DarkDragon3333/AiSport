@@ -1,0 +1,177 @@
+Файл: stage1_adapted_20261207_132344.txt
+Повтор этапа 1 с адаптерами. T=0, num_ctx=4096.
+Адаптеры: text_sql, deepseek_r1 (reasoning=False), no_tools (без bind_tools).
+Ход графа дольше 300 с — модель пропускается.
+Режим --unstable: выгрузка модели из Ollama после каждого вопроса.
+Модели: hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf, hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16, hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1, hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS, hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M
+
+===== hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01    7.2s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02    5.5s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+OK 03    5.4s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+FAIL 04   12.8s шаги=3 токены=980+24 | Сколько команд в базе?
+  ответ: {"name": "run_sql", "arguments": {"query": "SELECT COUNT(competition_id) FROM competitions"}}
+  sql: None
+OK 05   15.5s шаги=3 токены=None+None | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 38% пик 51% | озу пик 67% (21.5/31.9 ГиБ) | видеокарта среднее 60% пик 88% | видеопамять пик 3963/6144 МиБ | ollama: модель не в памяти
+
+===== hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16 =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01    6.1s шаги=2 токены=686+63 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+ПРОПУСК: ход графа дольше 300 с. Дальше эта модель не идёт.
+SKIP 02 | Сколько сезонов в базе?
+SKIP 03 | Сколько игроков в базе?
+SKIP 04 | Сколько команд в базе?
+SKIP 05 | Сколько соревнований в базе?
+нагрузка: проц среднее 42% пик 60% | озу пик 67% (21.4/31.9 ГиБ) | видеокарта среднее 83% пик 85% | видеопамять пик 2911/6144 МиБ | ollama вес 1.9 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1 =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01   11.1s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02    7.8s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+OK 03    7.8s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+OK 04    7.5s шаги=2 токены=None+None | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams
+OK 05    7.9s шаги=2 токены=None+None | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 29% пик 64% | озу пик 66% (21.4/31.9 ГиБ) | видеокарта среднее 11% пик 47% | видеопамять пик 5299/6144 МиБ | ollama: модель не в памяти
+
+===== hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01   12.7s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02    8.0s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+OK 03    7.4s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+OK 04    7.5s шаги=2 токены=None+None | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams
+OK 05    7.8s шаги=2 токены=None+None | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 31% пик 56% | озу пик 67% (21.5/31.9 ГиБ) | видеокарта среднее 6% пик 53% | видеопамять пик 5487/6144 МиБ | ollama: модель не в памяти
+
+===== hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M =====
+адаптер: no_tools
+  вызывает модель без tools API и разбирает текст в вызов инструмента
+OK 01   21.4s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02   20.4s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons;
+OK 03   18.8s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) AS players FROM players;
+OK 04   20.0s шаги=2 токены=None+None | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams
+ПРОПУСК: ход графа дольше 300 с. Дальше эта модель не идёт.
+SKIP 05 | Сколько соревнований в базе?
+нагрузка: проц среднее 61% пик 79% | озу пик 68% (21.7/31.9 ГиБ) | видеокарта среднее 51% пик 57% | видеопамять пик 5441/6144 МиБ | ollama вес 5.4 ГБ | слои CPU/GPU 12%/88%
+
+===== НАГРУЗКА =====
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf | проц среднее 38% пик 51% | озу пик 67% (21.5/31.9 ГиБ) | видеокарта среднее 60% пик 88% | видеопамять пик 3963/6144 МиБ | ollama: модель не в памяти
+
+===== hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16 =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01    6.1s шаги=2 токены=686+63 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+ПРОПУСК: ход графа дольше 300 с. Дальше эта модель не идёт.
+SKIP 02 | Сколько сезонов в базе?
+SKIP 03 | Сколько игроков в базе?
+SKIP 04 | Сколько команд в базе?
+SKIP 05 | Сколько соревнований в базе?
+нагрузка: проц среднее 42% пик 60% | озу пик 67% (21.4/31.9 ГиБ) | видеокарта среднее 83% пик 85% | видеопамять пик 2911/6144 МиБ | ollama вес 1.9 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1 =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01   11.1s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02    7.8s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+OK 03    7.8s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+OK 04    7.5s шаги=2 токены=None+None | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams
+OK 05    7.9s шаги=2 токены=None+None | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 29% пик 64% | озу пик 66% (21.4/31.9 ГиБ) | видеокарта среднее 11% пик 47% | видеопамять пик 5299/6144 МиБ | ollama: модель не в памяти
+
+===== hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01   12.7s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02    8.0s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+OK 03    7.4s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+OK 04    7.5s шаги=2 токены=None+None | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams
+OK 05    7.8s шаги=2 токены=None+None | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 31% пик 56% | озу пик 67% (21.5/31.9 ГиБ) | видеокарта среднее 6% пик 53% | видеопамять пик 5487/6144 МиБ | ollama: модель не в памяти
+
+===== hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M =====
+адаптер: no_tools
+  вызывает модель без tools API и разбирает текст в вызов инструмента
+OK 01   21.4s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02   20.4s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons;
+OK 03   18.8s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) AS players FROM players;
+OK 04   20.0s шаги=2 токены=None+None | Сколько команд в базе?
+  ответ: 28
+  sql: SELECT COUNT(*) FROM teams
+ПРОПУСК: ход графа дольше 300 с. Дальше эта модель не идёт.
+SKIP 05 | Сколько соревнований в базе?
+нагрузка: проц среднее 61% пик 79% | озу пик 68% (21.7/31.9 ГиБ) | видеокарта среднее 51% пик 57% | видеопамять пик 5441/6144 МиБ | ollama вес 5.4 ГБ | слои CPU/GPU 12%/88%
+
+
+
+===== КОНЕЦ =====

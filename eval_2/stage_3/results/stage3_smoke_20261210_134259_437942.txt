@@ -1,0 +1,49 @@
+Файл: stage3_smoke_20261210_134259_437942.txt
+Этап 3. Проверка полного графа и режимов рассуждения.
+Модели: gemma4:e4b, hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M
+Вопросов: 3. Тегов: 2. Проходов: 2.
+
+===== gemma4:e4b [off] =====
+адаптер: native
+параметры: T=0, num_ctx=4096, num_predict=None, предел хода 180 с
+OK 01 44.946s шаги=2 токены=1018+24 SQL=да граф=да | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+  trace: dd79e39086a64be3ae2bc30645c8a176
+OK 02  1.792s шаги=3 токены=2166+37 SQL=да граф=да | Сколько игроков в базе? Сначала вызови get_schema_from_db, затем run_sql.
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players;
+  trace: 9df01621540c4f9b96779d7da6d7cf1b
+OK 03  2.399s шаги=4 токены=3185+73 SQL=да граф=да | Сколько всего голов забил Lionel Messi? Сначала вызови get_schema_from_db, затем find_player, затем run_sql с полученным player_id.
+  ответ: 138
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = FALSE;
+  trace: 5afe39307bd648d4a3dab667f001303b
+нагрузка: проц среднее 29% пик 58% | озу пик 78% (25.1/31.9 ГиБ) | видеокарта среднее 18% пик 48% | видеопамять пик 5507/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [off] =====
+адаптер: deepseek_r1
+параметры: T=0, num_ctx=4096, num_predict=None, предел хода 180 с
+OK 01 35.967s шаги=2 токены=None+None SQL=да граф=да | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+  trace: cf2a866ebd1147108ed0c9ec559c8068
+OK 02  6.287s шаги=2 токены=None+None SQL=да граф=нет | Сколько игроков в базе? Сначала вызови get_schema_from_db, затем run_sql.
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+  trace: 550f6b5cf5bf4747aae4db12eef23ee3
+FAIL 03 16.456s шаги=1 токены=None+None SQL=нет граф=нет | Сколько всего голов забил Lionel Messi? Сначала вызови get_schema_from_db, затем find_player, затем run_sql с полученным player_id.
+  ответ: {"value": "100"}
+  sql: None
+  trace: 51c172d6821d4caab79ef5afa91817e8
+нагрузка: проц среднее 38% пик 58% | озу пик 74% (23.8/31.9 ГиБ) | видеокарта среднее 24% пик 90% | видеопамять пик 5352/6144 МиБ | ollama вес 4.6 ГБ | слои CPU/GPU 0%/100%
+
+===== НАГРУЗКА =====
+gemma4:e4b [off] | проц среднее 29% пик 58% | озу пик 78% (25.1/31.9 ГиБ) | видеокарта среднее 18% пик 48% | видеопамять пик 5507/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [off] | проц среднее 38% пик 58% | озу пик 74% (23.8/31.9 ГиБ) | видеокарта среднее 24% пик 90% | видеопамять пик 5352/6144 МиБ | ollama вес 4.6 ГБ | слои CPU/GPU 0%/100%
+
+===== ИТОГИ =====
+gemma4:e4b [off] | SQL 3/3 | граф 3/3
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [off] | SQL 2/3 | граф 1/3
+Всего совпадений с эталоном SQL: 5/6.
+
+===== КОНЕЦ =====

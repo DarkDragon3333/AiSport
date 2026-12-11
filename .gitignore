@@ -1,6 +1,38 @@
 .env
+.env.*
+!.env.example
 .venv/
 __pycache__/
 *.pyc
 .idea/
 docker-compose.override.yaml
+test_exersise
+work_out
+.agents
+.cursor
+
+# Промежуточные логи исследования eval_1. Опубликованный набор — в архивной ветке.
+eval_1/results/session_history.md
+eval_1/results/hard10_*.txt
+!eval_1/results/hard10_gemma_qwen_rules_5_and_8.txt
+!eval_1/results/hard10_gemma_qwen_rules_5_and_8_old_prompt_second_run.txt
+eval_1/results/model_compare_2_final_models_*.txt
+eval_1/results/model_compare_4_final_models_*.txt
+eval_1/results/model_compare_gemma_qwen_rules_*.txt
+!eval_1/results/model_compare_gemma_qwen_rules_20261203_220220.txt
+!eval_1/results/model_compare_gemma_qwen_rules_20261204_114421.txt
+!eval_1/results/model_compare_gemma_qwen_rules_20261204_132349.txt
+!eval_1/results/model_compare_gemma_qwen_rules_20261204_142304.txt
+!eval_1/results/model_compare_gemma_qwen_rules_20261204_143146.txt
+!eval_1/results/model_compare_gemma_qwen_rules_20261204_161513.txt
+eval_1/results/scripts_processed results/model_compare_summary.txt
+eval_1/results/scripts_processed results/model_compare_90_summary.txt
+eval_1/results/scripts_processed results/model_compare_90_rules_summary.txt
+eval_1/data/exports_*.json
+eval_1/data/compare_qwen_gemma_with_new_rules_3_times.json
+eval_1/data/2_models_with_new_rules_2_times.json
+eval_1/data/error_questions_after_new_rules.json
+eval_1/data/model_compare_4_final_models_90_questions_with_RAG_old_prompt_with_8_rules_results.txt
+eval_1/data/model_compare_2_models_90_questions_with_new_rules_results.txt
+eval_1/data/model_compare_hard10_results.txt
+eval_1/data/model_compare_results.txt

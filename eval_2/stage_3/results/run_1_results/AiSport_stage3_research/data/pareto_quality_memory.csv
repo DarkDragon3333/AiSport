@@ -1,0 +1,6 @@
+﻿tag,mode,ok,vram_peak_mib
+qwen3.5:4b,on,11,4813
+bonsai-2:9b,on,10,4176
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M,default,9,2415
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,2,2263
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,1,2159

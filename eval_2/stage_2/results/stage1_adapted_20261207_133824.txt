@@ -1,0 +1,27 @@
+Файл: stage1_adapted_20261207_133824.txt
+Повтор этапа 1 с адаптерами. T=0, num_ctx=4096.
+Адаптеры: text_sql, deepseek_r1 (reasoning=False), no_tools (без bind_tools).
+Ход графа дольше 300 с — модель пропускается.
+Режим --unstable: выгрузка модели из Ollama после каждого вопроса.
+Модели: hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf, hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16, hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_1, hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_XS, hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M
+
+===== hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01    8.6s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+OK 02    4.8s шаги=2 токены=None+None | Сколько сезонов в базе?
+  ответ: 4
+  sql: SELECT COUNT(*) FROM seasons
+OK 03    4.9s шаги=2 токены=None+None | Сколько игроков в базе?
+  ответ: 827
+  sql: SELECT COUNT(*) FROM players
+FAIL 04   11.4s шаги=3 токены=980+24 | Сколько команд в базе?
+  ответ: {"name": "run_sql", "arguments": {"query": "SELECT COUNT(competition_id) FROM competitions"}}
+  sql: None
+OK 05   13.9s шаги=3 токены=None+None | Сколько соревнований в базе?
+  ответ: 1
+  sql: SELECT COUNT(*) FROM competitions
+нагрузка: проц среднее 31% пик 47% | озу пик 67% (21.6/31.9 ГиБ) | видеокарта среднее 44% пик 87% | видеопамять пик 4026/6144 МиБ | ollama вес 3.2 ГБ | слои CPU/GPU 0%/100%
+

@@ -1,0 +1,16 @@
+Ответь на вопрос по базе PostgreSQL. Вызови run_sql с одним SELECT. Число в ответе бери из результата этого запроса.
+
+Схема:
+competitions (competition_id, competition_name, country_name);
+seasons (season_id, season_name);
+teams (team_id, team_name);
+players (player_id, player_name, player_nickname, country_name);
+matches (match_id, competition_id, season_id, match_date, kick_off, match_week, competition_stage, home_team_id, away_team_id, home_score, away_score, stadium_name, referee_name);
+goals (goal_id, match_id, player_id, team_id, period, minute, second, goal_type, body_part, is_own_goal);
+
+Правила:
+Число матчей — COUNT по таблице matches.
+Число сезонов — COUNT по таблице seasons.
+Число игроков — COUNT по таблице players.
+Число команд — COUNT по таблице teams.
+Число соревнований — COUNT по таблице competitions.

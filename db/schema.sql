@@ -50,6 +50,12 @@ create table goals (
     is_own_goal boolean not null default false
 );
 
+create table rules_vectors(
+    rule_id integer primary key,
+    rule text not null,
+    rule_vector double precision[] not null
+);
+
 create index on goals (player_id);
 create index on goals (match_id);
 create index on matches (season_id);

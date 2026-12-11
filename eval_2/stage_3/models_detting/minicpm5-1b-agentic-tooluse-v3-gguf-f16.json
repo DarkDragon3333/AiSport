@@ -1,0 +1,12 @@
+{
+  "tag": "hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16",
+  "adapter": "text_sql",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": 400,
+  "graph_timeout_s": 300,
+  "unload_each_question": true,
+  "eof_retries": 1,
+  "smoke_reasoning": "off",
+  "basis": "Этап 2, диагностика 1.5. При think=false и num_predict=400 исчезли остановки по длине, результат остался 1/5. Off выбран для диагностики, основной парный прогон сохраняет оба режима."
+}

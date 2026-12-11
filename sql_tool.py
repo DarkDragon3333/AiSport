@@ -48,7 +48,7 @@ def run_sql(query: str) -> str:
         query: запрос на языке PostgreSQL
     """
     try:
-        with pg.connect(os.environ["DATABASE_URL"]) as conn:
+        with pg.connect(os.environ["DATABASE_AGENT_USER_URL"]) as conn:
             conn.read_only = True
             with conn.cursor() as cursor:
                 cursor.execute(query)

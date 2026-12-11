@@ -1,0 +1,12 @@
+{
+  "tag": "hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL",
+  "adapter": "text_sql",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": 400,
+  "graph_timeout_s": 300,
+  "unload_each_question": true,
+  "eof_retries": 1,
+  "smoke_reasoning": "default",
+  "basis": "Этап 2, профиль --unstable. 400 токенов взяты из версии раннера последних повторов. Для ранних блоков 1.3 лимит генерации в шапке не указан."
+}

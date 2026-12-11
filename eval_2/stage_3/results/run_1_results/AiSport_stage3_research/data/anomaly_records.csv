@@ -1,0 +1,118 @@
+﻿tag,mode,index,status,answer_len,reason_marker,empty_answer,retry,error,trace_id
+hf.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF:Q4_K_M,on,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,bc4254b68d824a3bbd323d1865f9bd2f
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,7,TIMEOUT,0,False,True,0,Предел вопроса 180 с,e732f7cfd5904c36a2ef63c62dd6be5c
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,c869d57ff51840bab03c6ab829e468d4
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,6ef8fe74122044a9b0ab0d421b4140ff
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,10,TIMEOUT,0,False,True,0,Предел вопроса 180 с,0b0e5a2e41d44fd1b152261bfa41636f
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,off,15,TIMEOUT,0,False,True,0,Предел вопроса 180 с,50ea47afa1644103a1304b27995bfa59
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,7,TIMEOUT,0,False,True,0,Предел вопроса 180 с,b984811851084ca581d49aa2bcdd126d
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,4624bed98eca46678e6d728022c1eb5f
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,39cbd8da2aea4764afadc4a8a27d69fd
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,10,TIMEOUT,0,False,True,0,Предел вопроса 180 с,996d7b62958246fe91645a4e2ba7c51b
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M,on,15,TIMEOUT,0,False,True,0,Предел вопроса 180 с,654e65655ec14e6cadadb7228c61842e
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,ff9b4a8736e748b8a38dac6a1f82e7b7
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,a5cdfda593a141b997a4dc7076d99cad
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,10,TIMEOUT,0,False,True,0,Предел вопроса 180 с,44fb0cfc05c846acbef81ac3639651e7
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,11,TIMEOUT,0,False,True,0,Предел вопроса 180 с,24fbd807077c4600aa0080ae4cf1dcfb
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,667f5a4adaeb4941a456277ac0799c41
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,13,TIMEOUT,0,False,True,0,Предел вопроса 180 с,ae438370e814438bade82599155d50da
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,off,15,TIMEOUT,0,False,True,0,Предел вопроса 180 с,0da17a47f9d44523a465ac4c877afbb5
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,14adf42a4e004d1283cf52013ef268e8
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,f62f081bf95e4fafbba66e9f663dd8a8
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,10,TIMEOUT,0,False,True,0,Предел вопроса 180 с,28c204d903bc40e98645924ebf9ba043
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,11,TIMEOUT,0,False,True,0,Предел вопроса 180 с,855dfe8a5f134dafae9f0728bfc46815
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,4c7981aeb264414fb1c7a350bb72f674
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,13,TIMEOUT,0,False,True,0,Предел вопроса 180 с,a45cbc4f21e5454d9b3f6d49dd02c4ee
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q5_K_M,on,15,TIMEOUT,0,False,True,0,Предел вопроса 180 с,0fe095802471484c9ccf44f91949e795
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,6,TIMEOUT,0,False,True,0,Предел вопроса 180 с,e403d7ad6ef94b59a37386ae6a012531
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,7,TIMEOUT,0,False,True,0,Предел вопроса 180 с,921079cecb1b443f8159ead1df42a952
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,945724f39f81454aa3648d250eb5a7e3
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,10,FAIL,0,False,True,0,,0f885e1fe126477287a4268b7836df44
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,11,FAIL,0,False,True,0,,477dee4a3843438f959762cf57f05bfe
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,710091d222fa49c3972d9b690cc3b5d2
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,13,FAIL,0,False,True,0,,eb3c78b73c18458c9a2d99865de25f67
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,off,14,FAIL,0,False,True,0,,81e3931d35a34264a85c5e45dc3abdb0
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,6,TIMEOUT,0,False,True,0,Предел вопроса 180 с,c67b26686927484d9b7d36fbc4393d09
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,7,TIMEOUT,0,False,True,0,Предел вопроса 180 с,2a76bebabc9546f29dcc122901027bb4
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,f0b52314145b43368c640f8b591e64e3
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,10,FAIL,0,False,True,0,,b05e4c58f0d64ae68ca7bdd3506baa50
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,11,FAIL,0,False,True,0,,f6824c8ad5894f0680419b0604bfbf44
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,6778dfc560424a6b947913b6560fc32d
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,13,FAIL,0,False,True,0,,98b64697040046639b4f87cbe306e30a
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M,on,14,FAIL,0,False,True,0,,e77a11a4ead348f5bbe5a448d6161171
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,6,TIMEOUT,0,False,True,0,Предел вопроса 180 с,d2a7d3eab16945dd84fe17cd6d694167
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,7,TIMEOUT,0,False,True,0,Предел вопроса 180 с,506c2ddea57b4ef78430447a3b008207
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,481550e4de484fb7a8d85b89b1be376b
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,10,TIMEOUT,0,False,True,0,Предел вопроса 180 с,9d150bb96c2243b899bd4d686cf8f67e
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,544e40f2eae1429c8eb366d594e6fbde
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,13,FAIL,0,False,True,0,,945a0364a5b14a39bf83e2dc3604c79a
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,14,TIMEOUT,0,False,True,0,Предел вопроса 180 с,5ed1f679fbc54b6d9dee7598a5ac11d5
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,off,15,TIMEOUT,0,False,True,0,Предел вопроса 180 с,2f273ef678c14db8807cb047e5ed375a
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,6,TIMEOUT,0,False,True,0,Предел вопроса 180 с,801cd78b69b646d9a0cb7345b94763e9
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,7,TIMEOUT,0,False,True,0,Предел вопроса 180 с,a5e867e41520499c9b2caab9b6566ba8
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,bc37c7bb7e564beb9fa5b1363b18e274
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,10,TIMEOUT,0,False,True,0,Предел вопроса 180 с,51f44c6b96ac41a6a36574b881da591f
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,12,TIMEOUT,0,False,True,0,Предел вопроса 180 с,8db880a826f648728da05729d2650120
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,13,FAIL,0,False,True,0,,15fca5adfc624007a2e9f50e30e6aa23
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,14,TIMEOUT,0,False,True,0,Предел вопроса 180 с,17603a4b017344cfbd7891d1b625857f
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_S,on,15,TIMEOUT,0,False,True,0,Предел вопроса 180 с,59ed1853866245c088e602bf17519526
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,6,FAIL,0,False,True,0,,847b8cc49cc24ef8aa1784b714fd3486
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,7,FAIL,0,False,True,0,,7eaaf2f0de0f4ff48c42eb62603d56b8
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,492d05c10ce64ad8b24a4364fd68463b
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,11,FAIL,0,False,True,0,,0ae25d1069434ab388c7783b4b737018
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,13,TIMEOUT,0,False,True,0,Предел вопроса 180 с,a97522c44f0e4560933f52dfa13253ba
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,off,15,FAIL,0,False,True,0,,d54f592d666144fca65b76a1dffcb39b
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,6,FAIL,0,False,True,0,,91fd945b18f546cfa15db19e7fb57661
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,7,FAIL,0,False,True,0,,89b571a13a794e4dab416db95193409a
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,9,TIMEOUT,0,False,True,0,Предел вопроса 180 с,df0f3f545cf84c39aea665a1e936305b
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,11,FAIL,0,False,True,0,,2d7a827768c446ac97c3247cbc153c9f
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,13,TIMEOUT,0,False,True,0,Предел вопроса 180 с,ea39b7d4b098408d91061520c4b07ab9
+hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M,on,15,FAIL,0,False,True,0,,7b15aa185e8c40e7a50eadcdb2e03c84
+hf.co/bartowski/glm-4-9b-chat-GGUF:IQ4_XS,default,6,TIMEOUT,0,False,True,0,Предел вопроса 180 с,26d282b1148946ed8bc71bdc696ae551
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,6,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),b180d3580ae840bdbebbc9e4106dfba4
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,7,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),c6ab0e076179418888f74369c949aaf4
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,8,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),c653b256fa194ec9b1fe05b4525d4d92
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,9,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),67a107768c9648fc8a8830a667f5efb0
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,10,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),f84e2398df3b4fc385ae463d4ae6633d
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,11,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),2eb10739f70f4d7f90830ed30105dd33
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,12,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),8f4825b0fe3e4cc9af96a103b2e80a6f
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,13,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),e8ebfdfe553a4fe787b2f018c81ef155
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,14,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),dba4f7ff2641457fb60ba0d4493c0003
+hf.co/unsloth/GLM-4-9B-0414-GGUF:Q4_0,default,15,ERROR,0,False,True,1,ResponseError: an error was encountered while running the model: unexpected EOF (status code: -1),2f7fa0d76eff44ff8c081bcb14600aa7
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,off,3,FAIL,0,False,True,0,,8e64206f651d466eb9e1fe5acae446e5
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,6,FAIL,0,False,True,0,,b22a896671de414f8a23423f503010f6
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,10,FAIL,0,False,True,0,,e2e9974e312e4906b053aca76a5de24a
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,11,FAIL,0,False,True,0,,bbbae60ce9214ad3b4ee08cc3cdf951b
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16,on,15,ERROR,0,False,True,1,"ResponseError: llama-server returned invalid tool call arguments for ""find_player"": unexpected end of JSON input (status code: -1)",0fb5c5e21ee04c909a56d3fa3fbab8b8
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,1,OK,461,True,False,0,,67350eb694a54611a5d5cfa22cc5cd50
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,2,OK,375,True,False,0,,c6b3b3aa181748509b4a0f8323bdea61
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,3,OK,787,True,False,0,,c9a2cfdabc6740fa9f5adb9797ba9b21
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,4,OK,536,True,False,0,,56369c104b7c4ee1aa63087b68e303a0
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,5,OK,463,True,False,0,,61d748da56a240d0aa5fc81a588d7262
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,6,OK,538,True,False,0,,48ca5777523942a1abc4315d9ea4ad6e
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,7,OK,344,True,False,0,,47ec06d8f7b443b0ad7ea0969c9c7f23
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,8,OK,318,True,False,0,,f38369aba2ec45dfb685b05cbf8b248a
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,9,OK,371,True,False,0,,0c69e05fa83246fa9b5b2658e0abf6c8
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,10,FAIL,1443,True,False,0,,58dcf62d886446749ccc5d96cc658457
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,11,FAIL,1261,True,False,0,,c67219d2933547ab8ffddc1319a6bc35
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,12,FAIL,596,True,False,0,,230ed11edbcd4a29b3ebb79c68dfba39
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,13,FAIL,1041,True,False,0,,3a0c581b44fa4e158371e60ea48b8cb6
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,14,FAIL,699,True,False,0,,135add652caf4fd99774316e366af685
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M,off,15,FAIL,580,True,False,0,,16c31f8b92ce4809b0a6a9adb8fdfc54
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,1,OK,466,True,False,0,,34289ab567484e0a8aa5bfbe90287a12
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,2,OK,455,True,False,0,,9bb0494d848543f59054ad2ab22ebb10
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,3,OK,547,True,False,0,,b18402d5fdef465b8feb080ad5d0b174
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,4,OK,443,True,False,0,,9e86f7ce723a4ccabc75466bf89cad1a
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,5,OK,457,True,False,0,,385ce17dcc6143caa04361e1d7f381bf
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,6,OK,481,True,False,0,,05846140b8b34f8b9befab47993697b8
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,7,OK,325,True,False,0,,3a2d6cb588124f6ba806f444b850f675
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,030e026725f84a1e8f06734e6beecc51
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,9,OK,311,True,False,0,,a1e3975ae69e406094960503c63a24bf
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,10,FAIL,1440,True,False,0,,51b9fd1b302241baa674663da8ee9d1b
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,11,FAIL,566,True,False,0,,5335aab0274b4af78197a3e28622900e
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,12,FAIL,310,True,False,0,,778c31972f314408ba6394f8746fc70f
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,13,FAIL,479,True,False,0,,914f85507288444f824524367dbd9db9
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,14,FAIL,459,True,False,0,,12239f35f0db4e428d354f41d2798d24
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,off,15,FAIL,1187,True,False,0,,96e7f31489ad43578fa35aa38f1b6174
+hf.co/flintglass/PrismAgent-8B-GGUF:Q5_K_M,on,8,TIMEOUT,0,False,True,0,Предел вопроса 180 с,1ea04bc5011143bbb89ad2a3625b1178
+hf.co/mradermacher/openPangu-Embedded-7B-GGUF:Q4_K_M,default,10,FAIL,1321,True,False,0,,2f78e10be56d415da80ff0bf0665e08f

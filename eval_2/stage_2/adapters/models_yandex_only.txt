@@ -1,0 +1,1 @@
+yandex/YandexGPT-5-Lite-8B-instruct-GGUF:latest

@@ -1,0 +1,4 @@
+﻿tag,mode,ok,tokens_per_ok
+granite4.2:8b-q3_K_L,off,11,3841.27
+hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q5_K_M,default,10,3360.8
+ministral-3:8b,default,9,2816

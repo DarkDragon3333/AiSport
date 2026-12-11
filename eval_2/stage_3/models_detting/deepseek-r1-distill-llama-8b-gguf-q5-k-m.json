@@ -1,0 +1,12 @@
+{
+  "tag": "hf.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF:Q5_K_M",
+  "adapter": "deepseek_r1",
+  "temperature": 0,
+  "num_ctx": 4096,
+  "num_predict": null,
+  "graph_timeout_s": 180,
+  "unload_each_question": false,
+  "eof_retries": 1,
+  "smoke_reasoning": "off",
+  "basis": "Этап 2, адаптер DeepSeek-R1-Distill. Контрольный режим off из этапа 2. В полном сравнении при поддержке thinking также запускается on."
+}
