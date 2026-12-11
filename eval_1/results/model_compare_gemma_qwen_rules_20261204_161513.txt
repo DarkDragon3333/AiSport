@@ -1,0 +1,103 @@
+Файл: model_compare_gemma_qwen_rules_20261204_161513.txt
+===== 1 без литерала Penalty =====
+OK 01 | Сколько голов со штрафных забил Lionel Messi?
+  эталон: 6
+  ответ: Lionel Messi забил 6 голов со штрафных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Free Kick' AND is_own_goal = false
+  Penalty в промпте: False
+OK 02 | Сколько голов со штрафных в базе?
+  эталон: 19
+  ответ: В базе данных зафиксировано **19 голов**, забитых со штрафных ударов (goal_type = 'Free Kick'), при этом не учитываются автоголы.
+  sql: SELECT COUNT(*) FROM goals WHERE goal_type = 'Free Kick' AND is_own_goal = false
+  Penalty в промпте: False
+OK 03 | Сколько пенальти забил Lionel Messi?
+  эталон: 18
+  ответ: Lionel Messi забил **18** пенальти в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty' AND is_own_goal = false
+  Penalty в промпте: True
+OK 04 | Сколько игроков забивали и хотя бы один пенальти, и хотя бы один гол со штрафного? Автоголы не считай.
+  эталон: 3
+  ответ: Три игрока забивали как пенальти, так и штрафные:
+
+1. Lionel Messi
+2. José Javier Barkero
+3. Игрок без имени (ID 26226)
+  sql: SELECT p.player_nickname 
+FROM players p
+WHERE p.player_id IN (5503, 3672, 26226)
+  Penalty в промпте: True
+FAIL 05 | Сколько игроков забивали хотя бы один гол в каждом сезоне, который есть в базе? Автоголы не считай.
+  эталон: 7
+  ответ: Вот результаты по количеству уникальных игроков, забивавших голы в каждом сезоне:
+
+| Сезон | Количество игроков |
+|-------|-------------------|
+| 2008/2009 | 39 |
+| 2009/2010 | 34 |
+| 2010/2011 | 28 |
+| 2011/2012 | 37 |
+
+В каждом сезоне от 28 до 39 уникальных игроков забивали хотя бы один гол, при этом автоголы не учитывались.
+  sql: SELECT s.season_name, COUNT(DISTINCT g.player_id) as unique_players
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.is_own_goal = false
+GROUP BY s.season_name
+ORDER BY s.season_name
+  Penalty в промпте: True
+1 без литерала Penalty: 4/5
+
+===== 2 проверка validate_sql =====
+OK 01 | Сколько голов со штрафных забил Lionel Messi?
+  эталон: 6
+  ответ: Lionel Messi забил **6 голов со штрафных** (Free Kick).
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Free Kick' AND is_own_goal = false
+  Penalty в промпте: True
+OK 02 | Сколько голов со штрафных в базе?
+  эталон: 19
+  ответ: В базе данных зафиксировано **19 голов со штрафных** (Free Kick).
+  sql: SELECT COUNT(*) FROM goals WHERE goal_type = 'Free Kick' AND is_own_goal = false;
+  Penalty в промпте: True
+OK 03 | Сколько пенальти забил Lionel Messi?
+  эталон: 18
+  ответ: Lionel Messi забил 18 пенальти в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty' AND is_own_goal = false
+  Penalty в промпте: True
+OK 04 | Сколько игроков забивали и хотя бы один пенальти, и хотя бы один гол со штрафного? Автоголы не считай.
+  эталон: 3
+  ответ: 3 игрока забивали и хотя бы один пенальти, и хотя бы один гол со штрафного (автоголы не учитываются).
+  sql: SELECT COUNT(DISTINCT p.player_id) as count
+FROM players p
+JOIN goals g1 ON p.player_id = g1.player_id AND g1.is_own_goal = false AND g1.goal_type = 'Penalty'
+JOIN goals g2 ON p.player_id = g2.player_id AND g2.is_own_goal = false AND g2.goal_type = 'Free Kick'
+  Penalty в промпте: True
+FAIL 05 | Сколько игроков забивали хотя бы один гол в каждом сезоне, который есть в базе? Автоголы не считай.
+  эталон: 7
+  ответ: Не удалось построить запрос за 3 попытки.
+  sql: WITH all_seasons AS (
+    SELECT DISTINCT s.season_id, s.season_name 
+    FROM seasons s
+),
+player_seasons AS (
+    SELECT g.player_id, m.season_id, s.season_name
+    FROM goals g
+    JOIN matches m ON g.match_id = m.match_id
+    JOIN seasons s ON m.season_id = s.season_id
+    WHERE g.is_own_goal = false
+),
+player_season_counts AS (
+    SELECT player_id, COUNT(DISTINCT season_id) as season_count
+    FROM player_seasons
+    GROUP BY player_id
+)
+SELECT s.season_name, psc.player_id, psc.season_count, (SELECT COUNT(*) FROM all_seasons) as total_seasons
+FROM player_season_counts psc
+JOIN all_seasons s ON psc.season_id = s.season_id
+WHERE psc.season_count = (SELECT COUNT(*) FROM all_seasons)
+GROUP BY s.season_name, psc.player_id, psc.season_count, (SELECT COUNT(*) FROM all_seasons)
+ORDER BY s.season_name, psc.player_id
+  Penalty в промпте: True
+2 проверка validate_sql: 4/5
+
+===== КОНЕЦ =====

@@ -1,0 +1,1849 @@
+{
+  "rows": 990,
+  "models_in_report": [
+    "bonsai-2:9b",
+    "gemma4:e4b",
+    "granite3.3:8b",
+    "granite4.2:8b-q3_K_L",
+    "granite4.2:8b-q3_K_M",
+    "granite4:tiny-h",
+    "ministral-3:8b",
+    "phi4-mini:latest",
+    "qwen2.5-coder:7b",
+    "qwen2.5-coder:7b-instruct-q3_K_M",
+    "qwen3.5:4b"
+  ],
+  "missing_latency": 0,
+  "duplicate_latency": 0,
+  "db": {
+    "own_goals_total": 14,
+    "goals_total": 482,
+    "by_season": {
+      "2008/2009": {
+        "own_goals": 3,
+        "all_goals": 123
+      },
+      "2009/2010": {
+        "own_goals": 5,
+        "all_goals": 116
+      },
+      "2010/2011": {
+        "own_goals": 1,
+        "all_goals": 104
+      },
+      "2011/2012": {
+        "own_goals": 5,
+        "all_goals": 139
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "qwen3.5:4b",
+      "n": 90,
+      "ok": 68,
+      "accuracy_pct": 75.6,
+      "technical": 2,
+      "technical_pct": 2.2,
+      "logical": 20,
+      "logical_pct": 22.2,
+      "latency_mean": 3.75,
+      "latency_median": 3.42,
+      "latency_n": 90
+    },
+    {
+      "model": "ministral-3:8b",
+      "n": 90,
+      "ok": 68,
+      "accuracy_pct": 75.6,
+      "technical": 2,
+      "technical_pct": 2.2,
+      "logical": 20,
+      "logical_pct": 22.2,
+      "latency_mean": 11.66,
+      "latency_median": 9.18,
+      "latency_n": 90
+    },
+    {
+      "model": "gemma4:e4b",
+      "n": 90,
+      "ok": 65,
+      "accuracy_pct": 72.2,
+      "technical": 0,
+      "technical_pct": 0.0,
+      "logical": 25,
+      "logical_pct": 27.8,
+      "latency_mean": 2.1,
+      "latency_median": 1.66,
+      "latency_n": 90
+    },
+    {
+      "model": "granite4.2:8b-q3_K_L",
+      "n": 90,
+      "ok": 62,
+      "accuracy_pct": 68.9,
+      "technical": 9,
+      "technical_pct": 10.0,
+      "logical": 19,
+      "logical_pct": 21.1,
+      "latency_mean": 13.37,
+      "latency_median": 10.11,
+      "latency_n": 90
+    },
+    {
+      "model": "granite4.2:8b-q3_K_M",
+      "n": 90,
+      "ok": 57,
+      "accuracy_pct": 63.3,
+      "technical": 12,
+      "technical_pct": 13.3,
+      "logical": 21,
+      "logical_pct": 23.3,
+      "latency_mean": 10.72,
+      "latency_median": 8.9,
+      "latency_n": 90
+    },
+    {
+      "model": "bonsai-2:9b",
+      "n": 90,
+      "ok": 52,
+      "accuracy_pct": 57.8,
+      "technical": 2,
+      "technical_pct": 2.2,
+      "logical": 36,
+      "logical_pct": 40.0,
+      "latency_mean": 3.95,
+      "latency_median": 3.6,
+      "latency_n": 90
+    },
+    {
+      "model": "qwen2.5-coder:7b-instruct-q3_K_M",
+      "n": 90,
+      "ok": 52,
+      "accuracy_pct": 57.8,
+      "technical": 9,
+      "technical_pct": 10.0,
+      "logical": 29,
+      "logical_pct": 32.2,
+      "latency_mean": 8.11,
+      "latency_median": 6.95,
+      "latency_n": 90
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "n": 90,
+      "ok": 51,
+      "accuracy_pct": 56.7,
+      "technical": 2,
+      "technical_pct": 2.2,
+      "logical": 37,
+      "logical_pct": 41.1,
+      "latency_mean": 6.37,
+      "latency_median": 5.66,
+      "latency_n": 90
+    },
+    {
+      "model": "granite4:tiny-h",
+      "n": 90,
+      "ok": 47,
+      "accuracy_pct": 52.2,
+      "technical": 2,
+      "technical_pct": 2.2,
+      "logical": 41,
+      "logical_pct": 45.6,
+      "latency_mean": 2.4,
+      "latency_median": 2.08,
+      "latency_n": 90
+    },
+    {
+      "model": "phi4-mini:latest",
+      "n": 90,
+      "ok": 36,
+      "accuracy_pct": 40.0,
+      "technical": 18,
+      "technical_pct": 20.0,
+      "logical": 36,
+      "logical_pct": 40.0,
+      "latency_mean": 5.79,
+      "latency_median": 5.34,
+      "latency_n": 90
+    },
+    {
+      "model": "granite3.3:8b",
+      "n": 90,
+      "ok": 17,
+      "accuracy_pct": 18.9,
+      "technical": 41,
+      "technical_pct": 45.6,
+      "logical": 32,
+      "logical_pct": 35.6,
+      "latency_mean": 38.68,
+      "latency_median": 37.83,
+      "latency_n": 90
+    }
+  ],
+  "kind_counts": {
+    "own_goal_stripped_from_total": 40,
+    "own_goal_inverted": 16,
+    "home_away_swapped": 8,
+    "free_kick_as_penalty": 16,
+    "body_part_head": 14,
+    "goals_counted_as_matches": 13,
+    "group_by_without_outer_count": 16,
+    "one_sided_result": 13,
+    "logical_other": 115,
+    "multi_row_instead_of_count": 22,
+    "schema_or_type": 29,
+    "syntax_sql": 10,
+    "open_play_missing": 15,
+    "minute_boundary": 6,
+    "tour_not_match_week": 4,
+    "pipeline_tokenizing": 23,
+    "syntax_template": 3,
+    "pipeline_no_sql": 18,
+    "pipeline_recursion": 15,
+    "even_calendar_day": 3,
+    "pipeline_context": 1,
+    "body_part_right": 4,
+    "body_part_left": 5,
+    "hallucinated_season": 2,
+    "dow_saturday": 3,
+    "dow_sunday": 1
+  },
+  "tech_group": {
+    "schema": 29,
+    "syntax": 13,
+    "pipeline": 57
+  },
+  "logical_counts": {
+    "own_goal_stripped_from_total": 40,
+    "own_goal_inverted": 16,
+    "home_away_swapped": 8,
+    "free_kick_as_penalty": 16,
+    "body_part_head": 14,
+    "goals_counted_as_matches": 13,
+    "group_by_without_outer_count": 16,
+    "one_sided_result": 13,
+    "logical_other": 115,
+    "multi_row_instead_of_count": 22,
+    "open_play_missing": 15,
+    "minute_boundary": 6,
+    "tour_not_match_week": 4,
+    "even_calendar_day": 3,
+    "body_part_right": 4,
+    "body_part_left": 5,
+    "hallucinated_season": 2,
+    "dow_saturday": 3,
+    "dow_sunday": 1
+  },
+  "logical_fail_total": 316,
+  "technical_fail_total": 99,
+  "pareto": [
+    {
+      "kind": "logical_other",
+      "count": 115,
+      "share_pct": 27.7,
+      "cumulative_pct": 27.7
+    },
+    {
+      "kind": "own_goal_stripped_from_total",
+      "count": 40,
+      "share_pct": 9.6,
+      "cumulative_pct": 37.3
+    },
+    {
+      "kind": "schema_or_type",
+      "count": 29,
+      "share_pct": 7.0,
+      "cumulative_pct": 44.3
+    },
+    {
+      "kind": "pipeline_tokenizing",
+      "count": 23,
+      "share_pct": 5.5,
+      "cumulative_pct": 49.9
+    },
+    {
+      "kind": "multi_row_instead_of_count",
+      "count": 22,
+      "share_pct": 5.3,
+      "cumulative_pct": 55.2
+    },
+    {
+      "kind": "pipeline_no_sql",
+      "count": 18,
+      "share_pct": 4.3,
+      "cumulative_pct": 59.5
+    },
+    {
+      "kind": "own_goal_inverted",
+      "count": 16,
+      "share_pct": 3.9,
+      "cumulative_pct": 63.4
+    },
+    {
+      "kind": "free_kick_as_penalty",
+      "count": 16,
+      "share_pct": 3.9,
+      "cumulative_pct": 67.2
+    },
+    {
+      "kind": "group_by_without_outer_count",
+      "count": 16,
+      "share_pct": 3.9,
+      "cumulative_pct": 71.1
+    },
+    {
+      "kind": "open_play_missing",
+      "count": 15,
+      "share_pct": 3.6,
+      "cumulative_pct": 74.7
+    },
+    {
+      "kind": "pipeline_recursion",
+      "count": 15,
+      "share_pct": 3.6,
+      "cumulative_pct": 78.3
+    },
+    {
+      "kind": "body_part_head",
+      "count": 14,
+      "share_pct": 3.4,
+      "cumulative_pct": 81.7
+    },
+    {
+      "kind": "goals_counted_as_matches",
+      "count": 13,
+      "share_pct": 3.1,
+      "cumulative_pct": 84.8
+    },
+    {
+      "kind": "one_sided_result",
+      "count": 13,
+      "share_pct": 3.1,
+      "cumulative_pct": 88.0
+    },
+    {
+      "kind": "syntax_sql",
+      "count": 10,
+      "share_pct": 2.4,
+      "cumulative_pct": 90.4
+    },
+    {
+      "kind": "home_away_swapped",
+      "count": 8,
+      "share_pct": 1.9,
+      "cumulative_pct": 92.3
+    },
+    {
+      "kind": "minute_boundary",
+      "count": 6,
+      "share_pct": 1.4,
+      "cumulative_pct": 93.7
+    },
+    {
+      "kind": "body_part_left",
+      "count": 5,
+      "share_pct": 1.2,
+      "cumulative_pct": 94.9
+    },
+    {
+      "kind": "tour_not_match_week",
+      "count": 4,
+      "share_pct": 1.0,
+      "cumulative_pct": 95.9
+    },
+    {
+      "kind": "body_part_right",
+      "count": 4,
+      "share_pct": 1.0,
+      "cumulative_pct": 96.9
+    },
+    {
+      "kind": "syntax_template",
+      "count": 3,
+      "share_pct": 0.7,
+      "cumulative_pct": 97.6
+    },
+    {
+      "kind": "even_calendar_day",
+      "count": 3,
+      "share_pct": 0.7,
+      "cumulative_pct": 98.3
+    },
+    {
+      "kind": "dow_saturday",
+      "count": 3,
+      "share_pct": 0.7,
+      "cumulative_pct": 99.0
+    },
+    {
+      "kind": "hallucinated_season",
+      "count": 2,
+      "share_pct": 0.5,
+      "cumulative_pct": 99.5
+    },
+    {
+      "kind": "pipeline_context",
+      "count": 1,
+      "share_pct": 0.2,
+      "cumulative_pct": 99.8
+    },
+    {
+      "kind": "dow_sunday",
+      "count": 1,
+      "share_pct": 0.2,
+      "cumulative_pct": 100.0
+    }
+  ],
+  "hardest": [
+    {
+      "index": 26,
+      "question": "Сколько игроков забивали хотя бы один гол в каждом сезоне, который есть в базе? Автоголы не считай.",
+      "expected": "7",
+      "fail": 11,
+      "ok": 0,
+      "top_kinds": [
+        [
+          "group_by_without_outer_count",
+          10
+        ],
+        [
+          "pipeline_recursion",
+          1
+        ]
+      ],
+      "top_numbers": []
+    },
+    {
+      "index": 31,
+      "question": "Сколько голов забито в сезоне 2008/2009?",
+      "expected": "123",
+      "fail": 11,
+      "ok": 0,
+      "top_kinds": [
+        [
+          "own_goal_stripped_from_total",
+          9
+        ],
+        [
+          "logical_other",
+          2
+        ]
+      ],
+      "top_numbers": [
+        [
+          120,
+          9
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          482,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 33,
+      "question": "Сколько голов забито в сезоне 2010/2011?",
+      "expected": "104",
+      "fail": 11,
+      "ok": 0,
+      "top_kinds": [
+        [
+          "own_goal_stripped_from_total",
+          9
+        ],
+        [
+          "pipeline_tokenizing",
+          1
+        ],
+        [
+          "logical_other",
+          1
+        ]
+      ],
+      "top_numbers": [
+        [
+          103,
+          9
+        ],
+        [
+          22,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 34,
+      "question": "Сколько голов забито в сезоне 2011/2012?",
+      "expected": "139",
+      "fail": 11,
+      "ok": 0,
+      "top_kinds": [
+        [
+          "own_goal_stripped_from_total",
+          10
+        ],
+        [
+          "logical_other",
+          1
+        ]
+      ],
+      "top_numbers": [
+        [
+          134,
+          10
+        ],
+        [
+          23,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 89,
+      "question": "Сколько матчей проиграла Barcelona?",
+      "expected": "9",
+      "fail": 11,
+      "ok": 0,
+      "top_kinds": [
+        [
+          "one_sided_result",
+          6
+        ],
+        [
+          "logical_other",
+          2
+        ],
+        [
+          "pipeline_recursion",
+          2
+        ]
+      ],
+      "top_numbers": [
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          136,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 32,
+      "question": "Сколько голов забито в сезоне 2009/2010?",
+      "expected": "116",
+      "fail": 10,
+      "ok": 1,
+      "top_kinds": [
+        [
+          "own_goal_stripped_from_total",
+          8
+        ],
+        [
+          "pipeline_tokenizing",
+          1
+        ],
+        [
+          "multi_row_instead_of_count",
+          1
+        ]
+      ],
+      "top_numbers": [
+        [
+          111,
+          8
+        ]
+      ]
+    },
+    {
+      "index": 62,
+      "question": "Сколько выездных побед у Barcelona в сезоне 2010/2011?",
+      "expected": "12",
+      "fail": 10,
+      "ok": 1,
+      "top_kinds": [
+        [
+          "logical_other",
+          5
+        ],
+        [
+          "multi_row_instead_of_count",
+          3
+        ],
+        [
+          "home_away_swapped",
+          2
+        ]
+      ],
+      "top_numbers": [
+        [
+          14,
+          3
+        ],
+        [
+          136,
+          1
+        ],
+        [
+          165,
+          1
+        ],
+        [
+          88,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 67,
+      "question": "Сколько голов с игры забил Lionel Messi?",
+      "expected": "114",
+      "fail": 10,
+      "ok": 1,
+      "top_kinds": [
+        [
+          "open_play_missing",
+          8
+        ],
+        [
+          "schema_or_type",
+          1
+        ],
+        [
+          "pipeline_no_sql",
+          1
+        ]
+      ],
+      "top_numbers": [
+        [
+          138,
+          7
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 17,
+      "question": "Сколько голов со штрафных забил Lionel Messi?",
+      "expected": "6",
+      "fail": 9,
+      "ok": 2,
+      "top_kinds": [
+        [
+          "free_kick_as_penalty",
+          5
+        ],
+        [
+          "logical_other",
+          3
+        ],
+        [
+          "syntax_sql",
+          1
+        ]
+      ],
+      "top_numbers": [
+        [
+          18,
+          5
+        ],
+        [
+          138,
+          2
+        ],
+        [
+          114,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 18,
+      "question": "Сколько голов головой забил Lionel Messi?",
+      "expected": "6",
+      "fail": 9,
+      "ok": 2,
+      "top_kinds": [
+        [
+          "body_part_head",
+          8
+        ],
+        [
+          "logical_other",
+          1
+        ]
+      ],
+      "top_numbers": [
+        [
+          138,
+          6
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "season_audit": [
+    {
+      "index": 8,
+      "question": "Сколько всего голов в базе?",
+      "expected": 482,
+      "own_goals_in_scope": 14,
+      "without_own_goals": 468,
+      "false_fail_models": [
+        "bonsai-2:9b",
+        "ministral-3:8b",
+        "qwen2.5-coder:7b",
+        "qwen2.5-coder:7b-instruct-q3_K_M"
+      ],
+      "false_fail_count": 4,
+      "fail_count": 5
+    },
+    {
+      "index": 31,
+      "question": "Сколько голов забито в сезоне 2008/2009?",
+      "expected": 123,
+      "own_goals_in_scope": 3,
+      "without_own_goals": 120,
+      "false_fail_models": [
+        "bonsai-2:9b",
+        "gemma4:e4b",
+        "granite4.2:8b-q3_K_L",
+        "granite4.2:8b-q3_K_M",
+        "ministral-3:8b",
+        "phi4-mini:latest",
+        "qwen2.5-coder:7b",
+        "qwen2.5-coder:7b-instruct-q3_K_M",
+        "qwen3.5:4b"
+      ],
+      "false_fail_count": 9,
+      "fail_count": 11
+    },
+    {
+      "index": 32,
+      "question": "Сколько голов забито в сезоне 2009/2010?",
+      "expected": 116,
+      "own_goals_in_scope": 5,
+      "without_own_goals": 111,
+      "false_fail_models": [
+        "bonsai-2:9b",
+        "gemma4:e4b",
+        "granite4.2:8b-q3_K_L",
+        "granite4.2:8b-q3_K_M",
+        "ministral-3:8b",
+        "qwen2.5-coder:7b",
+        "qwen2.5-coder:7b-instruct-q3_K_M",
+        "qwen3.5:4b"
+      ],
+      "false_fail_count": 8,
+      "fail_count": 10
+    },
+    {
+      "index": 33,
+      "question": "Сколько голов забито в сезоне 2010/2011?",
+      "expected": 104,
+      "own_goals_in_scope": 1,
+      "without_own_goals": 103,
+      "false_fail_models": [
+        "bonsai-2:9b",
+        "gemma4:e4b",
+        "granite4.2:8b-q3_K_L",
+        "granite4.2:8b-q3_K_M",
+        "granite4:tiny-h",
+        "ministral-3:8b",
+        "qwen2.5-coder:7b",
+        "qwen2.5-coder:7b-instruct-q3_K_M",
+        "qwen3.5:4b"
+      ],
+      "false_fail_count": 9,
+      "fail_count": 11
+    },
+    {
+      "index": 34,
+      "question": "Сколько голов забито в сезоне 2011/2012?",
+      "expected": 139,
+      "own_goals_in_scope": 5,
+      "without_own_goals": 134,
+      "false_fail_models": [
+        "bonsai-2:9b",
+        "gemma4:e4b",
+        "granite4.2:8b-q3_K_L",
+        "granite4.2:8b-q3_K_M",
+        "granite4:tiny-h",
+        "ministral-3:8b",
+        "phi4-mini:latest",
+        "qwen2.5-coder:7b",
+        "qwen2.5-coder:7b-instruct-q3_K_M",
+        "qwen3.5:4b"
+      ],
+      "false_fail_count": 10,
+      "fail_count": 11
+    }
+  ],
+  "false_fail_total": 40,
+  "other_logical_questions": [
+    [
+      "Сколько голов забил Lionel Messi в матчах, которые Barcelona проиграла? Автоголы не считай.",
+      5
+    ],
+    [
+      "Сколько выездных побед у Barcelona в сезоне 2010/2011?",
+      5
+    ],
+    [
+      "Сколько голов левой ногой забил Lionel Messi?",
+      4
+    ],
+    [
+      "Сколько голов забил Lionel Messi до 15-й минуты?",
+      4
+    ],
+    [
+      "Сколько матчей между Barcelona и Real Madrid в базе?",
+      4
+    ],
+    [
+      "Сколько выездных матчей сыграла Barcelona в сезоне 2009/2010?",
+      4
+    ],
+    [
+      "Сколько выездных матчей сыграла Barcelona в сезоне 2008/2009?",
+      4
+    ],
+    [
+      "Сколько голов правой ногой в первом тайме забил Lionel Messi в сезоне 2011/2012? Автоголы не считай.",
+      3
+    ],
+    [
+      "Сколько голов левой ногой в базе?",
+      3
+    ],
+    [
+      "Сколько стадионов в базе?",
+      3
+    ],
+    [
+      "Кто лучший бомбардир сезона 2011/2012 и сколько голов он забил?",
+      3
+    ],
+    [
+      "Сколько голов со штрафных забил Lionel Messi?",
+      3
+    ],
+    [
+      "Сколько разных игроков забивали за Barcelona в сезоне 2011/2012?",
+      3
+    ],
+    [
+      "Сколько хет-триков у Lionel Messi? Хет-трик — 3 или больше его голов в одном матче. Автоголы не считай.",
+      3
+    ],
+    [
+      "Сколько игроков забивали и хотя бы один пенальти, и хотя бы один гол со штрафного? Автоголы не считай.",
+      3
+    ],
+    [
+      "Сколько выездных матчей сыграла Barcelona?",
+      3
+    ],
+    [
+      "Сколько голов правой ногой забил Lionel Messi?",
+      2
+    ],
+    [
+      "Сколько всего голов забил Pedro?",
+      2
+    ],
+    [
+      "В скольких матчах сезона 2011/2012 забивал Lionel Messi?",
+      2
+    ],
+    [
+      "Сколько матчей проиграла Barcelona?",
+      2
+    ],
+    [
+      "Сколько голов забил Lionel Messi в сезоне 2009/2010?",
+      2
+    ],
+    [
+      "Сколько голов забито в сезоне 2008/2009?",
+      2
+    ],
+    [
+      "Сколько матчей в сезоне 2010/2011?",
+      2
+    ],
+    [
+      "Сколько выездных матчей сыграла Barcelona в сезоне 2011/2012?",
+      2
+    ],
+    [
+      "Сколько голов в первом тайме забил Lionel Messi?",
+      2
+    ]
+  ],
+  "other_logical_examples": [
+    {
+      "model": "bonsai-2:9b",
+      "index": 27,
+      "question": "Сколько голов правой ногой в первом тайме забил Lionel Messi в сезоне 2011/2012? Автоголы не считай.",
+      "expected": "3",
+      "number": 0,
+      "sql": "SELECT COUNT(*) as right_foot_first_half_goals FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id JOIN players p ON g.player_id = p.player_id WHERE p.player_nickname = 'Lionel Messi' AND s.sea",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 44,
+      "question": "Сколько голов левой ногой в базе?",
+      "expected": "186",
+      "number": 0,
+      "sql": "SELECT COUNT(*) FROM goals WHERE goal_type = 'Left Foot' AND is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 45,
+      "question": "Сколько голов с игры в базе?",
+      "expected": "417",
+      "number": 468,
+      "sql": "SELECT COUNT(*) FROM goals WHERE is_own_goal = false AND goal_type IN ('Open Play', 'Penalty', 'Free Kick');",
+      "result": "[(468,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 48,
+      "question": "Сколько стадионов в базе?",
+      "expected": "29",
+      "number": 136,
+      "sql": "SELECT COUNT(*) FROM matches",
+      "result": "[(136,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 49,
+      "question": "Сколько судей в базе?",
+      "expected": "26",
+      "number": 135,
+      "sql": "SELECT COUNT(*) FROM matches WHERE referee_name IS NOT NULL;",
+      "result": "[(135,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 63,
+      "question": "Сколько голов левой ногой забил Lionel Messi?",
+      "expected": "112",
+      "number": 88,
+      "sql": "SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Open Play' AND body_part = 'Left Foot' AND is_own_goal = false;",
+      "result": "[(88,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 64,
+      "question": "Сколько голов правой ногой забил Lionel Messi?",
+      "expected": "20",
+      "number": 0,
+      "sql": "SELECT COUNT(*) as right_foot_goals FROM goals g JOIN players p ON g.player_id = p.player_id WHERE p.player_nickname = 'Lionel Messi' AND g.body_part = 'Right foot' AND g.is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "bonsai-2:9b",
+      "index": 83,
+      "question": "Сколько голов забил Lionel Messi до 15-й минуты?",
+      "expected": "14",
+      "number": 12,
+      "sql": "SELECT COUNT(*) as goals_count FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN players p ON g.player_id = p.player_id WHERE p.player_nickname = 'Lionel Messi' AND g.is_own_goal = false AND g.minute < 15",
+      "result": "[(12,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 18,
+      "question": "Сколько голов головой забил Lionel Messi?",
+      "expected": "6",
+      "number": 0,
+      "sql": "SELECT count(*) FROM goals WHERE player_id = 5503 AND body_part = 'head' AND is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 20,
+      "question": "В скольких матчах сезона 2010/2011 забивал Lionel Messi?",
+      "expected": "20",
+      "number": 31,
+      "sql": "SELECT count(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id INNER JOIN seasons AS T4 ON T3.season_id = T4.season_id WHERE T2.player_name = 'Lionel A",
+      "result": "[(31,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 27,
+      "question": "Сколько голов правой ногой в первом тайме забил Lionel Messi в сезоне 2011/2012? Автоголы не считай.",
+      "expected": "3",
+      "number": 0,
+      "sql": "SELECT count(*) FROM goals AS g JOIN matches AS m ON g.match_id = m.match_id JOIN seasons AS s ON m.season_id = s.season_id JOIN players AS p ON g.player_id = p.player_id WHERE p.player_nickname = 'Lionel Messi' AND s.season_name = '2011/20",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 28,
+      "question": "Сколько голов забил Lionel Messi в матчах, которые Barcelona проиграла? Автоголы не считай.",
+      "expected": "1",
+      "number": 20,
+      "sql": "SELECT count(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id INNER JOIN teams AS T4 ON T1.team_id = T4.team_id WHERE T2.player_nickname = 'Lionel Mes",
+      "result": "[(20,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 43,
+      "question": "Сколько голов головой в базе?",
+      "expected": "56",
+      "number": 0,
+      "sql": "SELECT count(*) FROM goals WHERE body_part = 'head' AND is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 44,
+      "question": "Сколько голов левой ногой в базе?",
+      "expected": "186",
+      "number": 0,
+      "sql": "SELECT count(*) FROM goals WHERE body_part = 'left foot' AND is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 63,
+      "question": "Сколько голов левой ногой забил Lionel Messi?",
+      "expected": "112",
+      "number": 0,
+      "sql": "SELECT count(*) FROM goals WHERE player_id = 5503 AND body_part = 'left foot' AND is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 64,
+      "question": "Сколько голов правой ногой забил Lionel Messi?",
+      "expected": "20",
+      "number": 0,
+      "sql": "SELECT count(*) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = false;",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 73,
+      "question": "Сколько всего голов забил Pedro?",
+      "expected": "27",
+      "number": 28,
+      "sql": "SELECT count(*) FROM goals WHERE player_id IN (19577, 3958, 6787, 26081, 19765, 392557, 6907, 26489, 26657, 6733, 26803, 15867, 7907) AND is_own_goal = false;",
+      "result": "[(28,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 75,
+      "question": "В скольких матчах забивал Lionel Messi?",
+      "expected": "83",
+      "number": 138,
+      "sql": "SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id INNER JOIN players AS T4 ON T1.player_id = T4.player_id WHERE T4.player_name = 'Lionel A",
+      "result": "[(138,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 76,
+      "question": "В скольких матчах сезона 2011/2012 забивал Lionel Messi?",
+      "expected": "25",
+      "number": 0,
+      "sql": "SELECT count(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T1.match_id = T3.match_id INNER JOIN seasons AS T4 ON T3.season_id = T4.season_id WHERE T2.player_name = 'Lionel M",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 80,
+      "question": "Сколько матчей между Barcelona и Real Madrid в базе?",
+      "expected": "8",
+      "number": 4,
+      "sql": "SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.home_team_id = T2.team_id INNER JOIN teams AS T3 ON T1.away_team_id = T3.team_id WHERE T2.team_name = 'Barcelona' AND T3.team_name = 'Real Madrid' OR T1.home_team_id ",
+      "result": "[(4,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 83,
+      "question": "Сколько голов забил Lionel Messi до 15-й минуты?",
+      "expected": "14",
+      "number": 12,
+      "sql": "SELECT count(*) FROM goals WHERE player_id = 5503 AND minute < 15 AND is_own_goal = false;",
+      "result": "[(12,)]"
+    },
+    {
+      "model": "gemma4:e4b",
+      "index": 89,
+      "question": "Сколько матчей проиграла Barcelona?",
+      "expected": "9",
+      "number": 3,
+      "sql": "SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.home_team_id = T2.team_id WHERE T2.team_name = 'Barcelona' AND T1.home_score < T1.away_score OR T1.away_team_id = T2.team_id AND T1.home_score < T1.away_score;",
+      "result": "[(3,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 4,
+      "question": "Кто лучший бомбардир сезона 2011/2012 и сколько голов он забил?",
+      "expected": "Lionel Messi, 50",
+      "number": 482,
+      "sql": "SELECT COUNT(goals.goal_id) as total_goals FROM goals JOIN players ON goals.player_id = players.player_id",
+      "result": "[(482,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 15,
+      "question": "Сколько голов забил Lionel Messi в сезоне 2009/2010?",
+      "expected": "34",
+      "number": 0,
+      "sql": "SELECT COUNT(*) AS goals_scored FROM goals g JOIN players p ON g.player_id = p.player_id JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE p.player_nickname = '{player_nickname}' AND s.season_name =",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 16,
+      "question": "Сколько выездных матчей сыграла Barcelona в сезоне 2009/2010?",
+      "expected": "19",
+      "number": 13,
+      "sql": "SELECT COUNT(*) FROM matches WHERE EXTRACT(YEAR FROM match_date) = 2009 AND EXTRACT(MONTH FROM match_date) > 8 AND (home_team_id = (SELECT team_id FROM teams WHERE team_name = 'Barcelona') OR away_team_id = (SELECT team_id FROM teams WHERE ",
+      "result": "[(13,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 31,
+      "question": "Сколько голов забито в сезоне 2008/2009?",
+      "expected": "123",
+      "number": 41,
+      "sql": "SELECT season_id FROM seasons WHERE season_name = '2008/2009'",
+      "result": "[(41,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 34,
+      "question": "Сколько голов забито в сезоне 2011/2012?",
+      "expected": "139",
+      "number": 23,
+      "sql": "SELECT season_id FROM seasons WHERE season_name = '2011/2012'",
+      "result": "[(23,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 35,
+      "question": "Сколько матчей в сезоне 2008/2009?",
+      "expected": "31",
+      "number": 7,
+      "sql": "SELECT COUNT(match_id) FROM matches WHERE EXTRACT(YEAR FROM match_date) = 2008 AND EXTRACT(MONTH FROM match_date) BETWEEN 8 AND 10",
+      "result": "[(7,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 36,
+      "question": "Сколько матчей в сезоне 2009/2010?",
+      "expected": "35",
+      "number": 0,
+      "sql": "SELECT COUNT(match_id) FROM matches WHERE EXTRACT(YEAR FROM match_date) = 2010 AND EXTRACT(QUARTER FROM match_date) = 2 AND EXTRACT(MONTH FROM match_date) IN (1,2,3)",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 37,
+      "question": "Сколько матчей в сезоне 2010/2011?",
+      "expected": "33",
+      "number": 11,
+      "sql": "SELECT COUNT(match_id) FROM matches WHERE EXTRACT(YEAR FROM match_date) = 2011 AND EXTRACT(QUARTER FROM match_date) = 4;",
+      "result": "[(11,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 38,
+      "question": "Сколько матчей в сезоне 2011/2012?",
+      "expected": "37",
+      "number": 11,
+      "sql": "SELECT COUNT(*) FROM matches WHERE EXTRACT(YEAR FROM match_date) = 2011 AND EXTRACT(QUARTER FROM match_date) = 4",
+      "result": "[(11,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 52,
+      "question": "Сколько игроков из Argentina в базе?",
+      "expected": "62",
+      "number": 0,
+      "sql": "SELECT COUNT(*) FROM players WHERE player_id IN ( SELECT player_id FROM players WHERE player_nickname = '{player_nickname_argentina}' )",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 53,
+      "question": "Сколько домашних матчей сыграла Barcelona?",
+      "expected": "65",
+      "number": 0,
+      "sql": "SELECT COUNT(*) as home_matches_count FROM matches WHERE home_team_id = (SELECT player_id FROM players WHERE player_nickname = 'Barcelona')",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 56,
+      "question": "Сколько выездных матчей сыграла Barcelona в сезоне 2008/2009?",
+      "expected": "16",
+      "number": 0,
+      "sql": "SELECT COUNT(*) FROM matches JOIN teams ON matches.home_team_id = teams.team_id WHERE teams.team_name = '{player_name}' AND matches.season_id IN (SELECT season_id FROM seasons WHERE season_name = '2008/2009') AND matches.home_team_id != mat",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 58,
+      "question": "Сколько выездных матчей сыграла Barcelona в сезоне 2011/2012?",
+      "expected": "19",
+      "number": 84,
+      "sql": "SELECT COUNT(*) FROM matches JOIN teams AS home_team ON matches.home_team_id = home_team.team_id JOIN teams AS away_team ON matches.away_team_id = away_team.team_id WHERE home_team.team_name = 'Barcelona' OR away_team.team_name = 'Barcelona",
+      "result": "[(84,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 62,
+      "question": "Сколько выездных побед у Barcelona в сезоне 2010/2011?",
+      "expected": "12",
+      "number": 136,
+      "sql": "SELECT COUNT(*) AS away_wins FROM matches JOIN teams AS home_team ON matches.home_team_id = home_team.team_id JOIN teams AS away_team ON matches.away_team_id = away_team.team_id JOIN seasons ON matches.season_id = seasons.season_id",
+      "result": "[(136,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 63,
+      "question": "Сколько голов левой ногой забил Lionel Messi?",
+      "expected": "112",
+      "number": 0,
+      "sql": "SELECT COUNT(*) AS left_foot_goals FROM goals JOIN players ON goals.player_id = players.player_id JOIN matches ON goals.match_id = matches.match_id WHERE players.player_nickname = 'Lionel Messi' AND LEFT(goal_type, 10) = 'Left Foot' AND is_",
+      "result": "[(0,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 65,
+      "question": "Сколько голов в первом тайме забил Lionel Messi?",
+      "expected": "54",
+      "number": 53,
+      "sql": "SELECT COUNT(*) AS first_half_goals FROM goals JOIN matches ON goals.match_id = matches.match_id JOIN teams AS home_team ON matches.home_team_id = home_team.team_id JOIN players ON goals.player_id = players.player_id WHERE players.player_ni",
+      "result": "[(53,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 66,
+      "question": "Сколько голов во втором тайме забил Lionel Messi?",
+      "expected": "84",
+      "number": 85,
+      "sql": "SELECT COUNT(*) AS goals_in_second_period FROM goals JOIN matches ON goals.match_id = matches.match_id JOIN players ON goals.player_id = players.player_id WHERE players.player_nickname = 'Lionel Messi' AND EXTRACT(HOUR FROM goals.minute * I",
+      "result": "[(85,)]"
+    },
+    {
+      "model": "granite3.3:8b",
+      "index": 76,
+      "question": "В скольких матчах сезона 2011/2012 забивал Lionel Messi?",
+      "expected": "25",
+      "number": 23,
+      "sql": "SELECT season_id FROM seasons WHERE season_name = '2011/2012'",
+      "result": "[(23,)]"
+    }
+  ],
+  "technical_other": [],
+  "per_model_kinds": {
+    "bonsai-2:9b": [
+      [
+        "logical_other",
+        8
+      ],
+      [
+        "own_goal_stripped_from_total",
+        5
+      ],
+      [
+        "home_away_swapped",
+        5
+      ],
+      [
+        "goals_counted_as_matches",
+        3
+      ],
+      [
+        "one_sided_result",
+        3
+      ],
+      [
+        "own_goal_inverted",
+        2
+      ],
+      [
+        "free_kick_as_penalty",
+        2
+      ],
+      [
+        "body_part_head",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        2
+      ],
+      [
+        "multi_row_instead_of_count",
+        1
+      ],
+      [
+        "schema_or_type",
+        1
+      ],
+      [
+        "syntax_sql",
+        1
+      ],
+      [
+        "open_play_missing",
+        1
+      ],
+      [
+        "minute_boundary",
+        1
+      ],
+      [
+        "tour_not_match_week",
+        1
+      ]
+    ],
+    "gemma4:e4b": [
+      [
+        "logical_other",
+        14
+      ],
+      [
+        "own_goal_stripped_from_total",
+        4
+      ],
+      [
+        "free_kick_as_penalty",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        2
+      ],
+      [
+        "open_play_missing",
+        2
+      ],
+      [
+        "multi_row_instead_of_count",
+        1
+      ]
+    ],
+    "granite3.3:8b": [
+      [
+        "logical_other",
+        21
+      ],
+      [
+        "pipeline_tokenizing",
+        18
+      ],
+      [
+        "schema_or_type",
+        10
+      ],
+      [
+        "syntax_sql",
+        9
+      ],
+      [
+        "multi_row_instead_of_count",
+        3
+      ],
+      [
+        "syntax_template",
+        3
+      ],
+      [
+        "group_by_without_outer_count",
+        2
+      ],
+      [
+        "free_kick_as_penalty",
+        2
+      ],
+      [
+        "own_goal_inverted",
+        1
+      ],
+      [
+        "body_part_head",
+        1
+      ],
+      [
+        "goals_counted_as_matches",
+        1
+      ],
+      [
+        "pipeline_no_sql",
+        1
+      ],
+      [
+        "tour_not_match_week",
+        1
+      ]
+    ],
+    "granite4.2:8b-q3_K_L": [
+      [
+        "pipeline_recursion",
+        6
+      ],
+      [
+        "own_goal_stripped_from_total",
+        4
+      ],
+      [
+        "logical_other",
+        3
+      ],
+      [
+        "multi_row_instead_of_count",
+        3
+      ],
+      [
+        "body_part_head",
+        2
+      ],
+      [
+        "open_play_missing",
+        2
+      ],
+      [
+        "even_calendar_day",
+        1
+      ],
+      [
+        "group_by_without_outer_count",
+        1
+      ],
+      [
+        "one_sided_result",
+        1
+      ],
+      [
+        "free_kick_as_penalty",
+        1
+      ],
+      [
+        "pipeline_tokenizing",
+        1
+      ],
+      [
+        "pipeline_context",
+        1
+      ],
+      [
+        "schema_or_type",
+        1
+      ],
+      [
+        "minute_boundary",
+        1
+      ]
+    ],
+    "granite4.2:8b-q3_K_M": [
+      [
+        "pipeline_recursion",
+        8
+      ],
+      [
+        "logical_other",
+        4
+      ],
+      [
+        "own_goal_stripped_from_total",
+        4
+      ],
+      [
+        "own_goal_inverted",
+        3
+      ],
+      [
+        "multi_row_instead_of_count",
+        3
+      ],
+      [
+        "open_play_missing",
+        2
+      ],
+      [
+        "pipeline_no_sql",
+        2
+      ],
+      [
+        "even_calendar_day",
+        1
+      ],
+      [
+        "body_part_head",
+        1
+      ],
+      [
+        "one_sided_result",
+        1
+      ],
+      [
+        "group_by_without_outer_count",
+        1
+      ],
+      [
+        "free_kick_as_penalty",
+        1
+      ],
+      [
+        "pipeline_tokenizing",
+        1
+      ],
+      [
+        "schema_or_type",
+        1
+      ]
+    ],
+    "granite4:tiny-h": [
+      [
+        "logical_other",
+        15
+      ],
+      [
+        "own_goal_inverted",
+        3
+      ],
+      [
+        "home_away_swapped",
+        3
+      ],
+      [
+        "one_sided_result",
+        3
+      ],
+      [
+        "body_part_head",
+        2
+      ],
+      [
+        "body_part_right",
+        2
+      ],
+      [
+        "own_goal_stripped_from_total",
+        2
+      ],
+      [
+        "body_part_left",
+        2
+      ],
+      [
+        "open_play_missing",
+        2
+      ],
+      [
+        "hallucinated_season",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        1
+      ],
+      [
+        "free_kick_as_penalty",
+        1
+      ],
+      [
+        "multi_row_instead_of_count",
+        1
+      ],
+      [
+        "pipeline_no_sql",
+        1
+      ],
+      [
+        "schema_or_type",
+        1
+      ],
+      [
+        "minute_boundary",
+        1
+      ],
+      [
+        "tour_not_match_week",
+        1
+      ]
+    ],
+    "ministral-3:8b": [
+      [
+        "multi_row_instead_of_count",
+        8
+      ],
+      [
+        "own_goal_stripped_from_total",
+        5
+      ],
+      [
+        "logical_other",
+        3
+      ],
+      [
+        "free_kick_as_penalty",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        2
+      ],
+      [
+        "pipeline_tokenizing",
+        1
+      ],
+      [
+        "pipeline_no_sql",
+        1
+      ]
+    ],
+    "phi4-mini:latest": [
+      [
+        "logical_other",
+        17
+      ],
+      [
+        "pipeline_no_sql",
+        13
+      ],
+      [
+        "free_kick_as_penalty",
+        3
+      ],
+      [
+        "schema_or_type",
+        3
+      ],
+      [
+        "own_goal_inverted",
+        2
+      ],
+      [
+        "pipeline_tokenizing",
+        2
+      ],
+      [
+        "body_part_head",
+        2
+      ],
+      [
+        "goals_counted_as_matches",
+        2
+      ],
+      [
+        "multi_row_instead_of_count",
+        2
+      ],
+      [
+        "own_goal_stripped_from_total",
+        2
+      ],
+      [
+        "even_calendar_day",
+        1
+      ],
+      [
+        "group_by_without_outer_count",
+        1
+      ],
+      [
+        "open_play_missing",
+        1
+      ],
+      [
+        "minute_boundary",
+        1
+      ],
+      [
+        "tour_not_match_week",
+        1
+      ],
+      [
+        "one_sided_result",
+        1
+      ]
+    ],
+    "qwen2.5-coder:7b": [
+      [
+        "logical_other",
+        16
+      ],
+      [
+        "own_goal_stripped_from_total",
+        5
+      ],
+      [
+        "goals_counted_as_matches",
+        3
+      ],
+      [
+        "body_part_head",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        2
+      ],
+      [
+        "own_goal_inverted",
+        2
+      ],
+      [
+        "open_play_missing",
+        2
+      ],
+      [
+        "schema_or_type",
+        2
+      ],
+      [
+        "dow_saturday",
+        1
+      ],
+      [
+        "body_part_left",
+        1
+      ],
+      [
+        "body_part_right",
+        1
+      ],
+      [
+        "minute_boundary",
+        1
+      ],
+      [
+        "one_sided_result",
+        1
+      ]
+    ],
+    "qwen2.5-coder:7b-instruct-q3_K_M": [
+      [
+        "logical_other",
+        10
+      ],
+      [
+        "schema_or_type",
+        9
+      ],
+      [
+        "own_goal_stripped_from_total",
+        5
+      ],
+      [
+        "goals_counted_as_matches",
+        3
+      ],
+      [
+        "body_part_head",
+        2
+      ],
+      [
+        "body_part_left",
+        2
+      ],
+      [
+        "open_play_missing",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        1
+      ],
+      [
+        "dow_saturday",
+        1
+      ],
+      [
+        "body_part_right",
+        1
+      ],
+      [
+        "minute_boundary",
+        1
+      ],
+      [
+        "one_sided_result",
+        1
+      ]
+    ],
+    "qwen3.5:4b": [
+      [
+        "logical_other",
+        4
+      ],
+      [
+        "own_goal_stripped_from_total",
+        4
+      ],
+      [
+        "own_goal_inverted",
+        3
+      ],
+      [
+        "free_kick_as_penalty",
+        2
+      ],
+      [
+        "one_sided_result",
+        2
+      ],
+      [
+        "group_by_without_outer_count",
+        1
+      ],
+      [
+        "dow_saturday",
+        1
+      ],
+      [
+        "pipeline_recursion",
+        1
+      ],
+      [
+        "open_play_missing",
+        1
+      ],
+      [
+        "goals_counted_as_matches",
+        1
+      ],
+      [
+        "dow_sunday",
+        1
+      ],
+      [
+        "schema_or_type",
+        1
+      ]
+    ]
+  }
+}

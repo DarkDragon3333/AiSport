@@ -1,0 +1,4 @@
+После внедрения 4-го базового подправила про автогол
+результаты прогона заметно улучшились
+
+SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false

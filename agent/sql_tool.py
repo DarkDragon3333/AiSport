@@ -3,6 +3,7 @@ import os
 import psycopg as pg
 from dotenv import load_dotenv
 from ollama import chat
+from sql_guard import validate_sql
 
 load_dotenv()
 
@@ -48,13 +49,16 @@ def run_sql(query: str) -> str:
         query: запрос на языке PostgreSQL
     """
     try:
-        with pg.connect(os.environ["DATABASE_URL"]) as conn:
+        with pg.connect(os.environ["DATABASE_AGENT_USER_URL"]) as conn:
             conn.read_only = True
             with conn.cursor() as cursor:
-                cursor.execute(query)
+                valid_query = validate_sql(query)
+                cursor.execute(valid_query)
                 return str(cursor.fetchall())
+    except ValueError as e:
+        return f"Запрос отклонён: {e}"
     except pg.Error as e:
-        print(e)
+        return f"Ошибка SQL: {e}"
 
 
 if __name__ == "__main__":

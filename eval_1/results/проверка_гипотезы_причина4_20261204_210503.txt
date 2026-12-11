@@ -1,0 +1,49 @@
+Файл: проверка_гипотезы_причина4_20261204_210503.txt
+Причина 4: модель уже в памяти, один и тот же промпт, temperature = 0, seed = 42.
+Модель: gemma4-nodraft
+Эмбеддинг вопроса: CPU, чтобы не выгружать раннер с видеокарты.
+Правило про скобки в промпте: True
+Длина промпта: 2347
+
+01 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+02 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+03 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+04 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+05 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+06 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+07 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+08 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+09 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+10 OR снаружи скобок
+  ответ: Lionel Messi забил 20 голов в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score);
+
+разные формы скобок: 1
+  OR снаружи скобок: 10

@@ -156,7 +156,7 @@ if __name__ == "__main__":
     my_list = fetch(url)
     print(my_list)
 
-    with pg.connect(os.environ["DATABASE_URL"]) as conn:
+    with pg.connect(os.environ["DATABASE_USER_URL"]) as conn:
         with conn.cursor() as cur:
             load_competition_and_season(my_list, cur)
 

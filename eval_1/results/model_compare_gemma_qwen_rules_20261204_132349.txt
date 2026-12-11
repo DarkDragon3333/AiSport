@@ -1,0 +1,1065 @@
+Файл: model_compare_gemma_qwen_rules_20261204_132349.txt
+===== gemma4:e4b, правил в промпте: 8 =====
+OK 01   32.1s | Сколько голов забил Lionel Messi в сезоне 2010/2011?
+  эталон: 31
+  ответ: Lionel Messi забил 31 гол в сезоне 2010/2011.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 5503 AND T3.season_name = '2010/2011' AND T1.is_own_goal = FALSE;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 02   18.7s | Сколько всего голов забил Lionel Messi?
+  эталон: 138
+  ответ: Lionel Messi забил 138 голов.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND is_own_goal = false
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot.
+OK 03   17.2s | Сколько домашних матчей сыграла Barcelona в сезоне 2009/2010?
+  эталон: 16
+  ответ: Barcelona сыграла 16 домашних матчей в сезоне 2009/2010.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.home_team_id = T2.team_id INNER JOIN seasons AS T3 ON T1.season_id = T3.season_id WHERE T2.team_name = 'Barcelona' AND T3.season_name = '2009/2010';
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals.
+OK 04   11.0s | Кто лучший бомбардир сезона 2011/2012?
+  эталон: Lionel Andrés Messi Cuccittini
+  ответ: Лучшим бомбардиром сезона 2011/2012 является Lionel Andrés Messi Cuccittini с 50 голами.
+  sql: SELECT T1.player_name, COUNT(T2.goal_id) AS total_goals FROM players AS T1 INNER JOIN goals AS T2 ON T1.player_id = T2.player_id INNER JOIN matches AS T3 ON T2.match_id = T3.match_id INNER JOIN seasons AS T4 ON T3.season_id = T4.season_id WHERE T4.season_name = '2011/2012' AND T2.is_own_goal = FALSE GROUP BY T1.player_name ORDER BY total_goals DESC LIMIT 1;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | В players нет team_id. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Гол правой ногой — body_part = Right Foot.
+OK 05   13.9s | Сколько пенальти забил Lionel Messi?
+  эталон: 18
+  ответ: Lionel Messi забил 18 пенальти.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 WHERE T1.player_id = 5503 AND T1.goal_type = 'Penalty' AND T1.is_own_goal = false;
+  правила: Пенальти — goal_type = 'Penalty'. | Штрафной — goal_type = 'Free Kick'. | Сколько автоголов» — это is_own_goal = true. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Гол с игры — Open Play. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 06   19.8s | Сколько голов забил Lionel Messi в сезоне 2010/2011 в матчах с чётным днём месяца?
+  эталон: 15
+  ответ: Lionel Messi забил 15 голов в сезоне 2010/2011 в матчах с чётным днём месяца.
+  sql: SELECT COUNT(g.goal_id) FROM goals g JOIN players p ON g.player_id = p.player_id JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE p.player_id = 5503 AND s.season_name = '2010/2011' AND g.is_own_goal = FALSE AND EXTRACT(DAY FROM m.match_date) % 2 = 0;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | minute лежит в goals, не в matches. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В players нет team_id.
+OK 07    3.7s | Сколько матчей в базе?
+  эталон: 136
+  ответ: В базе 136 матчей.
+  sql: SELECT COUNT(match_id) FROM matches;
+  правила: Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | matches.season_id = seasons.season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота.
+OK 08    5.9s | Сколько всего голов в базе?
+  эталон: 482
+  ответ: В базе всего 482 гола.
+  sql: SELECT COUNT(*) FROM goals;
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол правой ногой — body_part = Right Foot.
+OK 09    8.2s | Сколько в базе автоголов?
+  эталон: 14
+  ответ: В базе 14 автоголов.
+  sql: SELECT COUNT(*) FROM goals WHERE is_own_goal = TRUE;
+  правила: Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 10   17.8s | Сколько голов забил Lionel Messi в сезоне 2008/2009?
+  эталон: 23
+  ответ: Lionel Messi забил 23 гола в сезоне 2008/2009.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 5503 AND T3.season_name = '2008/2009' AND T1.is_own_goal = FALSE;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 11    3.8s | Сколько сезонов в базе?
+  эталон: 4
+  ответ: В базе 4 сезона.
+  sql: SELECT COUNT(*) FROM seasons;
+  правила: Сезон ищи по seasons.season_name. | В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | Игрока ищи по players.player_nickname. | Тур — matches.match_week. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 12    3.5s | Сколько игроков в базе?
+  эталон: 827
+  ответ: В базе 827 игроков.
+  sql: SELECT COUNT(*) FROM players;
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Тур — matches.match_week. | сезон определяй через JOIN с matches и seasons. | Сезон ищи по seasons.season_name.
+OK 13    4.7s | Сколько команд в базе?
+  эталон: 28
+  ответ: В базе 28 команд.
+  sql: SELECT COUNT(*) FROM teams;
+  правила: Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | period: 1 — первый тайм, 2 — второй тайм. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals.
+OK 14    5.2s | Сколько соревнований в базе?
+  эталон: 1
+  ответ: В базе 1 соревнование.
+  sql: SELECT COUNT(*) FROM competitions;
+  правила: Тур — matches.match_week. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | body_part бывает только Left Foot, Right Foot, Head.
+OK 15   18.4s | Сколько голов забил Lionel Messi в сезоне 2009/2010?
+  эталон: 34
+  ответ: Lionel Messi забил 34 гола в сезоне 2009/2010.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 5503 AND T3.season_name = '2009/2010' AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 16   14.2s | Сколько выездных матчей сыграла Barcelona в сезоне 2009/2010?
+  эталон: 19
+  ответ: Barcelona сыграла 19 выездных матчей в сезоне 2009/2010.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2009/2010' AND T1.away_team_id = 217
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id.
+OK 17   14.7s | Сколько голов со штрафных забил Lionel Messi?
+  эталон: 6
+  ответ: Lionel Messi забил 6 голов со штрафных.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 WHERE T1.player_id = 5503 AND T1.goal_type = 'Free Kick' AND T1.is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Гол с игры — Open Play. | Пенальти — goal_type = 'Penalty'. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | Гол правой ногой — body_part = Right Foot.
+OK 18   16.7s | Сколько голов головой забил Lionel Messi?
+  эталон: 6
+  ответ: Lionel Messi забил 6 голов головой.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 WHERE T1.player_id = 5503 AND T1.body_part = 'Head' AND T1.is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Гол головой — Head.
+OK 19   19.5s | Сколько голов забил Alexis Sánchez в сезоне 2011/2012?
+  эталон: 11
+  ответ: Alexis Sánchez забил 11 голов в сезоне 2011/2012.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 3385 AND T3.season_name = '2011/2012' AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 20   17.1s | В скольких матчах сезона 2010/2011 забивал Lionel Messi?
+  эталон: 20
+  ответ: В матчах сезона 2010/2011 Лионель Месси забивал в 20 матчах.
+  sql: SELECT COUNT(DISTINCT T1.match_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 5503 AND T3.season_name = '2010/2011' AND T1.is_own_goal = FALSE
+  правила: В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | matches.season_id = seasons.season_id. | Тур — matches.match_week. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id.
+OK 21   16.6s | Сколько хет-триков у Lionel Messi? Хет-трик — 3 или больше его голов в одном матче. Автоголы не считай.
+  эталон: 13
+  ответ: У Лионеля Месси 13 хет-триков.
+  sql: SELECT COUNT(T1.match_id) FROM (SELECT T1.match_id FROM goals AS T1 WHERE T1.player_id = 5503 AND T1.is_own_goal = false GROUP BY T1.match_id HAVING COUNT(T1.goal_id) >= 3) AS T1;
+  правила: Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | minute лежит в goals, не в matches. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Штрафной — goal_type = 'Free Kick'.
+OK 22   14.4s | Сколько разных игроков забивали хотя бы один пенальти? Автоголы не считай.
+  эталон: 13
+  ответ: 13 разных игроков забивали хотя бы один пенальти.
+  sql: SELECT COUNT(DISTINCT T1.player_id) FROM goals AS T1 WHERE T1.goal_type = 'Penalty' AND T1.is_own_goal = false;
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Пенальти — goal_type = 'Penalty'. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Штрафной — goal_type = 'Free Kick'.
+OK 23    4.9s | Сколько матчей в базе закончились вничью?
+  эталон: 21
+  ответ: В базе 21 матч закончился вничью.
+  sql: SELECT COUNT(match_id) FROM matches WHERE home_score = away_score;
+  правила: Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | matches.season_id = seasons.season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота.
+OK 24   15.8s | Сколько матчей Barcelona выиграла в гостях? Считай все сезоны в базе.
+  эталон: 48
+  ответ: Barcelona выиграла 48 матчей в гостях.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.away_team_id = T2.team_id WHERE T2.team_name = 'Barcelona' AND T1.away_score > T1.home_score;
+  правила: Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | Тур — matches.match_week. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*).
+OK 25    8.1s | Сколько голов забито в самом результативном матче базы? Возьми максимум суммы голов обеих команд в одном матче.
+  эталон: 8
+  ответ: В самом результативном матче базы забито 8 голов.
+  sql: SELECT MAX(home_score + away_score) FROM matches;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | В players нет team_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол правой ногой — body_part = Right Foot.
+OK 26   25.0s | Сколько игроков забивали хотя бы один гол в каждом сезоне, который есть в базе? Автоголы не считай.
+  эталон: 7
+  ответ: В базе данных 7 игроков забивали хотя бы один гол в каждом сезоне.
+  sql: SELECT COUNT(T1.player_id) FROM players AS T1 WHERE T1.player_id IN (SELECT T2.player_id FROM (SELECT g.player_id, m.season_id FROM goals AS g JOIN matches AS m ON g.match_id = m.match_id WHERE g.is_own_goal = FALSE) AS T2 GROUP BY T2.player_id HAVING COUNT(DISTINCT T2.season_id) = (SELECT COUNT(season_id) FROM seasons));
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | В players нет team_id.
+OK 27   20.2s | Сколько голов правой ногой в первом тайме забил Lionel Messi в сезоне 2011/2012? Автоголы не считай.
+  эталон: 3
+  ответ: Lionel Messi забил 3 гола правой ногой в первом тайме в сезоне 2011/2012, не считая автоголов.
+  sql: SELECT COUNT(g.goal_id) FROM goals g JOIN players p ON g.player_id = p.player_id JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE p.player_id = 5503 AND s.season_name = '2011/2012' AND g.body_part = 'Right Foot' AND g.period = 1 AND g.is_own_goal = false;
+  правила: Гол правой ногой — body_part = Right Foot. | В goals нет season_id. | Гол левой ногой — body_part = Left Foot. | Сезон ищи по seasons.season_name. | body_part бывает только Left Foot, Right Foot, Head. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | period: 1 — первый тайм, 2 — второй тайм.
+OK 28   24.4s | Сколько голов забил Lionel Messi в матчах, которые Barcelona проиграла? Автоголы не считай.
+  эталон: 1
+  ответ: Lionel Messi забил 1 гол в матчах, которые проиграла Barcelona.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND ( (T2.home_team_id = 217 AND T2.home_score < T2.away_score) OR (T2.away_team_id = 217 AND T2.away_score < T2.home_score) );
+  правила: minute лежит в goals, не в matches. | Тур — matches.match_week. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 29   22.1s | Сколько игроков забивали и хотя бы один пенальти, и хотя бы один гол со штрафного? Автоголы не считай.
+  эталон: 3
+  ответ: 3 игрока забивали и хотя бы один пенальти, и хотя бы один гол со штрафного.
+  sql: SELECT COUNT(T1.player_id) FROM (SELECT T2.player_id FROM goals AS T2 WHERE T2.is_own_goal = FALSE GROUP BY T2.player_id HAVING SUM(CASE WHEN T2.goal_type = 'Penalty' THEN 1 ELSE 0 END) >= 1 AND SUM(CASE WHEN T2.goal_type = 'Free Kick' THEN 1 ELSE 0 END) >= 1) AS T1;
+  правила: Пенальти — goal_type = 'Penalty'. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | В players нет team_id. | Штрафной — goal_type = 'Free Kick'. | Гол левой ногой — body_part = Left Foot.
+OK 30   16.9s | Сколько голов забил Lionel Messi в матчах, которые прошли в субботу? Автоголы не считай.
+  эталон: 81
+  ответ: Lionel Messi забил 81 гол в матчах, которые прошли в субботу.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = FALSE AND EXTRACT(DOW FROM T2.match_date) = 6;
+  правила: minute лежит в goals, не в matches. | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 31   12.7s | Сколько голов забито в сезоне 2008/2009?
+  эталон: 123
+  ответ: В сезоне 2008/2009 забито 123 гола.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2008/2009'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot.
+OK 32   13.4s | Сколько голов забито в сезоне 2009/2010?
+  эталон: 116
+  ответ: В сезоне 2009/2010 забито 116 голов.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2009/2010';
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot.
+OK 33   10.8s | Сколько голов забито в сезоне 2010/2011?
+  эталон: 104
+  ответ: В сезоне 2010/2011 забито 104 гола.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2010/2011';
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot.
+OK 34   11.4s | Сколько голов забито в сезоне 2011/2012?
+  эталон: 139
+  ответ: В сезоне 2011/2012 забито 139 голов.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2011/2012';
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot.
+OK 35    9.5s | Сколько матчей в сезоне 2008/2009?
+  эталон: 31
+  ответ: В сезоне 2008/2009 было 31 матч.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2008/2009';
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches.
+OK 36    9.2s | Сколько матчей в сезоне 2009/2010?
+  эталон: 35
+  ответ: В сезоне 2009/2010 было 35 матчей.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2009/2010'
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches.
+OK 37    9.8s | Сколько матчей в сезоне 2010/2011?
+  эталон: 33
+  ответ: В сезоне 2010/2011 было 33 матча.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2010/2011'
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches.
+OK 38   11.3s | Сколько матчей в сезоне 2011/2012?
+  эталон: 37
+  ответ: В сезоне 2011/2012 было 37 матчей.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2011/2012'
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches.
+OK 39   13.2s | Сколько автоголов в сезоне 2008/2009?
+  эталон: 3
+  ответ: В сезоне 2008/2009 было 3 автогола.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2008/2009' AND T1.is_own_goal = true;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | В players нет team_id. | body_part бывает только Left Foot, Right Foot, Head.
+OK 40   15.6s | Сколько автоголов в сезоне 2011/2012?
+  эталон: 5
+  ответ: В сезоне 2011/2012 было 5 автоголов.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2011/2012' AND T1.is_own_goal = true;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | body_part бывает только Left Foot, Right Foot, Head. | Тур — matches.match_week.
+OK 41   16.4s | Сколько пенальти в базе?
+  эталон: 32
+  ответ: В базе 32 пенальти.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE goal_type = 'Penalty' AND is_own_goal = false;
+  правила: Пенальти — goal_type = 'Penalty'. | Штрафной — goal_type = 'Free Kick'. | Сколько автоголов» — это is_own_goal = true. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Гол с игры — Open Play. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 42    5.1s | Сколько голов со штрафных в базе?
+  эталон: 19
+  ответ: В базе 19 голов со штрафных.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE goal_type = 'Free Kick';
+  правила: Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Сколько автоголов» — это is_own_goal = true. | Штрафной — goal_type = 'Free Kick'. | В goals нет season_id. | Пенальти — goal_type = 'Penalty'. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot.
+OK 43   14.1s | Сколько голов головой в базе?
+  эталон: 56
+  ответ: В базе 56 голов были забиты головой.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE body_part = 'Head' AND is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Гол головой — Head.
+OK 44   10.0s | Сколько голов левой ногой в базе?
+  эталон: 186
+  ответ: В базе 186 голов забито левой ногой.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE body_part = 'Left Foot' AND is_own_goal = false;
+  правила: Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | body_part бывает только Left Foot, Right Foot, Head. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id.
+OK 45   11.2s | Сколько голов с игры в базе?
+  эталон: 417
+  ответ: В базе 417 голов с игры.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE goal_type = 'Open Play' AND is_own_goal = false;
+  правила: Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Сколько автоголов» — это is_own_goal = true. | В goals нет season_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Игрока ищи по players.player_nickname.
+OK 46    8.1s | Сколько голов забито в первом тайме?
+  эталон: 220
+  ответ: В первом тайме забито 220 голов.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE period = 1 AND is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | minute лежит в goals, не в matches. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot.
+OK 47    8.8s | Сколько голов забито во втором тайме?
+  эталон: 248
+  ответ: Во втором тайме забито 248 голов.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE period = 2 AND is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | minute лежит в goals, не в matches. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot.
+OK 48    5.4s | Сколько стадионов в базе?
+  эталон: 29
+  ответ: В базе 29 стадионов.
+  sql: SELECT COUNT(DISTINCT stadium_name) FROM matches;
+  правила: В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | В goals нет season_id. | Тур — matches.match_week. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 49    4.2s | Сколько судей в базе?
+  эталон: 26
+  ответ: В базе данных 26 судей.
+  sql: SELECT COUNT(DISTINCT referee_name) FROM matches;
+  правила: В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | body_part бывает только Left Foot, Right Foot, Head.
+OK 50    5.9s | Сколько стран представлено среди игроков?
+  эталон: 63
+  ответ: Среди игроков представлено 63 страны.
+  sql: SELECT COUNT(DISTINCT country_name) FROM players;
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | В goals нет season_id. | Гол с игры — Open Play. | period: 1 — первый тайм, 2 — второй тайм.
+OK 51    5.9s | Сколько игроков из Spain в базе?
+  эталон: 482
+  ответ: В базе 482 игрока из Испании.
+  sql: SELECT COUNT(player_id) FROM players WHERE country_name = 'Spain';
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Тур — matches.match_week. | сезон определяй через JOIN с matches и seasons. | В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true.
+OK 52    6.2s | Сколько игроков из Argentina в базе?
+  эталон: 62
+  ответ: В базе 62 игрока из Аргентины.
+  sql: SELECT COUNT(player_id) FROM players WHERE country_name = 'Argentina';
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Тур — matches.match_week. | сезон определяй через JOIN с matches и seasons. | В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true.
+OK 53    7.2s | Сколько домашних матчей сыграла Barcelona?
+  эталон: 65
+  ответ: Barcelona сыграла 65 домашних матчей.
+  sql: SELECT COUNT(match_id) FROM matches WHERE home_team_id = 217;
+  правила: Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches.
+OK 54    9.2s | Сколько выездных матчей сыграла Barcelona?
+  эталон: 71
+  ответ: Barcelona сыграла 71 выездной матч.
+  sql: SELECT COUNT(match_id) FROM matches WHERE away_team_id = 217;
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id. | goals.match_id = matches.match_id. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*).
+OK 55   15.1s | Сколько домашних матчей сыграла Barcelona в сезоне 2008/2009?
+  эталон: 15
+  ответ: Barcelona сыграла 15 домашних матчей в сезоне 2008/2009.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T1.home_team_id = 217 AND T2.season_name = '2008/2009'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals.
+OK 56   19.7s | Сколько выездных матчей сыграла Barcelona в сезоне 2008/2009?
+  эталон: 16
+  ответ: Barcelona сыграла 16 выездных матчей в сезоне 2008/2009.
+  sql: SELECT COUNT(match_id) FROM matches WHERE away_team_id = 217 AND season_id = 41
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id.
+OK 57   16.6s | Сколько домашних матчей сыграла Barcelona в сезоне 2011/2012?
+  эталон: 18
+  ответ: Barcelona сыграла 18 домашних матчей в сезоне 2011/2012.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T1.home_team_id = 217 AND T2.season_name = '2011/2012'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals.
+OK 58   16.4s | Сколько выездных матчей сыграла Barcelona в сезоне 2011/2012?
+  эталон: 19
+  ответ: Barcelona сыграла 19 выездных матчей в сезоне 2011/2012.
+  sql: SELECT COUNT(match_id) FROM matches WHERE away_team_id = 217 AND season_id = 23
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id.
+OK 59   10.7s | Сколько ничьих в сезоне 2010/2011?
+  эталон: 5
+  ответ: В сезоне 2010/2011 было 5 ничьих.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2010/2011' AND T1.home_score = T1.away_score;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Сколько автоголов» — это is_own_goal = true. | body_part бывает только Left Foot, Right Foot, Head.
+OK 60   13.9s | Сколько домашних побед у Barcelona?
+  эталон: 58
+  ответ: 58
+  sql: SELECT COUNT(match_id) FROM matches WHERE home_team_id = 217 AND home_score > away_score;
+  правила: Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 61   21.3s | Сколько домашних побед у Barcelona в сезоне 2011/2012?
+  эталон: 16
+  ответ: У Barcelona в сезоне 2011/2012 было 16 домашних побед.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T1.home_team_id = 217 AND T2.season_name = '2011/2012' AND T1.home_score > T1.away_score
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Сколько автоголов» — это is_own_goal = true.
+OK 62   17.3s | Сколько выездных побед у Barcelona в сезоне 2010/2011?
+  эталон: 12
+  ответ: У Barcelona в сезоне 2010/2011 было 12 выездных побед.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN seasons AS T2 ON T1.season_id = T2.season_id WHERE T2.season_name = '2010/2011' AND T1.away_team_id = 217 AND T1.away_score > T1.home_score
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | Тур — matches.match_week. | period: 1 — первый тайм, 2 — второй тайм.
+OK 63   12.1s | Сколько голов левой ногой забил Lionel Messi?
+  эталон: 112
+  ответ: Lionel Messi забил 112 голов левой ногой.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'Left Foot' AND is_own_goal = FALSE;
+  правила: Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | body_part бывает только Left Foot, Right Foot, Head. | Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals.
+OK 64   13.8s | Сколько голов правой ногой забил Lionel Messi?
+  эталон: 20
+  ответ: Lionel Messi забил 20 голов правой ногой.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot' AND is_own_goal = FALSE;
+  правила: Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | body_part бывает только Left Foot, Right Foot, Head. | Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals.
+OK 65   12.8s | Сколько голов в первом тайме забил Lionel Messi?
+  эталон: 54
+  ответ: Lionel Messi забил 54 гола в первом тайме.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND period = 1 AND is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot.
+OK 66   13.7s | Сколько голов во втором тайме забил Lionel Messi?
+  эталон: 84
+  ответ: Lionel Messi забил 84 гола во втором тайме.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND period = 2 AND is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot.
+OK 67   18.1s | Сколько голов с игры забил Lionel Messi?
+  эталон: 114
+  ответ: Lionel Messi забил 114 голов с игры.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 WHERE T1.player_id = 5503 AND T1.goal_type = 'Open Play' AND T1.is_own_goal = false;
+  правила: Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Гол правой ногой — body_part = Right Foot. | goals.match_id = matches.match_id.
+OK 68   15.2s | Сколько голов забил Lionel Messi в сезоне 2011/2012?
+  эталон: 50
+  ответ: Lionel Messi забил 50 голов в сезоне 2011/2012.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 5503 AND T3.season_name = '2011/2012' AND T1.is_own_goal = FALSE;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 69   13.3s | Сколько голов забил David Villa в сезоне 2010/2011?
+  эталон: 17
+  ответ: David Villa забил 17 голов в сезоне 2010/2011.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 12737 AND T3.season_name = '2010/2011' AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 70   22.9s | Сколько голов забил Samuel Eto'o в сезоне 2008/2009?
+  эталон: 26
+  ответ: В сезоне 2008/2009 Samuel Eto'o забил 26 голов.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN players AS T3 ON T1.player_id = T3.player_id INNER JOIN seasons AS T4 ON T2.season_id = T4.season_id WHERE T3.player_id = 19298 AND T4.season_name = '2008/2009' AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 71    8.4s | Сколько всего голов забил Xavi?
+  эталон: уточнение
+  ответ: Пожалуйста, уточните, какого именно Xavi вы имеете в виду? В базе данных есть два игрока с таким именем: Xavier Hernández Creus (ник Xavi) и Xavier Torres Buigues (ник Xavi Torres).
+  sql: None
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot.
+OK 72   12.2s | Сколько всего голов забил Andrés Iniesta?
+  эталон: 12
+  ответ: Andrés Iniesta забил 12 голов.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 WHERE T1.player_id = 5216 AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot.
+OK 73    8.7s | Сколько всего голов забил Pedro?
+  эталон: уточнение
+  ответ: Пожалуйста, уточните, о каком игроке идет речь. Я нашел несколько игроков с именем "Pedro":
+
+1. Pedro Manuel Munitis Álvarez
+2. Pedro Eliezer Rodríguez Ledesma
+3. Pedro López Muñoz
+4. Pedro Mario Álvarez Abrante
+5. Simão Pedro Fonseca Sabrosa
+6. Pedro Martí Castelló
+7. Pedro León Sánchez Gil
+8. Aldo Pedro Duscher
+9. Pedro Ríos Maestre
+10. Pedro Mosquera Parada
+11. Pedro Roberto Silva Botelho
+12. Rui Pedro da Rocha Fonte
+13. Pedro Bigas Rigo
+  sql: None
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot.
+OK 74   12.9s | Сколько всего голов забил David Villa?
+  эталон: 22
+  ответ: David Villa забил 22 гола.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 WHERE T1.player_id = 12737 AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot.
+OK 75   22.6s | В скольких матчах забивал Lionel Messi?
+  эталон: 83
+  ответ: Lionel Messi забивал в 83 матчах.
+  sql: SELECT COUNT(DISTINCT T1.match_id) FROM goals AS T1 WHERE T1.player_id = 5503 AND T1.is_own_goal = false;
+  правила: Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Тур — matches.match_week. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | сезон определяй через JOIN с matches и seasons. | Гол правой ногой — body_part = Right Foot.
+OK 76   23.7s | В скольких матчах сезона 2011/2012 забивал Lionel Messi?
+  эталон: 25
+  ответ: В 25 матчах сезона 2011/2012 забивал Lionel Messi.
+  sql: SELECT COUNT(DISTINCT T1.match_id) FROM matches AS T1 INNER JOIN goals AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T1.season_id = T3.season_id INNER JOIN players AS T4 ON T2.player_id = T4.player_id WHERE T4.player_id = 5503 AND T3.season_name = '2011/2012' AND T2.is_own_goal = FALSE
+  правила: В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | matches.season_id = seasons.season_id. | Тур — matches.match_week. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id.
+FAIL 77   12.2s | Сколько разных игроков забивали в сезоне 2010/2011?
+  эталон: 28
+  ответ: В сезоне 2010/2011 забивали 29 разных игроков.
+  sql: SELECT COUNT(DISTINCT T1.player_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T3.season_name = '2010/2011'
+  правила: В goals нет season_id. | В players нет team_id. | Сезон ищи по seasons.season_name. | Игрока ищи по players.player_nickname. | сезон определяй через JOIN с matches и seasons. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | Связи: goals.player_id = players.player_id;
+OK 78   17.7s | Сколько разных игроков забивали за Barcelona в сезоне 2011/2012?
+  эталон: 16
+  ответ: За сезоны 2011/2012 за «Barcelona» забивали 16 разных игроков.
+  sql: SELECT COUNT(DISTINCT T1.player_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id INNER JOIN teams AS T4 ON T1.team_id = T4.team_id WHERE T3.season_name = '2011/2012' AND T4.team_name = 'Barcelona' AND T1.is_own_goal = false;
+  правила: В goals нет season_id. | В players нет team_id. | Сезон ищи по seasons.season_name. | Игрока ищи по players.player_nickname. | сезон определяй через JOIN с matches и seasons. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | Связи: goals.player_id = players.player_id;
+OK 79   22.4s | Сколько голов забили игроки Barcelona в сезоне 2010/2011?
+  эталон: 85
+  ответ: В сезоне 2010/2011 игроки Barcelona забили 85 голов.
+  sql: SELECT COUNT(g.goal_id) FROM goals g JOIN matches m ON g.match_id = m.match_id WHERE m.season_id = 22 AND g.team_id = 217 AND g.is_own_goal = false
+  правила: В goals нет season_id. | В players нет team_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Игрока ищи по players.player_nickname.
+OK 80   12.8s | Сколько матчей между Barcelona и Real Madrid в базе?
+  эталон: 8
+  ответ: В базе данных 8 матчей между Barcelona и Real Madrid.
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN teams AS T2 ON T1.home_team_id = T2.team_id INNER JOIN teams AS T3 ON T1.away_team_id = T3.team_id WHERE (T2.team_name = 'Barcelona' AND T3.team_name = 'Real Madrid') OR (T2.team_name = 'Real Madrid' AND T3.team_name = 'Barcelona');
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | minute лежит в goals, не в matches. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 81    4.7s | Сколько матчей закончились со счётом 0:0?
+  эталон: 4
+  ответ: В базе данных 4 матча закончились со счётом 0:0.
+  sql: SELECT COUNT(match_id) FROM matches WHERE home_score = 0 AND away_score = 0;
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | matches.season_id = seasons.season_id. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*).
+OK 82   13.1s | Сколько голов забил Lionel Messi по воскресеньям?
+  эталон: 42
+  ответ: Lionel Messi забил 42 гола по воскресеньям.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id WHERE T1.player_id = 5503 AND T1.is_own_goal = false AND EXTRACT(DOW FROM T2.match_date) = 0;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot.
+OK 83   13.9s | Сколько голов забил Lionel Messi до 15-й минуты?
+  эталон: 14
+  ответ: Lionel Messi забил 14 голов до 15-й минуты.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND minute <= 15 AND is_own_goal = FALSE;
+  правила: До N-й минуты — это нестрогое неравенство minute <= N (например, до 15-й минуты: minute <= 15). | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | minute лежит в goals, не в matches. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot.
+OK 84   11.8s | Сколько голов забито на 90-й минуте и позже?
+  эталон: 20
+  ответ: На 90-й минуте и позже забито 20 голов.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE minute >= 90 AND is_own_goal = false;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | minute лежит в goals, не в matches. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id.
+OK 85   20.5s | Сколько пенальти забил Lionel Messi в сезоне 2011/2012?
+  эталон: 10
+  ответ: Lionel Messi забил 10 пенальти в сезоне 2011/2012.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN seasons AS T3 ON T2.season_id = T3.season_id WHERE T1.player_id = 5503 AND T3.season_name = '2011/2012' AND T1.goal_type = 'Penalty' AND T1.is_own_goal = FALSE;
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Пенальти — goal_type = 'Penalty'. | сезон определяй через JOIN с matches и seasons. | Штрафной — goal_type = 'Free Kick'. | matches.season_id = seasons.season_id. | Сколько автоголов» — это is_own_goal = true. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 86   10.2s | Сколько голов забили игроки из Argentina?
+  эталон: 146
+  ответ: Игроки из Аргентины забили 146 голов.
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.country_name = 'Argentina' AND T1.is_own_goal = FALSE;
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Связи: goals.player_id = players.player_id; | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals.
+OK 87   14.0s | Сколько игроков из Spain забивали хотя бы один гол?
+  эталон: 49
+  ответ: Из Испании забивали хотя бы один гол 49 игроков.
+  sql: SELECT COUNT(DISTINCT T1.player_id) FROM players AS T1 INNER JOIN goals AS T2 ON T1.player_id = T2.player_id WHERE T1.country_name = 'Spain' AND T2.is_own_goal = false;
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | Гол левой ногой — body_part = Left Foot. | Сколько автоголов» — это is_own_goal = true. | Гол правой ногой — body_part = Right Foot. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 88    4.6s | Сколько разных туров есть в базе?
+  эталон: 38
+  ответ: В базе 38 разных туров.
+  sql: SELECT COUNT(DISTINCT match_week) FROM matches;
+  правила: Тур — matches.match_week. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals.
+OK 89   11.9s | Сколько матчей проиграла Barcelona?
+  эталон: 9
+  ответ: Barcelona проиграла 9 матчей.
+  sql: SELECT COUNT(match_id) FROM matches WHERE (home_team_id = 217 AND home_score < away_score) OR (away_team_id = 217 AND away_score < home_score);
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | matches.season_id = seasons.season_id. | сезон определяй через JOIN с matches и seasons. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true.
+OK 90   12.3s | Сколько голов забил Diego Forlán?
+  эталон: 4
+  ответ: Diego Forlán забил 4 гола.
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 26199 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id.
+gemma4:e4b, top 8: 89/90, среднее 13.3s
+
+===== qwen3.5:4b, правил в промпте: 15 =====
+OK 01   24.6s | Сколько голов забил Lionel Messi в сезоне 2010/2011?
+  эталон: 31
+  ответ: Lionel Messi забил **31 гол** в сезоне 2010/2011.
+  sql: SELECT COUNT(*) 
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.player_id = 5503 
+  AND s.season_name = '2010/2011'
+  AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 02    8.9s | Сколько всего голов забил Lionel Messi?
+  эталон: 138
+  ответ: Lionel Messi забил 138 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | goal_type бывает только Open Play, Penalty, Free Kick. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Штрафной — goal_type = 'Free Kick'. | Пенальти — goal_type = 'Penalty'.
+OK 03   15.8s | Сколько домашних матчей сыграла Barcelona в сезоне 2009/2010?
+  эталон: 16
+  ответ: Барселона сыграла 16 домашних матчей в сезоне 2009/2010.
+  sql: SELECT COUNT(*) FROM matches WHERE home_team_id = 217 AND season_id = 21
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | В players нет team_id. | minute лежит в goals, не в matches. | goals.match_id = matches.match_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Игрока ищи по players.player_nickname. | Сколько автоголов» — это is_own_goal = true.
+FAIL 04   13.8s | Кто лучший бомбардир сезона 2011/2012?
+  эталон: Lionel Andrés Messi Cuccittini
+  ответ: Лучшим бомбардиром сезона 2011/2012 является **Lionel Messi** с **50 голами**.
+  sql: SELECT s.season_name, p.player_nickname, COUNT(g.goal_id) as goals
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+JOIN players p ON g.player_id = p.player_id
+WHERE s.season_name = '2011/2012' AND g.is_own_goal = false
+GROUP BY s.season_name, p.player_nickname
+ORDER BY goals DESC
+LIMIT 1
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | В players нет team_id. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Связи: goals.player_id = players.player_id; | Тур — matches.match_week. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота.
+OK 05   10.6s | Сколько пенальти забил Lionel Messi?
+  эталон: 18
+  ответ: Lionel Messi забил 18 пенальти в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty' AND is_own_goal = false
+  правила: Пенальти — goal_type = 'Penalty'. | Штрафной — goal_type = 'Free Kick'. | Сколько автоголов» — это is_own_goal = true. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Гол с игры — Open Play. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | В players нет team_id. | minute лежит в goals, не в matches. | В goals нет season_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Тур — matches.match_week.
+OK 06   21.6s | Сколько голов забил Lionel Messi в сезоне 2010/2011 в матчах с чётным днём месяца?
+  эталон: 15
+  ответ: Lionel Messi забил **15 голов** в сезоне 2010/2011 в матчах, которые проходили с чётным днём месяца.
+  sql: SELECT COUNT(*) as goals_count
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+JOIN players p ON g.player_id = p.player_id
+WHERE p.player_id = 5503
+AND s.season_name = '2010/2011'
+AND EXTRACT(DAY FROM m.match_date) % 2 = 0
+AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | minute лежит в goals, не в matches. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В players нет team_id. | matches.season_id = seasons.season_id. | goals.match_id = matches.match_id. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | Гол правой ногой — body_part = Right Foot. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Гол левой ногой — body_part = Left Foot.
+OK 07    5.9s | Сколько матчей в базе?
+  эталон: 136
+  ответ: В базе данных содержится **136 матчей**.
+  sql: SELECT COUNT(*) FROM matches;
+  правила: Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | matches.season_id = seasons.season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Гол правой ногой — body_part = Right Foot. | Пенальти — goal_type = 'Penalty'.
+OK 08   14.4s | Сколько всего голов в базе?
+  эталон: 482
+  ответ: В базе данных всего 482 гола.
+  sql: SELECT COUNT(*) FROM goals
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | goal_type бывает только Open Play, Penalty, Free Kick. | body_part бывает только Left Foot, Right Foot, Head. | В players нет team_id. | Число матчей — это разные match_id, а не строки goals. | сезон определяй через JOIN с matches и seasons.
+OK 09    8.3s | Сколько в базе автоголов?
+  эталон: 14
+  ответ: В базе данных зафиксировано **14** автоголов.
+  sql: SELECT COUNT(*) FROM goals WHERE is_own_goal = true;
+  правила: Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Число матчей — это разные match_id, а не строки goals. | body_part бывает только Left Foot, Right Foot, Head. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id.
+OK 10   17.9s | Сколько голов забил Lionel Messi в сезоне 2008/2009?
+  эталон: 23
+  ответ: Lionel Messi забил **23 гола** в сезоне 2008/2009.
+  sql: SELECT COUNT(*) as goal_count FROM goals g JOIN matches m ON g.match_id = m.match_id WHERE g.player_id = 5503 AND g.is_own_goal = false AND m.season_id = 41
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 11    9.2s | Сколько сезонов в базе?
+  эталон: 4
+  ответ: В базе данных содержится 4 сезона.
+  sql: SELECT COUNT(*) FROM seasons;
+  правила: Сезон ищи по seasons.season_name. | В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | Игрока ищи по players.player_nickname. | Тур — matches.match_week. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | body_part бывает только Left Foot, Right Foot, Head. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | period: 1 — первый тайм, 2 — второй тайм. | Число матчей — это разные match_id, а не строки goals. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id.
+OK 12    6.3s | Сколько игроков в базе?
+  эталон: 827
+  ответ: В базе данных находится 827 игроков.
+  sql: SELECT COUNT(*) FROM players
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Тур — matches.match_week. | сезон определяй через JOIN с matches и seasons. | Сезон ищи по seasons.season_name. | В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол правой ногой — body_part = Right Foot. | period: 1 — первый тайм, 2 — второй тайм. | Число матчей — это разные match_id, а не строки goals. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Гол левой ногой — body_part = Left Foot.
+OK 13    6.9s | Сколько команд в базе?
+  эталон: 28
+  ответ: В базе данных содержится 28 команд.
+  sql: SELECT COUNT(*) FROM teams
+  правила: Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | period: 1 — первый тайм, 2 — второй тайм. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сколько автоголов» — это is_own_goal = true. | body_part бывает только Left Foot, Right Foot, Head. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id.
+OK 14    4.7s | Сколько соревнований в базе?
+  эталон: 1
+  ответ: В базе данных содержится 1 соревнование.
+  sql: SELECT COUNT(*) FROM competitions;
+  правила: Тур — matches.match_week. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | body_part бывает только Left Foot, Right Foot, Head. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | matches.season_id = seasons.season_id. | Пенальти — goal_type = 'Penalty'.
+OK 15   13.7s | Сколько голов забил Lionel Messi в сезоне 2009/2010?
+  эталон: 34
+  ответ: Lionel Messi забил **34 гола** в сезоне 2009/2010.
+  sql: SELECT COUNT(*) 
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.player_id = 5503 
+AND s.season_name = '2009/2010'
+AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 16   17.8s | Сколько выездных матчей сыграла Barcelona в сезоне 2009/2010?
+  эталон: 19
+  ответ: В сезоне 2009/2010 Барселона сыграла **19** выездных матчей.
+  sql: SELECT COUNT(*) FROM matches WHERE season_id = 21 AND away_team_id = 217
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id. | goals.match_id = matches.match_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Игрока ищи по players.player_nickname. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id.
+FAIL 17   12.8s | Сколько голов со штрафных забил Lionel Messi?
+  эталон: 6
+  ответ: Lionel Messi забил **18** голов со штрафных в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty' AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Гол с игры — Open Play. | Пенальти — goal_type = 'Penalty'. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | body_part бывает только Left Foot, Right Foot, Head. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 18    9.7s | Сколько голов головой забил Lionel Messi?
+  эталон: 6
+  ответ: Lionel Messi забил **6 голов** головой в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Head' AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | body_part бывает только Left Foot, Right Foot, Head. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick. | Штрафной — goal_type = 'Free Kick'. | Гол головой — Head.
+OK 19   13.0s | Сколько голов забил Alexis Sánchez в сезоне 2011/2012?
+  эталон: 11
+  ответ: Alexis Sánchez забил **11 голов** в сезоне 2011/2012.
+  sql: SELECT COUNT(*) as goals_count 
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.player_id = 3385 
+AND g.is_own_goal = false
+AND s.season_name = '2011/2012'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | В players нет team_id.
+OK 20   20.2s | В скольких матчах сезона 2010/2011 забивал Lionel Messi?
+  эталон: 20
+  ответ: Lionel Messi забивал в **20** матчах сезона 2010/2011.
+  sql: SELECT COUNT(DISTINCT g.match_id) FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2010/2011' AND g.player_id = 5503 AND g.is_own_goal = false
+  правила: В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | matches.season_id = seasons.season_id. | Тур — matches.match_week. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | Гол с игры — Open Play. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | period: 1 — первый тайм, 2 — второй тайм. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id.
+OK 21   47.8s | Сколько хет-триков у Lionel Messi? Хет-трик — 3 или больше его голов в одном матче. Автоголы не считай.
+  эталон: 13
+  ответ: У Lionel Messi 13 хет-триков.
+  sql: SELECT COUNT(*) as hattricks
+FROM (
+    SELECT m.match_id
+    FROM goals g
+    JOIN matches m ON g.match_id = m.match_id
+    WHERE g.player_id = 5503
+    AND g.is_own_goal = false
+    GROUP BY m.match_id
+    HAVING COUNT(*) >= 3
+) as hattrick_matches
+  правила: Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | minute лежит в goals, не в matches. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Штрафной — goal_type = 'Free Kick'. | Пенальти — goal_type = 'Penalty'. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В goals нет season_id. | goals.match_id = matches.match_id. | goal_type бывает только Open Play, Penalty, Free Kick. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм.
+OK 22   15.0s | Сколько разных игроков забивали хотя бы один пенальти? Автоголы не считай.
+  эталон: 13
+  ответ: 13
+  sql: SELECT COUNT(DISTINCT player_id) FROM goals WHERE goal_type = 'Penalty' AND is_own_goal = false
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Пенальти — goal_type = 'Penalty'. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Штрафной — goal_type = 'Free Kick'. | В goals нет season_id. | goal_type бывает только Open Play, Penalty, Free Kick. | Связи: goals.player_id = players.player_id; | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot.
+OK 23    7.2s | Сколько матчей в базе закончились вничью?
+  эталон: 21
+  ответ: В базе данных зафиксировано **21 матч**, которые закончились вничью (когда домашний и гостевой счёт равны).
+  sql: SELECT COUNT(*) as total_draws FROM matches WHERE home_score = away_score
+  правила: Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | matches.season_id = seasons.season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | В goals нет season_id. | Игрока ищи по players.player_nickname. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Сезон ищи по seasons.season_name. | Гол правой ногой — body_part = Right Foot. | Пенальти — goal_type = 'Penalty'.
+OK 24   12.9s | Сколько матчей Barcelona выиграла в гостях? Считай все сезоны в базе.
+  эталон: 48
+  ответ: Barcelona выиграла в гостях 48 матчей.
+  sql: SELECT COUNT(*) FROM matches m WHERE m.away_team_id = 217 AND m.home_score < m.away_score
+  правила: Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | Тур — matches.match_week. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | В players нет team_id. | Игрока ищи по players.player_nickname. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 25   10.9s | Сколько голов забито в самом результативном матче базы? Возьми максимум суммы голов обеих команд в одном матче.
+  эталон: 8
+  ответ: В самом результативном матче базы было забито **8 голов**.
+  sql: SELECT MAX(home_score + away_score) as max_goals_in_match FROM matches;
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | В players нет team_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Гол с игры — Open Play. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | body_part бывает только Left Foot, Right Foot, Head. | сезон определяй через JOIN с matches и seasons.
+FAIL 26   21.4s | Сколько игроков забивали хотя бы один гол в каждом сезоне, который есть в базе? Автоголы не считай.
+  эталон: 7
+  ответ: Вот количество игроков, забивавших хотя бы один гол в каждом сезоне (без учёта автоголов):
+
+| Сезон | Количество игроков |
+|-------|-------------------|
+| 2008/2009 | 39 |
+| 2009/2010 | 34 |
+| 2010/2011 | 28 |
+| 2011/2012 | 37 |
+
+Таким образом, в сезоне с наименьшим количеством забивавших голов был 2010/2011 (только 28 игроков), а в сезоне с наибольшим — 2008/2009 (39 игроков).
+  sql: SELECT s.season_name, COUNT(DISTINCT g.player_id) as players_count
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.is_own_goal = false
+GROUP BY s.season_name
+ORDER BY s.season_name
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | В players нет team_id. | Гол правой ногой — body_part = Right Foot. | matches.season_id = seasons.season_id. | Гол левой ногой — body_part = Left Foot. | Игрока ищи по players.player_nickname. | Число матчей — это разные match_id, а не строки goals. | goal_type бывает только Open Play, Penalty, Free Kick. | body_part бывает только Left Foot, Right Foot, Head.
+OK 27   14.2s | Сколько голов правой ногой в первом тайме забил Lionel Messi в сезоне 2011/2012? Автоголы не считай.
+  эталон: 3
+  ответ: Lionel Messi в сезоне 2011/2012 забил **3 гола** правой ногой в первом тайме (без учёта автоголов).
+  sql: SELECT COUNT(*) as goal_count FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE g.player_id = 5503 AND g.body_part = 'Right Foot' AND g.period = 1 AND g.is_own_goal = false AND s.season_name = '2011/2012'
+  правила: Гол правой ногой — body_part = Right Foot. | В goals нет season_id. | Гол левой ногой — body_part = Left Foot. | Сезон ищи по seasons.season_name. | body_part бывает только Left Foot, Right Foot, Head. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id. | Связи: goals.player_id = players.player_id;
+OK 28   26.5s | Сколько голов забил Lionel Messi в матчах, которые Barcelona проиграла? Автоголы не считай.
+  эталон: 1
+  ответ: Lionel Messi забил **1 гол** в матчах, которые Barcelona проиграла.
+  sql: SELECT COUNT(*) FROM goals g JOIN matches m ON g.match_id = m.match_id WHERE g.player_id = 5503 AND g.is_own_goal = false AND ((m.home_team_id = 217 AND m.home_score < m.away_score) OR (m.away_team_id = 217 AND m.away_score < m.home_score))
+  правила: minute лежит в goals, не в matches. | Тур — matches.match_week. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | В players нет team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | matches.season_id = seasons.season_id. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 29   68.2s | Сколько игроков забивали и хотя бы один пенальти, и хотя бы один гол со штрафного? Автоголы не считай.
+  эталон: 3
+  ответ: 3 игрока забивали как минимум один пенальти и хотя бы один гол со штрафного (без учета автоголов).
+  sql: SELECT COUNT(DISTINCT p.player_id) 
+FROM players p
+JOIN goals g ON p.player_id = g.player_id
+WHERE (g.goal_type = 'Penalty' AND g.is_own_goal = false)
+  AND EXISTS (
+    SELECT 1 FROM goals g2 
+    WHERE g2.player_id = p.player_id 
+      AND g2.goal_type = 'Free Kick' 
+      AND g2.is_own_goal = false
+  )
+  правила: Пенальти — goal_type = 'Penalty'. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | В players нет team_id. | Штрафной — goal_type = 'Free Kick'. | Гол левой ногой — body_part = Left Foot. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол правой ногой — body_part = Right Foot. | В goals нет season_id. | Игрока ищи по players.player_nickname. | Число матчей — это разные match_id, а не строки goals. | Связи: goals.player_id = players.player_id; | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*).
+OK 30   17.0s | Сколько голов забил Lionel Messi в матчах, которые прошли в субботу? Автоголы не считай.
+  эталон: 81
+  ответ: Lionel Messi забил **81 гол** в матчах, которые прошли в субботу (автоголы не учитываются).
+  sql: SELECT COUNT(*) 
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+WHERE g.player_id = 5503 
+AND EXTRACT(DOW FROM m.match_date) = 6
+AND g.is_own_goal = false
+  правила: minute лежит в goals, не в matches. | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | В players нет team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | matches.season_id = seasons.season_id. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота.
+OK 31   14.0s | Сколько голов забито в сезоне 2008/2009?
+  эталон: 123
+  ответ: В сезоне 2008/2009 было забито **123 гола**.
+  sql: SELECT COUNT(*) as total_goals FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2008/2009'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 32   12.8s | Сколько голов забито в сезоне 2009/2010?
+  эталон: 116
+  ответ: В сезоне 2009/2010 было забито **116** голов.
+  sql: SELECT COUNT(*) as total_goals FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2009/2010'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 33   15.3s | Сколько голов забито в сезоне 2010/2011?
+  эталон: 104
+  ответ: В сезоне 2010/2011 было забито **104 гола**.
+  sql: SELECT COUNT(DISTINCT g.goal_id) as total_goals FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2010/2011'
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 34   14.9s | Сколько голов забито в сезоне 2011/2012?
+  эталон: 139
+  ответ: В сезоне 2011/2012 было забито **139 голов**.
+  sql: SELECT COUNT(DISTINCT g.goal_id) FROM goals g JOIN matches m ON g.match_id = m.match_id WHERE m.season_id = 23
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 35   12.6s | Сколько матчей в сезоне 2008/2009?
+  эталон: 31
+  ответ: В сезоне 2008/2009 проведено 31 матч.
+  sql: SELECT COUNT(DISTINCT m.match_id) as total_matches
+FROM matches m 
+JOIN seasons s ON m.season_id = s.season_id 
+WHERE s.season_name = '2008/2009'
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Игрока ищи по players.player_nickname. | Гол правой ногой — body_part = Right Foot. | Пенальти — goal_type = 'Penalty'. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 36    8.6s | Сколько матчей в сезоне 2009/2010?
+  эталон: 35
+  ответ: В сезоне 2009/2010 проведено 35 матчей.
+  sql: SELECT COUNT(*) as match_count FROM matches WHERE season_id = (SELECT season_id FROM seasons WHERE season_name = '2009/2010')
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Игрока ищи по players.player_nickname. | Гол правой ногой — body_part = Right Foot. | Пенальти — goal_type = 'Penalty'. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 37   10.0s | Сколько матчей в сезоне 2010/2011?
+  эталон: 33
+  ответ: В сезоне 2010/2011 проведено 33 матча.
+  sql: SELECT COUNT(DISTINCT m.match_id) as total_matches FROM matches m JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2010/2011'
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Игрока ищи по players.player_nickname. | Гол правой ногой — body_part = Right Foot. | Пенальти — goal_type = 'Penalty'. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 38   12.0s | Сколько матчей в сезоне 2011/2012?
+  эталон: 37
+  ответ: В сезоне 2011/2012 проведено 37 матчей.
+  sql: SELECT COUNT(DISTINCT match_id) FROM matches WHERE season_id = 23
+  правила: В goals нет season_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Игрока ищи по players.player_nickname. | Гол правой ногой — body_part = Right Foot. | Пенальти — goal_type = 'Penalty'. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id.
+OK 39   17.0s | Сколько автоголов в сезоне 2008/2009?
+  эталон: 3
+  ответ: В сезоне 2008/2009 забито 3 автогола.
+  sql: SELECT COUNT(*) 
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE s.season_name = '2008/2009'
+  AND g.is_own_goal = true
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | В players нет team_id. | body_part бывает только Left Foot, Right Foot, Head. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | period: 1 — первый тайм, 2 — второй тайм. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Гол правой ногой — body_part = Right Foot. | minute лежит в goals, не в matches.
+OK 40   18.6s | Сколько автоголов в сезоне 2011/2012?
+  эталон: 5
+  ответ: В сезоне 2011/2012 забито 5 автоголов.
+  sql: SELECT COUNT(*) FROM goals g JOIN matches m ON g.match_id = m.match_id WHERE m.season_id = 23 AND g.is_own_goal = true
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | body_part бывает только Left Foot, Right Foot, Head. | Тур — matches.match_week. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Гол правой ногой — body_part = Right Foot. | minute лежит в goals, не в matches. | Пенальти — goal_type = 'Penalty'.
+OK 41   10.1s | Сколько пенальти в базе?
+  эталон: 32
+  ответ: В базе данных зафиксировано **32** гола, забитых с пенальти.
+  sql: SELECT COUNT(DISTINCT goal_id) FROM goals WHERE goal_type = 'Penalty' AND is_own_goal = false;
+  правила: Пенальти — goal_type = 'Penalty'. | Штрафной — goal_type = 'Free Kick'. | Сколько автоголов» — это is_own_goal = true. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Гол с игры — Open Play. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Число матчей — это разные match_id, а не строки goals. | minute лежит в goals, не в matches. | period: 1 — первый тайм, 2 — второй тайм. | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Тур — matches.match_week.
+FAIL 42    9.1s | Сколько голов со штрафных в базе?
+  эталон: 19
+  ответ: В базе данных зафиксировано **32 гола**, забитых со штрафных ударов (Penalty).
+  sql: SELECT COUNT(*) as penalty_goals FROM goals WHERE goal_type = 'Penalty' AND is_own_goal = false
+  правила: Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Сколько автоголов» — это is_own_goal = true. | Штрафной — goal_type = 'Free Kick'. | В goals нет season_id. | Пенальти — goal_type = 'Penalty'. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол с игры — Open Play. | body_part бывает только Left Foot, Right Foot, Head. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches.
+OK 43   16.7s | Сколько голов головой в базе?
+  эталон: 56
+  ответ: В базе данных зафиксировано **56** голов, забитых головой.
+  sql: SELECT COUNT(*) FROM goals WHERE body_part = 'Head' AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Гол головой — Head.
+OK 44   10.4s | Сколько голов левой ногой в базе?
+  эталон: 186
+  ответ: В базе данных зафиксировано **186** голов, забитых левой ногой (исключая автоголы).
+  sql: SELECT COUNT(*) FROM goals WHERE body_part = 'Left Foot' AND is_own_goal = false
+  правила: Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | body_part бывает только Left Foot, Right Foot, Head. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick. | В players нет team_id.
+OK 45   23.9s | Сколько голов с игры в базе?
+  эталон: 417
+  ответ: В базе данных зафиксировано **417** голов, забитых игроками с игры (Open Play).
+  sql: SELECT COUNT(*) FROM goals WHERE goal_type = 'Open Play' AND is_own_goal = false;
+  правила: Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Сколько автоголов» — это is_own_goal = true. | В goals нет season_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Игрока ищи по players.player_nickname. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | Тур — matches.match_week. | body_part бывает только Left Foot, Right Foot, Head.
+OK 46    9.9s | Сколько голов забито в первом тайме?
+  эталон: 220
+  ответ: В первом тайме забито 220 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE period = 1 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | minute лежит в goals, не в matches. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Штрафной — goal_type = 'Free Kick'. | Связи: goals.player_id = players.player_id; | goal_type бывает только Open Play, Penalty, Free Kick. | В players нет team_id.
+OK 47   10.4s | Сколько голов забито во втором тайме?
+  эталон: 248
+  ответ: Во втором тайме забито 248 голов.
+  sql: SELECT COUNT(*) FROM goals WHERE period = 2 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | minute лежит в goals, не в matches. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | goal_type бывает только Open Play, Penalty, Free Kick. | Штрафной — goal_type = 'Free Kick'. | В players нет team_id.
+OK 48    7.1s | Сколько стадионов в базе?
+  эталон: 29
+  ответ: В базе данных содержится 29 уникальных стадионов.
+  sql: SELECT COUNT(DISTINCT stadium_name) FROM matches
+  правила: В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | В goals нет season_id. | Тур — matches.match_week. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Число матчей — это разные match_id, а не строки goals. | body_part бывает только Left Foot, Right Foot, Head. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | matches.season_id = seasons.season_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | period: 1 — первый тайм, 2 — второй тайм. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 49   11.6s | Сколько судей в базе?
+  эталон: 26
+  ответ: В базе данных 26 уникальных судей.
+  sql: SELECT COUNT(DISTINCT referee_name) FROM matches;
+  правила: В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Тур — matches.match_week. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В goals нет season_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 50    5.2s | Сколько стран представлено среди игроков?
+  эталон: 63
+  ответ: Среди игроков представлены **63** разные страны.
+  sql: SELECT COUNT(DISTINCT country_name) FROM players
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | В goals нет season_id. | Гол с игры — Open Play. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол правой ногой — body_part = Right Foot. | Число матчей — это разные match_id, а не строки goals. | minute лежит в goals, не в matches. | body_part бывает только Left Foot, Right Foot, Head. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота.
+OK 51   10.3s | Сколько игроков из Spain в базе?
+  эталон: 482
+  ответ: В базе данных 482 игрока из Испании.
+  sql: SELECT COUNT(DISTINCT player_id) FROM players WHERE country_name = 'Spain'
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Тур — matches.match_week. | сезон определяй через JOIN с matches и seasons. | В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Гол правой ногой — body_part = Right Foot. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals.
+OK 52    9.7s | Сколько игроков из Argentina в базе?
+  эталон: 62
+  ответ: В базе данных содержится 62 игрока из Аргентины.
+  sql: SELECT COUNT(*) FROM players WHERE country_name = 'Argentina'
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Связи: goals.player_id = players.player_id; | Тур — matches.match_week. | сезон определяй через JOIN с matches и seasons. | В goals нет season_id. | Сезон ищи по seasons.season_name. | Сколько автоголов» — это is_own_goal = true. | Гол с игры — Open Play. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | period: 1 — первый тайм, 2 — второй тайм. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Гол правой ногой — body_part = Right Foot. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals.
+OK 53   14.3s | Сколько домашних матчей сыграла Barcelona?
+  эталон: 65
+  ответ: Barcelona сыграла 65 домашних матчей.
+  sql: SELECT COUNT(*) FROM matches WHERE home_team_id = 217
+  правила: Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | В players нет team_id. | minute лежит в goals, не в matches. | сезон определяй через JOIN с matches и seasons. | goals.match_id = matches.match_id. | В goals нет season_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Игрока ищи по players.player_nickname. | Сколько автоголов» — это is_own_goal = true. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота.
+OK 54   14.5s | Сколько выездных матчей сыграла Barcelona?
+  эталон: 71
+  ответ: Барселона сыграла **71** выездной матч в базе данных.
+  sql: SELECT COUNT(*) FROM matches WHERE away_team_id = 217
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id. | goals.match_id = matches.match_id. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Игрока ищи по players.player_nickname. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | сезон определяй через JOIN с matches и seasons. | В goals нет season_id. | Пенальти — goal_type = 'Penalty'.
+OK 55   14.5s | Сколько домашних матчей сыграла Barcelona в сезоне 2008/2009?
+  эталон: 15
+  ответ: В сезоне 2008/2009 команда Barcelona сыграла 15 домашних матчей.
+  sql: SELECT COUNT(*) FROM matches WHERE home_team_id = 217 AND season_id = 41
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | В players нет team_id. | minute лежит в goals, не в matches. | goals.match_id = matches.match_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Игрока ищи по players.player_nickname. | Сколько автоголов» — это is_own_goal = true.
+OK 56   17.2s | Сколько выездных матчей сыграла Barcelona в сезоне 2008/2009?
+  эталон: 16
+  ответ: В сезоне 2008/2009 Барселона сыграла **16** выездных матчей.
+  sql: SELECT COUNT(*) FROM matches WHERE away_team_id = 217 AND season_id = 41
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id. | goals.match_id = matches.match_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Игрока ищи по players.player_nickname. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id.
+OK 57   16.3s | Сколько домашних матчей сыграла Barcelona в сезоне 2011/2012?
+  эталон: 18
+  ответ: Barcelona в сезоне 2011/2012 сыграла 18 домашних матчей.
+  sql: SELECT COUNT(*) FROM matches WHERE home_team_id = 217 AND season_id = 23
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | В players нет team_id. | minute лежит в goals, не в matches. | goals.match_id = matches.match_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Игрока ищи по players.player_nickname. | Сколько автоголов» — это is_own_goal = true.
+OK 58   16.6s | Сколько выездных матчей сыграла Barcelona в сезоне 2011/2012?
+  эталон: 19
+  ответ: Barcelona сыграла 19 выездных матчей в сезоне 2011/2012.
+  sql: SELECT COUNT(*) FROM matches WHERE away_team_id = 217 AND season_id = 23
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | Гол с игры — Open Play. | В players нет team_id. | goals.match_id = matches.match_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Игрока ищи по players.player_nickname. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id.
+OK 59    8.4s | Сколько ничьих в сезоне 2010/2011?
+  эталон: 5
+  ответ: В сезоне 2010/2011 было забито 5 голов.
+  sql: SELECT COUNT(DISTINCT m.match_id) FROM matches m JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2010/2011' AND m.home_score = m.away_score
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Сколько автоголов» — это is_own_goal = true. | body_part бывает только Left Foot, Right Foot, Head. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Тур — matches.match_week. | Игрока ищи по players.player_nickname. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | period: 1 — первый тайм, 2 — второй тайм.
+OK 60   10.1s | Сколько домашних побед у Barcelona?
+  эталон: 58
+  ответ: У Барселоны 58 домашних побед в базе данных.
+  sql: SELECT COUNT(*) FROM matches WHERE home_team_id = 217 AND home_score > away_score
+  правила: Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | body_part бывает только Left Foot, Right Foot, Head. | Гол с игры — Open Play. | Игрока ищи по players.player_nickname. | period: 1 — первый тайм, 2 — второй тайм. | goals.match_id = matches.match_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | Сезон ищи по seasons.season_name.
+OK 61   24.4s | Сколько домашних побед у Barcelona в сезоне 2011/2012?
+  эталон: 16
+  ответ: В сезоне 2011/2012 у Барселоны было **16 домашних побед**.
+  sql: SELECT COUNT(DISTINCT m.match_id) FROM matches m JOIN seasons s ON m.season_id = s.season_id WHERE s.season_name = '2011/2012' AND m.home_team_id = 217 AND m.home_score > m.away_score
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | В players нет team_id. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Сколько автоголов» — это is_own_goal = true. | Тур — matches.match_week. | period: 1 — первый тайм, 2 — второй тайм. | Число матчей — это разные match_id, а не строки goals. | body_part бывает только Left Foot, Right Foot, Head. | Гол правой ногой — body_part = Right Foot. | Гол с игры — Open Play. | minute лежит в goals, не в matches.
+OK 62   17.2s | Сколько выездных побед у Barcelona в сезоне 2010/2011?
+  эталон: 12
+  ответ: 12
+  sql: SELECT COUNT(*) FROM matches WHERE away_team_id = 217 AND season_id = 22 AND away_score > home_score
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | Тур — matches.match_week. | period: 1 — первый тайм, 2 — второй тайм. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals. | Сколько автоголов» — это is_own_goal = true. | Гол правой ногой — body_part = Right Foot. | minute лежит в goals, не в matches. | Гол с игры — Open Play. | Игрока ищи по players.player_nickname.
+OK 63   11.1s | Сколько голов левой ногой забил Lionel Messi?
+  эталон: 112
+  ответ: Lionel Messi забил **112** голов левой ногой (без учета автоголов).
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Left Foot' AND is_own_goal = false
+  правила: Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | body_part бывает только Left Foot, Right Foot, Head. | Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick. | Пенальти — goal_type = 'Penalty'.
+OK 64   10.0s | Сколько голов правой ногой забил Lionel Messi?
+  эталон: 20
+  ответ: Lionel Messi забил **20 голов** правой ногой.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot' AND is_own_goal = false
+  правила: Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | body_part бывает только Left Foot, Right Foot, Head. | Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick. | Пенальти — goal_type = 'Penalty'.
+OK 65   12.6s | Сколько голов в первом тайме забил Lionel Messi?
+  эталон: 54
+  ответ: Lionel Messi забил **54 гола** в первом тайме.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND period = 1 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | period: 1 — первый тайм, 2 — второй тайм. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | body_part бывает только Left Foot, Right Foot, Head. | В players нет team_id. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 66   12.2s | Сколько голов во втором тайме забил Lionel Messi?
+  эталон: 84
+  ответ: Лео Месси забил **84 гола** во втором тайме.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND period = 2 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | body_part бывает только Left Foot, Right Foot, Head. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | В players нет team_id. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 67   11.4s | Сколько голов с игры забил Lionel Messi?
+  эталон: 114
+  ответ: Lionel Messi забил **114** голов с игры (Open Play) в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Open Play' AND is_own_goal = false
+  правила: Гол с игры — Open Play. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Число матчей — это разные match_id, а не строки goals. | В players нет team_id. | Гол правой ногой — body_part = Right Foot. | goals.match_id = matches.match_id. | Гол левой ногой — body_part = Left Foot. | Игрока ищи по players.player_nickname. | minute лежит в goals, не в matches. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | goal_type бывает только Open Play, Penalty, Free Kick. | Штрафной — goal_type = 'Free Kick'. | Связи: goals.player_id = players.player_id;
+OK 68   15.3s | Сколько голов забил Lionel Messi в сезоне 2011/2012?
+  эталон: 50
+  ответ: Lionel Messi забил **50 голов** в сезоне 2011/2012.
+  sql: SELECT COUNT(*) 
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.player_id = 5503
+AND s.season_name = '2011/2012'
+AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 69   16.4s | Сколько голов забил David Villa в сезоне 2010/2011?
+  эталон: 17
+  ответ: David Villa забил **17 голов** в сезоне 2010/2011.
+  sql: SELECT COUNT(*) FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE g.player_id = 12737 AND s.season_name = '2010/2011' AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | В players нет team_id. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches.
+OK 70   14.0s | Сколько голов забил Samuel Eto'o в сезоне 2008/2009?
+  эталон: 26
+  ответ: Samuel Eto'o забил **26 голов** в сезоне 2008/2009.
+  sql: SELECT COUNT(*) as goals_count
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE g.player_id = 19298
+AND s.season_name = '2008/2009'
+AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | В players нет team_id. | minute лежит в goals, не в matches.
+OK 71   14.1s | Сколько всего голов забил Xavi?
+  эталон: уточнение
+  ответ: В базе данных найдено два игрока с именем "Xavi":
+1. Xavier Hernández Creus (id: 20131)
+2. Xavi Torres Buigues (id: 24162)
+
+Уточните, пожалуйста, какого именно игрока вы имеете в виду?
+  sql: None
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | goal_type бывает только Open Play, Penalty, Free Kick. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | Пенальти — goal_type = 'Penalty'. | В players нет team_id.
+OK 72    8.3s | Сколько всего голов забил Andrés Iniesta?
+  эталон: 12
+  ответ: 12
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5216 AND is_own_goal = false
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | goal_type бывает только Open Play, Penalty, Free Kick. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | Пенальти — goal_type = 'Penalty'. | В players нет team_id.
+OK 73   13.8s | Сколько всего голов забил Pedro?
+  эталон: уточнение
+  ответ: В базе данных найдено несколько игроков с именем "Pedro". Чтобы дать точный ответ, пожалуйста, уточните, кого именно вы имеете в виду:
+
+1. Pedro Manuel Munitis Álvarez (Pedro Munitis) - ID: 19577
+2. Pedro Eliezer Rodríguez Ledesma (Pedro) - ID: 3958
+3. Pedro López Muñoz (Pedro López) - ID: 6787
+4. Pedro Mario Álvarez Abrante (Mario Abrante) - ID: 26081
+5. Simão Pedro Fonseca Sabrosa (Simão) - ID: 19765
+6. Pedro Martí Castelló (Pere Martí) - ID: 392557
+7. Pedro León Sánchez Gil (Pedro León) - ID: 6907
+8. Aldo Pedro Duscher (Aldo Duscher) - ID: 26489
+9. Pedro Ríos Maestre (Pedro Ríos) - ID: 26657
+10. Pedro Mosquera Parada (Pedro Mosquera) - ID: 6733
+11. Pedro Roberto Silva Botelho (Pedro Botelho) - ID: 26803
+12. Rui Pedro da Rocha Fonte (Rui Fonte) - ID: 15867
+13. Pedro Bigas Rigo (Pedro Bigas) - ID: 7907
+
+Пожалуйста, уточните имя игрока или его ID для получения точного ответа о количестве голов.
+  sql: None
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Пенальти — goal_type = 'Penalty'. | goal_type бывает только Open Play, Penalty, Free Kick. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | В players нет team_id.
+OK 74   11.5s | Сколько всего голов забил David Villa?
+  эталон: 22
+  ответ: David Villa забил 22 гола.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 12737 AND is_own_goal = false
+  правила: В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Гол с игры — Open Play. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | minute лежит в goals, не в matches. | Гол левой ногой — body_part = Left Foot. | Гол правой ногой — body_part = Right Foot. | В players нет team_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | goal_type бывает только Open Play, Penalty, Free Kick. | Число матчей — это разные match_id, а не строки goals. | Штрафной — goal_type = 'Free Kick'. | Пенальти — goal_type = 'Penalty'.
+OK 75   13.1s | В скольких матчах забивал Lionel Messi?
+  эталон: 83
+  ответ: Lionel Messi забивал голы в 83 матчах.
+  sql: SELECT COUNT(DISTINCT g.match_id) 
+FROM goals g 
+WHERE g.player_id = 5503 AND g.is_own_goal = false
+  правила: Число матчей — это разные match_id, а не строки goals. | Гол с игры — Open Play. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Тур — matches.match_week. | minute лежит в goals, не в matches. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | сезон определяй через JOIN с matches и seasons. | Гол правой ногой — body_part = Right Foot. | matches.season_id = seasons.season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Гол левой ногой — body_part = Left Foot. | В goals нет season_id. | В players нет team_id. | Пенальти — goal_type = 'Penalty'.
+OK 76   17.1s | В скольких матчах сезона 2011/2012 забивал Lionel Messi?
+  эталон: 25
+  ответ: Lionel Messi забивал голы в 25 матчах сезона 2011/2012.
+  sql: SELECT COUNT(DISTINCT g.match_id) FROM goals g JOIN matches m ON g.match_id = m.match_id WHERE g.player_id = 5503 AND m.season_id = 23 AND g.is_own_goal = false
+  правила: В goals нет season_id. | сезон определяй через JOIN с matches и seasons. | Число матчей — это разные match_id, а не строки goals. | Сезон ищи по seasons.season_name. | matches.season_id = seasons.season_id. | Тур — matches.match_week. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | Гол с игры — Open Play. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | period: 1 — первый тайм, 2 — второй тайм. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id.
+OK 77   28.8s | Сколько разных игроков забивали в сезоне 2010/2011?
+  эталон: 28
+  ответ: В сезоне 2010/2011 забивали 28 разных игроков.
+  sql: SELECT COUNT(DISTINCT g.player_id) as unique_players
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+WHERE s.season_name = '2010/2011'
+AND g.is_own_goal = false
+  правила: В goals нет season_id. | В players нет team_id. | Сезон ищи по seasons.season_name. | Игрока ищи по players.player_nickname. | сезон определяй через JOIN с matches и seasons. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | Связи: goals.player_id = players.player_id; | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Пенальти — goal_type = 'Penalty'. | body_part бывает только Left Foot, Right Foot, Head. | Тур — matches.match_week. | goals.match_id = matches.match_id. | Число матчей — это разные match_id, а не строки goals.
+OK 78   20.0s | Сколько разных игроков забивали за Barcelona в сезоне 2011/2012?
+  эталон: 16
+  ответ: В сезоне 2011/2012 за Barcelona забивали **16** разных игроков.
+  sql: SELECT COUNT(DISTINCT g.player_id) as unique_players
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+JOIN seasons s ON m.season_id = s.season_id
+JOIN teams t ON g.team_id = t.team_id
+WHERE t.team_name = 'Barcelona' 
+  AND s.season_name = '2011/2012'
+  AND g.is_own_goal = false
+  правила: В goals нет season_id. | В players нет team_id. | Сезон ищи по seasons.season_name. | Игрока ищи по players.player_nickname. | сезон определяй через JOIN с matches и seasons. | Гол с игры — Open Play. | matches.season_id = seasons.season_id. | Связи: goals.player_id = players.player_id; | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | Пенальти — goal_type = 'Penalty'. | body_part бывает только Left Foot, Right Foot, Head. | Тур — matches.match_week. | goals.match_id = matches.match_id. | Число матчей — это разные match_id, а не строки goals. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра.
+OK 79   20.2s | Сколько голов забили игроки Barcelona в сезоне 2010/2011?
+  эталон: 85
+  ответ: В сезоне 2010/2011 игроки Barcelona забили **85** голов.
+  sql: SELECT COUNT(*) FROM goals g 
+JOIN matches m ON g.match_id = m.match_id 
+WHERE g.team_id = 217 
+AND m.season_id = 22 
+AND g.is_own_goal = false
+  правила: В goals нет season_id. | В players нет team_id. | Сезон ищи по seasons.season_name. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | matches.season_id = seasons.season_id. | Игрока ищи по players.player_nickname. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Связи: goals.player_id = players.player_id; | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 80   12.8s | Сколько матчей между Barcelona и Real Madrid в базе?
+  эталон: 8
+  ответ: В базе данных записано **8 матчей** между Barcelona и Real Madrid.
+  sql: SELECT COUNT(DISTINCT m.match_id) 
+FROM matches m
+JOIN teams t1 ON m.home_team_id = t1.team_id
+JOIN teams t2 ON m.away_team_id = t2.team_id
+WHERE (t1.team_name = 'Barcelona' AND t2.team_name = 'Real Madrid')
+   OR (t1.team_name = 'Real Madrid' AND t2.team_name = 'Barcelona')
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | сезон определяй через JOIN с matches и seasons. | matches.season_id = seasons.season_id. | minute лежит в goals, не в matches. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | В players нет team_id. | goals.match_id = matches.match_id. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | Гол правой ногой — body_part = Right Foot. | Сколько автоголов» — это is_own_goal = true. | В goals нет season_id.
+OK 81    7.8s | Сколько матчей закончились со счётом 0:0?
+  эталон: 4
+  ответ: В базе данных записано 4 матча, которые закончились со счётом 0:0.
+  sql: SELECT COUNT(*) FROM matches WHERE home_score = 0 AND away_score = 0
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | matches.season_id = seasons.season_id. | сезон определяй через JOIN с matches и seasons. | Сколько автоголов» — это is_own_goal = true. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | goals.match_id = matches.match_id. | В players нет team_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | В goals нет season_id. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Гол правой ногой — body_part = Right Foot.
+OK 82   11.6s | Сколько голов забил Lionel Messi по воскресеньям?
+  эталон: 42
+  ответ: Lionel Messi забил **42 гола** по воскресеньям в базе данных.
+  sql: SELECT COUNT(*) as total_goals
+FROM goals g
+JOIN matches m ON g.match_id = m.match_id
+WHERE g.player_id = 5503 
+AND EXTRACT(DOW FROM m.match_date) = 0
+AND g.is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | Тур — matches.match_week. | goal_type бывает только Open Play, Penalty, Free Kick. | Штрафной — goal_type = 'Free Kick'.
+OK 83   14.6s | Сколько голов забил Lionel Messi до 15-й минуты?
+  эталон: 14
+  ответ: Lionel Messi забил **14 голов** до 15-й минуты.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND minute <= 15 AND is_own_goal = false
+  правила: До N-й минуты — это нестрогое неравенство minute <= N (например, до 15-й минуты: minute <= 15). | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | minute лежит в goals, не в matches. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | goal_type бывает только Open Play, Penalty, Free Kick. | Штрафной — goal_type = 'Free Kick'. | В players нет team_id.
+OK 84    8.9s | Сколько голов забито на 90-й минуте и позже?
+  эталон: 20
+  ответ: На 90-й минуте и позже забито **20 голов**.
+  sql: SELECT COUNT(*) FROM goals WHERE minute >= 90 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | minute лежит в goals, не в matches. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Гол с игры — Open Play. | Штрафной — goal_type = 'Free Kick'. | Связи: goals.player_id = players.player_id; | Пенальти — goal_type = 'Penalty'. | goal_type бывает только Open Play, Penalty, Free Kick. | В players нет team_id.
+OK 85   16.7s | Сколько пенальти забил Lionel Messi в сезоне 2011/2012?
+  эталон: 10
+  ответ: Lionel Messi забил **10 пенальти** в сезоне 2011/2012.
+  sql: SELECT COUNT(*) as penalty_count FROM goals g JOIN matches m ON g.match_id = m.match_id JOIN seasons s ON m.season_id = s.season_id WHERE g.player_id = 5503 AND s.season_name = '2011/2012' AND g.goal_type = 'Penalty' AND g.is_own_goal = false
+  правила: В goals нет season_id. | Сезон ищи по seasons.season_name. | Пенальти — goal_type = 'Penalty'. | сезон определяй через JOIN с matches и seasons. | Штрафной — goal_type = 'Free Kick'. | matches.season_id = seasons.season_id. | Сколько автоголов» — это is_own_goal = true. | goal_type бывает только Open Play, Penalty, Free Kick. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | Гол с игры — Open Play. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Число матчей — это разные match_id, а не строки goals. | period: 1 — первый тайм, 2 — второй тайм. | В players нет team_id.
+OK 86   13.0s | Сколько голов забили игроки из Argentina?
+  эталон: 146
+  ответ: Игроки из Аргентины забили **146** голов в базе данных.
+  sql: SELECT COUNT(*) as total_goals FROM goals g JOIN players p ON g.player_id = p.player_id WHERE p.country_name = 'Argentina' AND g.is_own_goal = false
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Связи: goals.player_id = players.player_id; | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Тур — matches.match_week. | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick.
+OK 87   12.6s | Сколько игроков из Spain забивали хотя бы один гол?
+  эталон: 49
+  ответ: 49 игроков из Испании забивали хотя бы один гол.
+  sql: SELECT COUNT(DISTINCT p.player_id) as unique_players
+FROM goals g
+JOIN players p ON g.player_id = p.player_id
+WHERE p.country_name = 'Spain' AND g.is_own_goal = false;
+  правила: В players нет team_id. | Игрока ищи по players.player_nickname. | Гол с игры — Open Play. | Связи: goals.player_id = players.player_id; | Гол левой ногой — body_part = Left Foot. | Сколько автоголов» — это is_own_goal = true. | Гол правой ногой — body_part = Right Foot. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | goal_type бывает только Open Play, Penalty, Free Kick. | Тур — matches.match_week. | В goals нет season_id. | minute лежит в goals, не в matches. | Штрафной — goal_type = 'Free Kick'. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Число матчей — это разные match_id, а не строки goals.
+OK 88   11.7s | Сколько разных туров есть в базе?
+  эталон: 38
+  ответ: В базе данных содержится **38** разных туров.
+  sql: SELECT COUNT(DISTINCT match_week) FROM matches;
+  правила: Тур — matches.match_week. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | В players нет team_id. | сезон определяй через JOIN с matches и seasons. | Игрока ищи по players.player_nickname. | Сезон ищи по seasons.season_name. | body_part бывает только Left Foot, Right Foot, Head. | Число матчей — это разные match_id, а не строки goals. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | goal_type бывает только Open Play, Penalty, Free Kick. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false.
+OK 89   11.3s | Сколько матчей проиграла Barcelona?
+  эталон: 9
+  ответ: Barcelona проиграла 9 матчей в базе данных.
+  sql: SELECT COUNT(*) FROM matches WHERE (home_team_id = 217 AND home_score < away_score) OR (away_team_id = 217 AND away_score < home_score)
+  правила: Число матчей — это разные match_id, а не строки goals. | Тур — matches.match_week. | matches.season_id = seasons.season_id. | сезон определяй через JOIN с matches и seasons. | matches.home_team_id и matches.away_team_id обе ссылаются на teams.team_id. | minute лежит в goals, не в matches. | goals.match_id = matches.match_id. | Сколько автоголов» — это is_own_goal = true. | В players нет team_id. | В goals нет season_id. | День недели матча: EXTRACT(DOW FROM match_date). 0 — воскресенье, 6 — суббота. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | Поражение, победа без слов «дома» или «в гостях» и матч двух команд требуют двух условий: home_team_id и away_team_id. | Ответ «сколько» — одна строка и одно число. Если внутри есть GROUP BY, снаружи нужен COUNT(*). | period: 1 — первый тайм, 2 — второй тайм.
+OK 90    9.6s | Сколько голов забил Diego Forlán?
+  эталон: 4
+  ответ: Diego Forlán забил **4 гола** в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 26199 AND is_own_goal = false
+  правила: Сколько автоголов» — это is_own_goal = true. | Голы игрока и игроков считай с is_own_goal = false. „Сколько голов забито в сезоне“ и „сколько всего голов в базе“ считай без этого фильтра. | В goals нет season_id. | Гол с игры — Open Play. | Число матчей — это разные match_id, а не строки goals. | Гол правой ногой — body_part = Right Foot. | Гол левой ногой — body_part = Left Foot. | goals.match_id = matches.match_id. | Автоголы учитывай только в вопросах «всего голов в базе», «сколько голов забито в сезоне» и «сколько автоголов»; для таймов, минут, стран и бомбардиров ставь is_own_goal = false. | Связи: goals.player_id = players.player_id; | minute лежит в goals, не в matches. | goal_type бывает только Open Play, Penalty, Free Kick. | Штрафной — goal_type = 'Free Kick'. | В players нет team_id. | Пенальти — goal_type = 'Penalty'.
+qwen3.5:4b, top 15: 86/90, среднее 14.5s
+
+===== КОНЕЦ =====
