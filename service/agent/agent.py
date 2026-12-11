@@ -19,6 +19,7 @@ from langgraph.graph import StateGraph, START, END
 from typing_extensions import TypedDict, Annotated
 
 from service.sql_guard import validate_sql
+from service.agent import research
 
 load_dotenv()
 
@@ -93,18 +94,26 @@ def run_sql(query: str) -> str:
     """
 
     try:
+        research.tool_phase("connect")
         with pg.connect(os.environ["DATABASE_AGENT_USER_URL"]) as conn:
             conn.read_only = True
             with conn.cursor() as cursor:
+                research.tool_phase("validate")
                 valid_query = validate_sql(
                     query,
                     active_question if guard_question_sql else "",
                 )
+                research.tool_phase("execute", executed_sql=valid_query, execution_attempted=True)
                 cursor.execute(valid_query)
-                return str(cursor.fetchall())
+                research.tool_phase("fetch", sql_succeeded=True)
+                rows = cursor.fetchall()
+                research.tool_result(rows)
+                return str(rows)
     except ValueError as e:
+        research.tool_error("validator", e)
         return f"Запрос отклонён: {e}"
     except pg.Error as e:
+        research.tool_error("postgresql", e)
         return f"Ошибка SQL: {e}"
 
 
@@ -212,17 +221,24 @@ def find_player(player_name: str) -> str:
     """
     query = normalize_player_name(player_name)
     try:
+        research.tool_phase("connect", original_sql=sql_query)
         with pg.connect(os.environ["DATABASE_AGENT_USER_URL"]) as conn:
             conn.read_only = True
             with conn.cursor() as cursor:
+                research.tool_phase("validate")
                 valid_query = validate_sql(sql_query)
+                research.tool_phase("execute", executed_sql=valid_query, execution_attempted=True)
                 cursor.execute(valid_query)
+                research.tool_phase("fetch", sql_succeeded=True)
                 ranked = []
-                for player_id, name, nickname in cursor.fetchall():
+                rows = cursor.fetchall()
+                research.tool_phase("format")
+                for player_id, name, nickname in rows:
                     distance = name_matches(query, player_name_forms(name, nickname))
                     if distance is not None:
                         ranked.append((distance, player_id, name, nickname))
         if not ranked:
+            research.tool_result([])
             return "[]"
         best = min(item[0] for item in ranked)
         found = [
@@ -230,10 +246,13 @@ def find_player(player_name: str) -> str:
             for distance, player_id, name, nickname in ranked
             if distance == best
         ]
+        research.tool_result(found)
         return str(found)
     except ValueError as e:
+        research.tool_error("validator", e)
         return f"Запрос отклонён: {e}"
     except pg.Error as e:
+        research.tool_error("postgresql", e)
         return f"Ошибка SQL: {e}"
 
 
@@ -249,16 +268,23 @@ def get_schema_from_db() -> str:
     """
 
     try:
+        research.tool_phase("connect", original_sql=sql_query)
         with pg.connect(os.environ["DATABASE_AGENT_USER_URL"]) as conn:
             conn.read_only = True
             with conn.cursor() as cursor:
+                research.tool_phase("validate")
                 valid_query = validate_sql(sql_query)
+                research.tool_phase("execute", executed_sql=valid_query, execution_attempted=True)
                 cursor.execute(valid_query)
-                return str(
-                    cursor.fetchall())
+                research.tool_phase("fetch", sql_succeeded=True)
+                rows = cursor.fetchall()
+                research.tool_result(rows)
+                return str(rows)
     except ValueError as e:
+        research.tool_error("validator", e)
         return f"Запрос отклонён: {e}"
     except pg.Error as e:
+        research.tool_error("postgresql", e)
         return f"Ошибка SQL: {e}"
 
 
@@ -468,19 +494,20 @@ def llm_call(state: MessagesState):
     if sql_error_count(state) >= 3:
         return {
             "messages": [
-                AIMessage(content="Не удалось построить запрос за 3 попытки.")
+                research.transformed(None, AIMessage(content="Не удалось построить запрос за 3 попытки."),
+                                     "sql_error_limit", "three_tool_errors", source="graph")
             ],
             "llm_calls": state.get("llm_calls", 0) + 1
         }
 
-    response = model_with_tools.invoke(state["messages"])
+    response = research.invoke_model(model_with_tools, state["messages"])
     calls = state.get("llm_calls", 0) + 1
     if response.tool_calls or message_text(response) or already_nudged(state):
         return {"messages": [response], "llm_calls": calls}
 
     nudge_text = ANSWER_NUDGE if run_sql_finished(last_tool_message(state)) else CONTINUE_NUDGE
     nudge = HumanMessage(content=nudge_text)
-    follow = model_with_tools.invoke(state["messages"] + [response, nudge])
+    follow = research.invoke_model(model_with_tools, state["messages"] + [response, nudge], reason="graph_nudge")
     return {
         "messages": [response, nudge, follow],
         "llm_calls": calls + 1
@@ -494,7 +521,7 @@ def tool_node(state: MessagesState):
     result = []
     for tool_call in state["messages"][-1].tool_calls:
         tool = tools_by_name[tool_call["name"]]
-        observation = tool.invoke(tool_call["args"])
+        observation = research.invoke_tool(tool, tool_call)
         result.append(
             ToolMessage(
                 content=observation,
@@ -566,13 +593,20 @@ def ask(request: str, system_text: str | None = None, *, graph_callback=None):
     global active_question
     active_question = request
     model_name = os.environ["MODEL"]
-    with langfuse.start_as_current_observation(as_type="generation", name="creating-answer") as span:
-        with langfuse.start_as_current_observation(
-                as_type="generation",
+    capture = research.observer.get()
+    observation_type = "span" if capture is not None else "generation"
+    def observe(**kwargs):
+        if capture is not None:
+            return capture.observation(langfuse, **kwargs)
+        return langfuse.start_as_current_observation(**kwargs)
+
+    with observe(as_type=observation_type, name="creating-answer") as span:
+        with observe(
+                as_type=observation_type,
                 name="llm-response",
                 model=model_name
         ) as generation:
-            callbackHandler = CallbackHandler()
+            callbackHandler = capture.langfuse_callback() if capture is not None else CallbackHandler()
             callbacks = [callbackHandler]
             if graph_callback is not None:
                 callbacks.append(graph_callback)
@@ -599,21 +633,15 @@ def ask(request: str, system_text: str | None = None, *, graph_callback=None):
             }
             if os.environ.get("EVAL2_STAGE"):
                 trace_meta["eval2_stage"] = os.environ["EVAL2_STAGE"]
-            span.update(
-                input=request,
-                output=answer,
-                model=model_name,
-                model_parameters=sent,
-                metadata=trace_meta,
-            )
-            generation.update(
-                input=request,
-                output=answer + (query or ""),
-                model=model_name,
-                model_parameters=sent,
-                metadata=trace_meta,
-            )
-            print(state["messages"][-1])
+            if capture is None:
+                span.update(input=request, output=answer, model=model_name, model_parameters=sent,
+                            metadata=trace_meta)
+                generation.update(input=request, output=answer + (query or ""), model=model_name,
+                                  model_parameters=sent, metadata=trace_meta)
+                print(state["messages"][-1])
+            else:
+                span.update(metadata=trace_meta)
+                capture.final_message(state["messages"][-1])
             result = {
                 "answer": answer,
                 "query": query,

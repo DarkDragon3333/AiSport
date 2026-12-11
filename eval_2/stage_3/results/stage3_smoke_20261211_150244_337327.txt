@@ -1,0 +1,86 @@
+Файл: stage3_smoke_20261211_150244_337327.txt
+Этап 3. Проверка полного графа и режимов рассуждения.
+Настройки и предел хода графа задаются профилем модели.
+Модели: gemma4:e4b, qwen3.5:4b, hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf, hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf, hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16
+
+===== gemma4:e4b [off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 69.173s шаги=2 токены=1018+24 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11   3.85s шаги=3 токены=1741+125 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN matches AS T2 ON T1.match_id = T2.match_id INNER JOIN players AS T3 ON T1.player_id = T3.player_id WHERE T3.player_id = 5503 AND T1.goal_type = 'penalty' AND T1.is_own_goal = FALSE;
+FAIL 15  5.215s шаги=4 токены=2537+196 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(T1.goal_id) FROM goals AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T1.player_id = 5503 AND T1.body_part = 'right foot' AND T1.is_own_goal = FALSE;
+нагрузка: проц среднее 56% пик 76% | озу пик 90% (28.8/31.9 ГиБ) | видеокарта среднее 34% пик 78% | видеопамять пик 5649/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+
+===== qwen3.5:4b [off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 26.534s шаги=2 токены=1427+40 | Сколько матчей в базе?
+  ответ: В базе 136 матчей.
+  sql: SELECT COUNT(*) FROM matches
+FAIL 11  4.154s шаги=3 токены=2315+91 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: Лео Месси забил 138 голов со штрафных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND is_own_goal = false
+FAIL 15  3.965s шаги=3 токены=2321+98 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Лео Месси забил голов правой ногой: 0.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right leg' AND is_own_goal = true
+нагрузка: проц среднее 83% пик 92% | озу пик 88% (28.1/31.9 ГиБ) | видеокарта среднее 24% пик 68% | видеопамять пик 4711/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf [default] =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01 27.374s шаги=3 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+FAIL 11 31.582s шаги=3 токены=None+None | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE goal_type = 'penalty';
+FAIL 15 33.338s шаги=6 токены=758+17 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*)
+FROM goals
+JOIN players ON goals.player_id = players.player_id
+WHERE players.player_name = (SELECT player_name FROM players WHERE player_id = 5503)
+AND players.country_name = 'Argentina'
+AND goals.body_part = 'right'
+нагрузка: проц среднее 75% пик 89% | озу пик 89% (28.7/31.9 ГиБ) | видеокарта среднее 35% пик 86% | видеопамять пик 4255/6144 МиБ | ollama вес 3.2 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf [default] =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01 24.204s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+FAIL 11  3.631s шаги=5 токены=1094+1 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 10
+  sql: SELECT COUNT(T1.match_id) FROM matches AS T1 INNER JOIN players AS T2 ON T1.player_id = T2.player_id WHERE T2.player_name = 'Lionel Messi' AND T2.is_own_goal = FALSE
+FAIL 15  3.531s шаги=5 токены=1102+1 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 10
+  sql: SELECT COUNT(T1.player_id) FROM players AS T1 INNER JOIN goals AS T2 ON T1.player_id = T2.player_id WHERE T1.player_name = 'Lionel Messi' AND T2.body_part = 'right' AND T2.is_own_goal = FALSE
+нагрузка: проц среднее 69% пик 86% | озу пик 89% (28.6/31.9 ГиБ) | видеокарта среднее 32% пик 77% | видеопамять пик 4269/6144 МиБ | ollama вес 3.2 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16 [off] =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01  8.856s шаги=2 токены=743+21 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+ERROR 11 14.333s шаги=None токены=None+None | Сколько голов со штрафных забил Lionel Messi?
+  ошибка: ResponseError: llama-server returned invalid tool call arguments for "run_sql": unexpected end of JSON input (status code: 500)
+ERROR 15  9.932s шаги=None токены=None+None | Сколько голов правой ногой забил Lionel Messi?
+  ошибка: ResponseError: llama-server returned invalid tool call arguments for "run_sql": unexpected end of JSON input (status code: 500)
+нагрузка: проц среднее 46% пик 74% | озу пик 88% (28.1/31.9 ГиБ) | видеокарта среднее 17% пик 82% | видеопамять пик 2928/6144 МиБ | ollama вес 1.9 ГБ | слои CPU/GPU 0%/100%
+
+===== НАГРУЗКА =====
+gemma4:e4b [off] | проц среднее 56% пик 76% | озу пик 90% (28.8/31.9 ГиБ) | видеокарта среднее 34% пик 78% | видеопамять пик 5649/6144 МиБ | ollama вес 330.1 МБ | слои CPU/GPU 0%/100%
+qwen3.5:4b [off] | проц среднее 83% пик 92% | озу пик 88% (28.1/31.9 ГиБ) | видеокарта среднее 24% пик 68% | видеопамять пик 4711/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+hf.co/MTSAIR/Cotype-Nano-GGUF:cotype_nano_bf16.gguf [default] | проц среднее 75% пик 89% | озу пик 89% (28.7/31.9 ГиБ) | видеокарта среднее 35% пик 86% | видеопамять пик 4255/6144 МиБ | ollama вес 3.2 ГБ | слои CPU/GPU 0%/100%
+hf.co/MTSAIR/Kodify-Nano-GGUF:Kodify_Nano.gguf [default] | проц среднее 69% пик 86% | озу пик 89% (28.6/31.9 ГиБ) | видеокарта среднее 32% пик 77% | видеопамять пик 4269/6144 МиБ | ollama вес 3.2 ГБ | слои CPU/GPU 0%/100%
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16 [off] | проц среднее 46% пик 74% | озу пик 88% (28.1/31.9 ГиБ) | видеокарта среднее 17% пик 82% | видеопамять пик 2928/6144 МиБ | ollama вес 1.9 ГБ | слои CPU/GPU 0%/100%
+
+===== КОНЕЦ =====

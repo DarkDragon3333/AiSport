@@ -1,0 +1,108 @@
+{
+  "base": "ba2e617",
+  "diagnostic": true,
+  "comparison": [
+    "HTTP request payloads",
+    "graph route",
+    "messages and tool arguments",
+    "executed SQL and tool results",
+    "final answer",
+    "legacy step count"
+  ],
+  "scenarios": [
+    {
+      "adapter": "text_sql",
+      "requests": 1,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    },
+    {
+      "adapter": "no_tools",
+      "requests": 1,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    },
+    {
+      "adapter": "deepseek_r1",
+      "requests": 1,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    },
+    {
+      "adapter": "gigachat3_template",
+      "requests": 1,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    },
+    {
+      "adapter": "native",
+      "requests": 2,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    },
+    {
+      "adapter": "text_sql",
+      "requests": 2,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    },
+    {
+      "adapter": "text_sql",
+      "requests": 3,
+      "route": [
+        "LangGraph",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue",
+        "tool_node",
+        "llm_call",
+        "should_continue"
+      ],
+      "matched": true
+    }
+  ]
+}

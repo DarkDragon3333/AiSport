@@ -1,0 +1,192 @@
+Файл: stage3_selected_20261211_151837_453247.txt
+Этап 3. Проверка полного графа и режимов рассуждения.
+Настройки и предел хода графа задаются профилем модели.
+Модели: hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M, hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M, granite4.2:3b-q8_0, t-tech/T-lite-it-2.1:q4_K_M, hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M, hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL, bonsai-2:9b, qwen3.5:4b, hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16
+
+===== hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M [on] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 25.939s шаги=2 токены=1228+240 | Сколько матчей в базе?
+  ответ: В базе данных находится 136 матчей.
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11 68.938s шаги=6 токены=8072+1449 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: Lionel Messi забил 18 голов со штрафных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'Penalty';
+FAIL 15 33.154s шаги=3 токены=2543+713 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Lionel Messi забил 0 голов правой ногой в соответствии с данными в базе.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;
+нагрузка: проц среднее 66% пик 77% | озу пик 69% (22.1/31.9 ГиБ) | видеокарта среднее 43% пик 56% | видеопамять пик 5539/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+
+===== hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M [off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 17.651s шаги=2 токены=1227+237 | Сколько матчей в базе?
+  ответ: Okay, the user asked how many matches are in the database. I used the run_sql function to execute a query that counts all entries in the matches table. The result came back as 136. So, the answer should be 136. I need to make sure there's no other data or possible errors, but since the query is straightforward and the table is named correctly, this should be accurate. Just present the number in a clear sentence. В базе данных находится 136 матчей.
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11 43.417s шаги=3 токены=2847+935 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: Хорошо, пользователь спрашивает, сколько голов со штрафных забил Lionel Messi. Сначала я вызвал функцию find_player, чтобы получить его player_id. Получилось два игрока с именем Lionel Messi, но, скорее всего, правильный player_id — 5503. Затем я составил SQL-запрос, чтобы посчитать голы этого игрока, где goal_type = 'penalty'. Результат показал 0. Возможно, в таблице goals нет данных о голах со штрафных у этого игрока, или goal_type имеет другое значение, например, '11-meter'. Нужно проверить, какие значения есть в поле goal_type. Если там нет 'penalty', то запрос вернет 0. Также стоит убедиться, что голы действительно были забиты со штрафных, возможно, нужно использовать другое условие. Но по текущим данным ответ 0. 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty'
+FAIL 15 32.345s шаги=3 токены=2542+712 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Хорошо, пользователь спрашивает, сколько голов правой ногой забил Lionel Messi. Сначала я вызвал функцию find_player, чтобы получить его player_id. Получилось два результата, но, скорее всего, правильный player_id — 5503. Затем я сделал запрос к таблице goals, чтобы посчитать голы, забитые правой ногой, исключая автоголы. Результат был 0. Возможно, у Месси нет таких голов, или данные в таблице отсутствуют. Нужно проверить, правильно ли был указан player_id и условия в запросе. Если все верно, то ответ 0. Lionel Messi забил 0 голов правой ногой, исключая автоголы.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;
+нагрузка: проц среднее 66% пик 85% | озу пик 69% (22.1/31.9 ГиБ) | видеокарта среднее 43% пик 61% | видеопамять пик 5561/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [on] =====
+адаптер: deepseek_r1
+  настраивает reasoning и разбирает текст в вызов инструмента
+OK 01 17.922s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11 12.255s шаги=1 токены=None+None | Сколько голов со штрафных забил Lionel Messi?
+  ответ: ```json {"value": "12"} ```
+  sql: None
+FAIL 15 13.204s шаги=2 токены=None+None | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 115555 AND body_part = 'right';
+нагрузка: проц среднее 38% пик 43% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 85% пик 90% | видеопамять пик 5446/6144 МиБ | ollama вес 4.6 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [off] =====
+адаптер: deepseek_r1
+  настраивает reasoning и разбирает текст в вызов инструмента
+OK 01  9.401s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11 12.228s шаги=1 токены=None+None | Сколько голов со штрафных забил Lionel Messi?
+  ответ: ```json {"value": "12"} ```
+  sql: None
+FAIL 15 13.171s шаги=2 токены=None+None | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 115555 AND body_part = 'right';
+нагрузка: проц среднее 39% пик 41% | озу пик 68% (21.9/31.9 ГиБ) | видеокарта среднее 89% пик 90% | видеопамять пик 5451/6144 МиБ | ollama вес 4.6 ГБ | слои CPU/GPU 0%/100%
+
+===== granite4.2:3b-q8_0 [on] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 15.655s шаги=2 токены=1659+470 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11 55.084s шаги=3 токены=2697+2964 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) AS penalty_goals
+FROM goals
+WHERE player_id = 5503
+  AND goal_type = 'penalty'
+  AND is_own_goal = false;
+FAIL 15   59.4s шаги=4 токены=4230+3175 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) AS right_leg_goals
+FROM goals
+WHERE player_id = 5503
+  AND body_part = 'right leg'
+  AND is_own_goal = FALSE;
+нагрузка: проц среднее 39% пик 48% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 89% пик 90% | видеопамять пик 4713/6144 МиБ | ollama вес 3.9 ГБ | слои CPU/GPU 0%/100%
+
+===== granite4.2:3b-q8_0 [off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01  7.696s шаги=3 токены=3097+59 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11  2.847s шаги=4 токены=4450+119 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = FALSE;
+FAIL 15  2.154s шаги=3 токены=2685+98 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'right_foot' AND is_own_goal = false;
+нагрузка: проц среднее 28% пик 42% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 12% пик 81% | видеопамять пик 4708/6144 МиБ | ollama вес 3.9 ГБ | слои CPU/GPU 0%/100%
+
+===== t-tech/T-lite-it-2.1:q4_K_M [on] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 11.487s шаги=2 токены=1189+35 | Сколько матчей в базе?
+  ответ: 136 матчей в базе.
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11  4.946s шаги=3 токены=1964+99 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: Lionel Messi не забил ни одного гола со штрафных (penalty) в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;
+FAIL 15   4.86s шаги=3 токены=1960+97 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Lionel Messi не забил ни одного гола правой ногой (без учёта автоголов).
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;
+нагрузка: проц среднее 40% пик 64% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 26% пик 60% | видеопамять пик 5493/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+
+===== t-tech/T-lite-it-2.1:q4_K_M [off] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01  7.271s шаги=2 токены=1193+35 | Сколько матчей в базе?
+  ответ: 136 матчей в базе.
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11    4.9s шаги=3 токены=1970+99 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: Lionel Messi не забил ни одного гола со штрафных (penalty) в базе данных.
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty' AND is_own_goal = false;
+FAIL 15  4.842s шаги=3 токены=1966+97 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Lionel Messi не забил ни одного гола правой ногой (без учёта автоголов).
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'right' AND is_own_goal = false;
+нагрузка: проц среднее 44% пик 64% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 24% пик 59% | видеопамять пик 5493/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+
+===== hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M [default] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 01 14.247s шаги=2 токены=1027+197 | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches;
+FAIL 11 12.178s шаги=3 токены=1691+922 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND goal_type = 'penalty'
+FAIL 15 19.887s шаги=4 токены=2893+1501 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(goal_id) FROM goals WHERE player_id = 5503 AND body_part = 'right foot' AND is_own_goal = FALSE;
+нагрузка: проц среднее 40% пик 45% | озу пик 69% (22.0/31.9 ГиБ) | видеокарта среднее 72% пик 75% | видеопамять пик 2694/6144 МиБ | ollama вес 1.7 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL [default] =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+OK 01 11.945s шаги=2 токены=None+None | Сколько матчей в базе?
+  ответ: 136
+  sql: SELECT COUNT(*) FROM matches
+FAIL 11 27.622s шаги=2 токены=None+None | Сколько голов со штрафных забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 1 AND goal_type = 'penalty kick' AND is_own_goal = FALSE
+FAIL 15 27.472s шаги=2 токены=None+None | Сколько голов правой ногой забил Lionel Messi?
+  ответ: 0
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 1 AND body_part = 'right foot' AND is_own_goal = FALSE
+нагрузка: проц среднее 58% пик 65% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 37% пик 60% | видеопамять пик 5535/6144 МиБ | ollama вес 5.8 ГБ | слои CPU/GPU 17%/83%
+
+===== bonsai-2:9b [on] =====
+адаптер: native
+  использует родные вызовы инструментов
+OK 15 27.877s шаги=9 токены=11853+940 | Сколько голов правой ногой забил Lionel Messi?
+  ответ: Lionel Messi забил **20** голов правой ногой (исключая автоголы).
+  sql: SELECT COUNT(*) FROM goals WHERE player_id = 5503 AND body_part = 'Right Foot' AND is_own_goal = FALSE;
+нагрузка: проц среднее 39% пик 47% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 66% пик 80% | видеопамять пик 4290/6144 МиБ | ollama вес 2.8 ГБ | слои CPU/GPU 0%/100%
+
+===== qwen3.5:4b [on] =====
+адаптер: native
+  использует родные вызовы инструментов
+FAIL 11 19.681s шаги=5 токены=5553+651 | Сколько голов со штрафных забил Lionel Messi?
+  ответ: Лео Месси забил 18 голов со штрафных.
+  sql: SELECT COUNT(*) as penalty_goals FROM goals WHERE player_id = 5503 AND is_own_goal = false AND goal_type = 'Penalty'
+нагрузка: проц среднее 37% пик 41% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 60% пик 74% | видеопамять пик 4559/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+
+===== hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16 [off] =====
+адаптер: text_sql
+  разбирает JSON, XML-теги и SELECT в тексте в вызов инструмента
+ERROR 11  9.631s шаги=None токены=None+None | Сколько голов со штрафных забил Lionel Messi?
+  ошибка: ResponseError: llama-server returned invalid tool call arguments for "run_sql": unexpected end of JSON input (status code: 500)
+нагрузка: проц среднее 31% пик 42% | озу пик 69% (22.0/31.9 ГиБ) | видеокарта среднее 20% пик 82% | видеопамять пик 2753/6144 МиБ | ollama вес 1.9 ГБ | слои CPU/GPU 0%/100%
+
+===== НАГРУЗКА =====
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M [on] | проц среднее 66% пик 77% | озу пик 69% (22.1/31.9 ГиБ) | видеокарта среднее 43% пик 56% | видеопамять пик 5539/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+hf.co/flintglass/PrismAgent-8B-GGUF:Q4_K_M [off] | проц среднее 66% пик 85% | озу пик 69% (22.1/31.9 ГиБ) | видеокарта среднее 43% пик 61% | видеопамять пик 5561/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [on] | проц среднее 38% пик 43% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 85% пик 90% | видеопамять пик 5446/6144 МиБ | ollama вес 4.6 ГБ | слои CPU/GPU 0%/100%
+hf.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF:Q4_K_M [off] | проц среднее 39% пик 41% | озу пик 68% (21.9/31.9 ГиБ) | видеокарта среднее 89% пик 90% | видеопамять пик 5451/6144 МиБ | ollama вес 4.6 ГБ | слои CPU/GPU 0%/100%
+granite4.2:3b-q8_0 [on] | проц среднее 39% пик 48% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 89% пик 90% | видеопамять пик 4713/6144 МиБ | ollama вес 3.9 ГБ | слои CPU/GPU 0%/100%
+granite4.2:3b-q8_0 [off] | проц среднее 28% пик 42% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 12% пик 81% | видеопамять пик 4708/6144 МиБ | ollama вес 3.9 ГБ | слои CPU/GPU 0%/100%
+t-tech/T-lite-it-2.1:q4_K_M [on] | проц среднее 40% пик 64% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 26% пик 60% | видеопамять пик 5493/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+t-tech/T-lite-it-2.1:q4_K_M [off] | проц среднее 44% пик 64% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 24% пик 59% | видеопамять пик 5493/6144 МиБ | ollama вес 5.5 ГБ | слои CPU/GPU 14%/86%
+hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:Q4_K_M [default] | проц среднее 40% пик 45% | озу пик 69% (22.0/31.9 ГиБ) | видеокарта среднее 72% пик 75% | видеопамять пик 2694/6144 МиБ | ollama вес 1.7 ГБ | слои CPU/GPU 0%/100%
+hf.co/unsloth/GLM-4-9B-0414-GGUF:IQ4_NL [default] | проц среднее 58% пик 65% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 37% пик 60% | видеопамять пик 5535/6144 МиБ | ollama вес 5.8 ГБ | слои CPU/GPU 17%/83%
+bonsai-2:9b [on] | проц среднее 39% пик 47% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 66% пик 80% | видеопамять пик 4290/6144 МиБ | ollama вес 2.8 ГБ | слои CPU/GPU 0%/100%
+qwen3.5:4b [on] | проц среднее 37% пик 41% | озу пик 68% (22.0/31.9 ГиБ) | видеокарта среднее 60% пик 74% | видеопамять пик 4559/6144 МиБ | ollama вес 3.1 ГБ | слои CPU/GPU 0%/100%
+hf.co/ewin-reg/MiniCPM5-1B-Agentic-Tooluse-v3-GGUF:F16 [off] | проц среднее 31% пик 42% | озу пик 69% (22.0/31.9 ГиБ) | видеокарта среднее 20% пик 82% | видеопамять пик 2753/6144 МиБ | ollama вес 1.9 ГБ | слои CPU/GPU 0%/100%
+
+===== КОНЕЦ =====

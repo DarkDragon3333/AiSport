@@ -1,0 +1,81 @@
+[
+  {
+    "trace_id": "a5ff55f9885f4795808da682dbe22929",
+    "tag": "qwen3.5:4b",
+    "index": 11,
+    "legacy_status": "FAIL",
+    "recorded_answer": "18",
+    "last_rows": [
+      [
+        0
+      ]
+    ],
+    "evaluation": {
+      "test_status": "completed",
+      "route_ok": true,
+      "sql_executed": true,
+      "sql_succeeded": true,
+      "last_sql_succeeded": true,
+      "last_sql_result_correct": false,
+      "intermediate_sql_correct": true,
+      "exact_evidence_tool_ids": [],
+      "intermediate_exact_sql_match": false,
+      "grouped_evidence_tool_ids": [
+        "b428b00b8dbc1677"
+      ],
+      "intermediate_evidence_tool_ids": [
+        "b428b00b8dbc1677"
+      ],
+      "sql_semantic_correct": null,
+      "answer_correct": false,
+      "answer_grounded": false,
+      "answer_review": null,
+      "answer_source": "model",
+      "answer_message_ref": null,
+      "adapter_assisted": false,
+      "error_categories": [
+        "answer_mismatch",
+        "last_sql_result_mismatch"
+      ]
+    }
+  },
+  {
+    "trace_id": "2bfd7a40832245a5941d617d7a202058",
+    "tag": "bonsai-2:9b",
+    "index": 15,
+    "legacy_status": "FAIL",
+    "recorded_answer": "Lionel Messi забил **20** голов правой ногой (без учёта автоголов).",
+    "last_rows": [
+      [
+        0
+      ]
+    ],
+    "evaluation": {
+      "test_status": "completed",
+      "route_ok": true,
+      "sql_executed": true,
+      "sql_succeeded": true,
+      "last_sql_succeeded": true,
+      "last_sql_result_correct": false,
+      "intermediate_sql_correct": true,
+      "exact_evidence_tool_ids": [
+        "9036f98880e0f120"
+      ],
+      "intermediate_exact_sql_match": true,
+      "grouped_evidence_tool_ids": [],
+      "intermediate_evidence_tool_ids": [
+        "9036f98880e0f120"
+      ],
+      "sql_semantic_correct": null,
+      "answer_correct": true,
+      "answer_grounded": true,
+      "answer_review": null,
+      "answer_source": "model",
+      "answer_message_ref": null,
+      "adapter_assisted": false,
+      "error_categories": [
+        "last_sql_result_mismatch"
+      ]
+    }
+  }
+]

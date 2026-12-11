@@ -14,6 +14,7 @@ import uuid
 from langchain_core.messages import AIMessage, HumanMessage
 
 import service.agent.agent as agent_module
+from service.agent import research
 
 _original_llm_call = None
 
@@ -356,7 +357,10 @@ def drop_unknown_tool_calls(message):
             kept.append(call)
     if len(kept) == len(calls):
         return message
-    return AIMessage(content=message_text(getattr(message, "content", "")), tool_calls=kept)
+    return research.transformed(
+        message, AIMessage(content=message_text(getattr(message, "content", "")), tool_calls=kept),
+        "drop_unknown_tools", "tool_not_registered",
+    )
 
 
 def has_useful_number(text):
@@ -402,28 +406,37 @@ def answer_from_tool_result(tool_content):
 
 
 def nudge_once(state, message, nudge_text):
+    reason = "start_nudge" if nudge_text == START_NUDGE else "answer_nudge"
     retry_state = {
         "messages": state["messages"] + [
-            AIMessage(content=message_text(getattr(message, "content", ""))),
+            research.transformed(
+                message, AIMessage(content=message_text(getattr(message, "content", ""))),
+                "nudge", reason,
+            ),
             HumanMessage(content=nudge_text),
         ],
         "llm_calls": state.get("llm_calls", 0),
     }
-    retry = _original_llm_call(retry_state)
+    with research.adapter_call(reason, message):
+        retry = _original_llm_call(retry_state)
     retry_message = drop_unknown_tool_calls(retry["messages"][-1])
     native = usable_calls(state, getattr(retry_message, "tool_calls", None) or [])
     if native:
-        return AIMessage(content="", tool_calls=native)
+        return research.transformed(retry_message, AIMessage(content="", tool_calls=native),
+                                    "select_tools", reason)
     parsed = usable_calls(state, tool_calls_from_text(getattr(retry_message, "content", "")))
     if parsed:
-        return AIMessage(content="", tool_calls=parsed)
+        return research.transformed(retry_message, AIMessage(content="", tool_calls=parsed),
+                                    "parse_text_tools", reason)
     retry_text = message_text(getattr(retry_message, "content", ""))
     if unknown_tool_names(retry_text):
-        return AIMessage(content="")
-    return AIMessage(content=retry_text)
+        return research.transformed(retry_message, AIMessage(content=""),
+                                    "discard_text", "unknown_tool_after_nudge", source="adapter")
+    return research.transformed(retry_message, AIMessage(content=retry_text),
+                                "unwrap_nudge_response", reason, source="model")
 
 
-def retry_sql_after_schema(state, candidates):
+def retry_sql_after_schema(state, candidates, original_message):
     expected = expected_table_from_state(state)
     rejected = next((
         table for call in candidates
@@ -432,10 +445,11 @@ def retry_sql_after_schema(state, candidates):
         and expected and table != expected
     ), None)
     feedback = f"Таблица {rejected} в предыдущем запросе не подходит. " if rejected else ""
-    retry = agent_module.model.invoke(
-        state["messages"] + [HumanMessage(content=NUDGE + " " + feedback)],
-        format="json",
-    )
+    with research.adapter_call("retry_after_schema", original_message):
+        retry = research.invoke_model(
+            agent_module.model, state["messages"] + [HumanMessage(content=NUDGE + " " + feedback)],
+            format="json",
+        )
     candidates = list(retry.tool_calls) + tool_calls_from_text(retry.content)
     calls = usable_calls(state, candidates)
     reason = ""
@@ -445,7 +459,11 @@ def retry_sql_after_schema(state, candidates):
             if not message_text(retry.content).strip() and not retry.tool_calls
             else "После получения схемы и повтора нет пригодного вызова инструмента."
         )
-    return AIMessage(content=reason, tool_calls=calls, usage_metadata=retry.usage_metadata)
+    return research.transformed(
+        retry, AIMessage(content=reason, tool_calls=calls, usage_metadata=retry.usage_metadata),
+        "retry_after_schema", "wrong_table" if rejected else "missing_usable_tool",
+        source="mixed" if calls else "adapter",
+    )
 
 
 def llm_call(state):
@@ -456,7 +474,8 @@ def llm_call(state):
         fallback = answer_from_tool_result(last_successful_run_sql_content(state))
         if fallback:
             return {
-                "messages": [AIMessage(content=fallback)],
+                "messages": [research.transformed(None, AIMessage(content=fallback), "sql_fallback",
+                                                 "return_tool_result", source="adapter")],
                 "llm_calls": state.get("llm_calls", 0) + 1,
             }
 
@@ -467,18 +486,25 @@ def llm_call(state):
     native = usable_calls(state, native_candidates)
     if native:
         if native != list(message.tool_calls or []):
-            result["messages"][-1] = AIMessage(content="", tool_calls=native)
+            result["messages"][-1] = research.transformed(
+                message, AIMessage(content="", tool_calls=native), "select_tools", "keep_usable_tool",
+            )
         return result
     parsed_candidates = tool_calls_from_text(message.content)
     parsed = usable_calls(state, parsed_candidates)
     if parsed:
-        result["messages"][-1] = AIMessage(content="", tool_calls=parsed)
+        result["messages"][-1] = research.transformed(
+            message, AIMessage(content="", tool_calls=parsed), "parse_text_tools", "usable_text_call",
+        )
         return result
     text = message_text(getattr(message, "content", ""))
     if native_candidates:
-        result["messages"][-1] = AIMessage(content=text, usage_metadata=message.usage_metadata)
+        result["messages"][-1] = research.transformed(
+            message, AIMessage(content=text, usage_metadata=message.usage_metadata),
+            "drop_tools", "no_usable_native_call",
+        )
     if already_called(state, "get_schema_from_db") and not already_called(state, "run_sql"):
-        result["messages"][-1] = retry_sql_after_schema(state, native_candidates + parsed_candidates)
+        result["messages"][-1] = retry_sql_after_schema(state, native_candidates + parsed_candidates, message)
         result["llm_calls"] += 1
         return result
     if not already_called(state, "run_sql"):
@@ -489,7 +515,9 @@ def llm_call(state):
     if needs_answer_nudge(text) or looks_like_tool(text):
         fallback = answer_from_tool_result(last_successful_run_sql_content(state))
         if fallback:
-            result["messages"][-1] = AIMessage(content=fallback)
+            result["messages"][-1] = research.transformed(
+                message, AIMessage(content=fallback), "sql_fallback", "replace_unusable_answer", source="adapter",
+            )
             return result
         result["messages"][-1] = nudge_once(state, message, ANSWER_NUDGE)
         return result

@@ -1,0 +1,24 @@
+Langfuse: полных выгрузок 1/1, маршрутов подтверждено 0. C:\Users\english\AppData\Local\Temp\tmp4pinj1sf\legacy_langfuse.json
+Langfuse: полных выгрузок 1/1, маршрутов подтверждено 0. C:\Users\english\AppData\Local\Temp\tmpytw4y82s\run_langfuse.json
+test_all_stage3_graph_adapters_keep_messages_and_requests (test_stage3.Stage3Test.test_all_stage3_graph_adapters_keep_messages_and_requests) ... ok
+test_before_after_and_no_duplicate_usage (test_stage3.Stage3Test.test_before_after_and_no_duplicate_usage) ... ok
+test_bonsai_on_q15 (test_stage3.Stage3Test.test_bonsai_on_q15) ... ok
+test_eof_retry_and_legacy_export (test_stage3.Stage3Test.test_eof_retry_and_legacy_export) ... ok
+test_forced_worker_timeout_and_export (test_stage3.Stage3Test.test_forced_worker_timeout_and_export) ... ok
+test_http_500_error_is_linked_to_call (test_stage3.Stage3Test.test_http_500_error_is_linked_to_call) ... ok
+test_legacy_malformed_sql_and_independent_route (test_stage3.Stage3Test.test_legacy_malformed_sql_and_independent_route) ... ok
+test_missing_metrics_with_reason (test_stage3.Stage3Test.test_missing_metrics_with_reason) ... ok
+test_nudge_counts_and_points_to_original_message (test_stage3.Stage3Test.test_nudge_counts_and_points_to_original_message) ... ok
+test_qwen_on_q11 (test_stage3.Stage3Test.test_qwen_on_q11) ... ok
+test_redaction (test_stage3.Stage3Test.test_redaction) ... ok
+test_retry_after_schema_and_diagnostic (test_stage3.Stage3Test.test_retry_after_schema_and_diagnostic) ... ok
+test_synthetic_answer_and_unknown_text (test_stage3.Stage3Test.test_synthetic_answer_and_unknown_text) ... ok
+test_tool_data_format_and_python_exceptions_are_unchanged (test_stage3.Stage3Test.test_tool_data_format_and_python_exceptions_are_unchanged) ... ok
+test_tool_results_and_errors (test_stage3.Stage3Test.test_tool_results_and_errors) ... ok
+test_wire_capture_does_not_coerce_think_or_take_ownership_of_stream (test_stage3.Stage3Test.test_wire_capture_does_not_coerce_think_or_take_ownership_of_stream) ... ok
+test_worker_with_real_langfuse_sdk_in_memory (test_stage3.Stage3Test.test_worker_with_real_langfuse_sdk_in_memory) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.829s
+
+OK
